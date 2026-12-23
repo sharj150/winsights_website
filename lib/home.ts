@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-// Set to false to hide the 7-day free trial (trial card, hero/nav/CTA buttons fall back to membership).
+// Set to false to hide the 30-day free trial (trial card, hero/nav/CTA buttons fall back to membership).
 export const TRIAL_ENABLED = true;
 
 // beehiiv subscribe link for The Winsights Open Desk. The newsletter section shows once this is set.
@@ -26,7 +26,7 @@ export function renderHome(file: string): string {
   if (TRIAL_ENABLED) {
     // Older layout (home-v2): turn the hero's second button into a trial button.
     html = html
-      .replace(">See what’s inside</a>", ">Try it free for 7 days</a>")
+      .replace(">See what’s inside</a>", ">Try it free for 30 days</a>")
       .replace(
         '<a href="#inside" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px; padding: 16px 26px',
         '<a href="#trial" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px; padding: 16px 26px'
@@ -34,7 +34,7 @@ export function renderHome(file: string): string {
   } else {
     html = html
       .split('href="#trial"').join('href="#membership"')
-      .split("Start your 7-day free trial").join("Become a member")
+      .split("Start your 30-day free trial").join("Become a member")
       .split("Start free trial").join("Join now");
   }
   return html + faqSchema(html);

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "Markets made easy: UK investing and trading education",
     template: "%s | Winsights",
   },
-  description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 7 days free.",
+  description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
   applicationName: "Winsights",
   authors: [{ name: "Winsights" }],
   creator: "Winsights",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Winsights",
     title: "Markets made easy: UK investing and trading education",
-    description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 7 days free.",
+    description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
     images: [
       {
         url: "/og-image.png",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@joinwinsights",
     title: "Markets made easy: UK investing and trading education",
-    description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 7 days free.",
+    description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
     images: ["/og-image.png"],
   },
   robots: {
