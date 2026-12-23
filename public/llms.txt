@@ -9,7 +9,7 @@
 - Five WhatsApp desks: News, Markets, Stocks, Crypto and Chat
 - A curriculum and guide library in PDF and video, beginner to advanced
 - Winsights AI research assistant, an onboarding call and 1:1 learning support
-- Pricing: £50 a month, £120 a quarter or £400 a year; 7-day free trial on the monthly plan
+- Pricing: £50 a month, £120 a quarter or £400 a year; 30-day free trial on the monthly plan
 
 ## Approach
 - Not a copy-and-paste signals service; ideas are based on fundamentals, economic data and events such as geopolitics and supply shocks
