@@ -24,9 +24,10 @@ const blocks: LegalBlock[] = [
     type: "ul",
     items: [
       "**Education, not advice:** We publish market education and general commentary. We're not authorised by the FCA and nothing here is a personal recommendation. Your trading decisions, and their results, are yours.",
-      "**Cancel whenever you like:** Cancel in a couple of clicks from your account or by emailing us. You keep access until the end of the period you've paid for.",
+      "**Free trial:** If you start with our 30-day free trial, you pay nothing for the first 30 days. You need to add a card, and unless you cancel before the trial ends, your membership continues at £50 a month. One trial per person.",
+      "**Cancel whenever you like:** Cancel in a couple of clicks from your account or by emailing us. You keep access until the end of the period you've paid for, or the end of your free trial.",
       "**No surprise renewals:** Annual members get an email before every renewal with the price and how to cancel. Price changes come with at least 30 days' notice.",
-      "**14 days to change your mind:** Cancel within 14 days of joining and we refund what you paid, less a fair amount for the days you've used.",
+      "**14 days to change your mind:** Cancel within 14 days of joining and we refund what you paid, less a fair amount for the days you've used. If you started with a free trial, you get another 14 days once your paid membership begins.",
       "**Your login is for you:** Membership is for one person. Sharing logins or forwarding paid content outside the group ends your membership.",
       "**We're upfront about money:** Some broker links earn us commission. We tell you which, and we never sell your data.",
     ],
@@ -175,7 +176,7 @@ const blocks: LegalBlock[] = [
 
   { type: "h2", text: "Part B: Subscription Terms" },
 
-  { type: "h3", text: "B1. Plans and prices" },
+  { type: "h3", text: "B1. Plans, prices and the free trial" },
   {
     type: "ul",
     items: [
@@ -188,11 +189,24 @@ const blocks: LegalBlock[] = [
     type: "p",
     text: "The price you'll pay and how often is shown before you confirm. We are not currently VAT registered, so no VAT is charged.",
   },
+  {
+    type: "p",
+    text: "**Free trial:** You can start the monthly plan with a 30-day free trial when you join through our free trial offer. If you join any plan without the trial offer, you pay from the day you join.",
+  },
+  {
+    type: "ul",
+    items: [
+      "You need to add a payment card to start the trial. We won't take a payment during the trial.",
+      "Unless you cancel before the trial ends, your membership continues automatically on the monthly plan at £50 a month until you cancel. We take the first £50 when the trial ends.",
+      "You can cancel at any time during the trial (see B4). If you do, you won't be charged, and you keep your trial access until the 30 days are up.",
+      "The trial is limited to one per person. We may refuse or end a second trial.",
+    ],
+  },
 
   { type: "h3", text: "B2. Payment" },
   {
     type: "p",
-    text: "Payments are processed securely by Stripe. When you subscribe, you authorise us to take the first payment straight away and each renewal payment on your renewal date, using the payment method you've saved, until you cancel.",
+    text: "Payments are processed securely by Stripe. If you join without a free trial, you authorise us to take the first payment straight away. If you start with a free trial, you authorise us to take the first payment of £50 when the trial ends, unless you cancel before then. In both cases, you also authorise us to take each renewal payment on your renewal date, using the payment method you've saved, until you cancel.",
   },
 
   { type: "h3", text: "B3. Renewals and reminders" },
@@ -203,6 +217,7 @@ const blocks: LegalBlock[] = [
   {
     type: "ul",
     items: [
+      "**Free trials:** we'll send you a reminder before your trial ends, with the end date and how to cancel.",
       "**Annual plans:** we'll email you at least 14 days before each renewal with the date, the amount, and how to cancel.",
       "**Monthly and quarterly plans:** we'll send you a reminder at least once every six months with your price and how to cancel.",
     ],
@@ -222,17 +237,21 @@ const blocks: LegalBlock[] = [
   },
   {
     type: "p",
-    text: "We'll confirm your cancellation by email. It takes effect at the end of your current billing period, and you keep full access until then. Outside the cooling-off period (B5), we don't refund part-used periods, except where these terms or the law say otherwise.",
+    text: "We'll confirm your cancellation by email. It takes effect at the end of your current billing period, or at the end of your free trial if you cancel during it, and you keep your access until then. Outside the cooling-off period (B5), we don't refund part-used periods, except where these terms or the law say otherwise.",
   },
 
   { type: "h3", text: "B5. Your 14-day cooling-off right" },
   {
     type: "p",
-    text: "When you first subscribe, you have 14 days to change your mind. Because membership gives you immediate access, at checkout you ask us to start your membership straight away during this period.",
+    text: "When you first subscribe, you have 14 days to change your mind. Because membership gives you immediate access, at checkout you ask us to start your membership straight away during this period. If you start with a free trial, these 14 days run from the day you start the trial. You won't have paid anything at that point, so there's nothing to refund.",
   },
   {
     type: "p",
     text: "If you cancel within 14 days of first subscribing, we'll refund what you paid, minus a proportionate amount for the days you had access. For example, if you cancel a £50 monthly membership after 5 days of a 30-day month, you'll get back about £41.67. Refunds go to your original payment method within 14 days of your cancellation.",
+  },
+  {
+    type: "p",
+    text: "**After a free trial:** You have another 14 days to change your mind once your trial ends and your paid membership begins. If you cancel in that time, we'll refund your first payment, minus a proportionate amount for the days of paid membership you had. We won't charge you for the free days. For example, if you cancel after 5 days of a 30-day paid month, you'll get back about £41.67.",
   },
   {
     type: "p",
@@ -248,7 +267,7 @@ const blocks: LegalBlock[] = [
   { type: "h3", text: "B7. Failed payments" },
   {
     type: "p",
-    text: "If a renewal payment fails, we'll let you know and retry over 7 days. If it still can't be taken, your access will be paused and then ended. You can rejoin at any time.",
+    text: "If a renewal payment fails, or the first payment after a free trial fails, we'll let you know and retry over 7 days. If it still can't be taken, your access will be paused and then ended. You can rejoin at any time.",
   },
 
   { type: "h3", text: "B8. Referrals, discounts and complimentary access" },
