@@ -302,6 +302,12 @@ const blocks: LegalBlock[] = [
     text: "We'll keep improving what's included. If we make a change that materially reduces what you receive, we'll tell you in advance, and you can cancel and receive a refund for any unused period you've paid for.",
   },
 
+  { type: "h3", text: "B10. UK subscription rules" },
+  {
+    type: "p",
+    text: "If you join on or after 1 January 2027, the UK subscription rules in the Digital Markets, Competition and Consumers Act 2024 and the Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 apply to your membership. Nothing in these terms reduces your rights under them.",
+  },
+
   {
     type: "note",
     text: "Winsights Markets is a trading name of Winsights Group Limited. Not authorised or regulated by the Financial Conduct Authority. Content is for educational purposes only and is not financial advice. Capital at risk. https://winsightsmarkets.com | winsights@winsightsmarkets.com",
@@ -310,7 +316,7 @@ const blocks: LegalBlock[] = [
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service & Subscription Terms" lastUpdated="24 September 2026">
+    <LegalLayout title="Terms of Service & Subscription Terms" lastUpdated="25 December 2026">
       <LegalContent blocks={blocks} />
     </LegalLayout>
   );
