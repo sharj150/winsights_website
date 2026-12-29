@@ -11,6 +11,8 @@
 .hv-head{display:flex;flex-wrap:wrap;gap:16px 64px;align-items:flex-end;justify-content:space-between}
 .hv-head h2{max-width:680px}
 .hv-head p{max-width:440px}
+.hv-head>h2,.hv-head>p{align-self:flex-start}
+.hv-head>p{flex:0 1 400px;padding-top:6px}
 .hv-lead{font-size:18px;line-height:1.55;color:#464C66}
 .hv-deep .hv-lead,.hv-navy .hv-lead{color:#D9DCEB}
 .hv-text{font-size:16px;line-height:1.55;color:#464C66}
@@ -49,6 +51,7 @@
 .hv-feed b{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9CEE6;margin-bottom:3px}
 .hv-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
 .hv-founder{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.hv-faq{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .hv-desks{display:flex;flex-direction:column}
 .hv-desks div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14);align-items:baseline}
 .hv-desks div:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
@@ -56,7 +59,7 @@
 .hv-desks dd{margin:0;font-size:16px;line-height:1.45;color:#D9DCEB}
 .hv-shot{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
 .hv-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.hv-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #DCDAD2;box-shadow:0 18px 44px rgba(0,10,69,.14)}
+.hv-shot img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
 .hv-shot figcaption{font-size:16px;line-height:1.5;color:#464C66}
 .hv-shot strong{color:#0B1033}
 .hv-steps{counter-reset:s;list-style:none;margin:0;padding:0}
@@ -78,6 +81,7 @@
 .w2-slide{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0;background:#FFFFFF;color:#0B1033;border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .w2-slide blockquote{margin:0;font-family:var(--font-caslon),Georgia,serif;font-size:18px;line-height:1.5}
 .w2-slide figcaption{font-size:15px;font-weight:600;color:#464C66}
+.hv-from{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#001470;line-height:18px;margin-bottom:12px}
 .hv-stars{color:#F2A93B;font-size:18px;letter-spacing:2px;line-height:1;margin-bottom:12px}
 .hv-arrow{width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .hv-arrow[disabled]{opacity:.35;cursor:default}
@@ -178,13 +182,13 @@
 </div>
 <div id="reviews-track" class="w2-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Member reviews">
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="1 of 9"><div><div class="hv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“The mix of clear education, daily insights, and proper explanations finally helped everything click for me. The team actually replies, actually helps, and actually knows what they’re talking about.”</blockquote></div><figcaption>Abram S. · Trustpilot</figcaption></figure>
-<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="2 of 9"><blockquote>“Got kids so can’t be taking mad risks with family money. These guys taught me proper risk management, diversification, stop losses, all the important boring stuff that actually works… Even set up junior ISAs for the kids after learning about diversifying.”</blockquote><figcaption>Rizwan, 36 · Member</figcaption></figure>
+<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="2 of 9"><div><div class="hv-from">Winsights member</div><blockquote>“Got kids so can’t be taking mad risks with family money. These guys taught me proper risk management, diversification, stop losses, all the important boring stuff that actually works… Even set up junior ISAs for the kids after learning about diversifying.”</blockquote></div><figcaption>Rizwan, 36</figcaption></figure>
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="3 of 9"><div><div class="hv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“What you will find in this group that is a rarity elsewhere is advice for when to simply sit tight and not take any action.”</blockquote></div><figcaption>Kristen · Trustpilot</figcaption></figure>
-<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="4 of 9"><blockquote>“Been chucking money in rubbish savings getting pennies for years… Finally understand bond stuff and can actually read central bank chat without my brain melting.”</blockquote><figcaption>Loz, 29 · Member</figcaption></figure>
+<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="4 of 9"><div><div class="hv-from">Winsights member</div><blockquote>“Been chucking money in rubbish savings getting pennies for years… Finally understand bond stuff and can actually read central bank chat without my brain melting.”</blockquote></div><figcaption>Loz, 29</figcaption></figure>
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="5 of 9"><div><div class="hv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I was sceptical at first, but the support I received whenever I had an issue or didn’t fully understand something made me feel [a] part of the community.”</blockquote></div><figcaption>Cole L. · Trustpilot</figcaption></figure>
-<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="6 of 9"><blockquote>“Love how they explain the reasoning behind trades instead of just saying ‘buy this.’”</blockquote><figcaption>Harry, 24 · Member</figcaption></figure>
+<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="6 of 9"><div><div class="hv-from">Winsights member</div><blockquote>“Love how they explain the reasoning behind trades instead of just saying ‘buy this.’”</blockquote></div><figcaption>Harry, 24</figcaption></figure>
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="7 of 9"><div><div class="hv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Winsights excels in every department, from the consistent support from admins, to in depth guides regarding the markets.”</blockquote></div><figcaption>Maruf A. · Trustpilot</figcaption></figure>
-<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="8 of 9"><blockquote>“I had so many questions and they were all answered efficiently and with no judgment no matter how simple the questions were.”</blockquote><figcaption>Kiran, 22 · Member</figcaption></figure>
+<figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="8 of 9"><div><div class="hv-from">Winsights member</div><blockquote>“I had so many questions and they were all answered efficiently and with no judgment no matter how simple the questions were.”</blockquote></div><figcaption>Kiran, 22</figcaption></figure>
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="9 of 9"><div><div class="hv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I was very new and I felt like the community made me comfortable and confident.”</blockquote></div><figcaption>Karam A. · Trustpilot</figcaption></figure>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:16px"><a href="https://uk.trustpilot.com/review/winsightsmarkets.com" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:600">Read our reviews</a><a href="https://uk.trustpilot.com/evaluate/winsightsmarkets.com" target="_blank" rel="noopener" style="color:#C9CEE6">Member? Leave a review</a></div>
@@ -310,7 +314,7 @@
 <h2>Not ready to join? Start free.</h2>
 <div class="hv-grid hv-g2">
 <div class="hv-card" id="starter-guide" style="gap:16px">
-<img src="/images/v2/starter-guide-cover.jpg" alt="Cover of The Winsights Starter Guide" width="960" height="541" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px">
+<img src="/images/v2/starter-guide-cover.jpg" alt="Cover of The Winsights Starter Guide" width="960" height="541" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:960/340;object-fit:cover;object-position:50% 45%;border:1px solid #E4E2DA;border-radius:10px">
 <h3 style="font-size:24px">The Starter Guide</h3>
 <p class="hv-text">One PDF: the 10 words to know, how markets really move, the rules that protect your money, and which path fits you.</p>
 <a class="hv-btn" style="margin-top:auto;align-self:flex-start" href="https://winsights.beehiiv.com/subscribe?utm_source=website&amp;utm_medium=starter-guide" target="_blank" rel="noopener">Send me the free guide</a>
@@ -323,7 +327,8 @@
 
 <!-- 11. Questions -->
 <section id="faq" class="hv-white">
-<div class="hv-wrap" style="max-width:860px;gap:24px">
+<div class="hv-wrap">
+<div class="hv-split hv-faq">
 <h2>Straight answers</h2>
 <div style="border-top:1px solid #DCDAD2">
 <details class="faq"><summary>Do I need any experience?<span class="faq-plus" aria-hidden="true">+</span></summary><p>None at all. Many members join knowing nothing about markets. Your onboarding call and the Welcome tab point you to exactly where to start, and the curriculum builds from there at your pace.</p></details>
@@ -334,6 +339,7 @@
 <details class="faq"><summary>How do I cancel?<span class="faq-plus" aria-hidden="true">+</span></summary><p>Any time, from your billing settings. You keep access until the end of the period you've paid for.</p></details>
 <details class="faq"><summary>Why WhatsApp?<span class="faq-plus" aria-hidden="true">+</span></summary><p>It's the app you already check. The day-to-day happens in five focused groups, and everything that needs a proper home (guides, the Portfolio, your trade journal, Winsights AI) lives in your member portal.</p></details>
 <details class="faq"><summary>Do you earn from broker links?<span class="faq-plus" aria-hidden="true">+</span></summary><p>Yes, and we'd rather tell you than hide it. We have referral partnerships with some brokers and may earn a commission if you open an account through our links. You never need to use them to be a member.</p></details>
+</div>
 </div>
 </div>
 </section>
