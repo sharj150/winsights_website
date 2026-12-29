@@ -5,7 +5,7 @@
 ## What members get
 - The Winsights newsfeed: market-moving economic, central bank and geopolitical headlines on WhatsApp as they break
 - An 8am morning briefing and daily FX, gold (XAU/USD) and equities trade ideas with key levels and the reasoning behind them
-- The Winsights Portfolio: every position logged with its thesis and outcome, wins and losses
+- The Winsights Portfolio: every position logged with its thesis and outcome
 - Five WhatsApp desks: News, Markets, Stocks, Crypto and Chat
 - A curriculum and guide library in PDF and video, beginner to advanced
 - Winsights AI research assistant, an onboarding call and 1:1 learning support
@@ -23,7 +23,7 @@
 - [How to choose a trading community in the UK](https://www.winsightsmarkets.com/learn/choosing-a-trading-community): 10 red flags to check before joining a paid group
 
 ## Free newsletter
-- [The Winsights Open Desk](https://winsights.beehiiv.com/subscribe): the week's markets in plain English, every Sunday at 6pm
+- [The Winsights Open Desk](https://winsights.beehiiv.com/subscribe): the week's markets in plain English, every Sunday at 6pm, hosted on WhatsApp
 
 ## Contact
 - Email: winsights@winsightsmarkets.com

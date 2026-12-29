@@ -20,7 +20,7 @@ export function renderHome(): string {
   let html = read("home-v3.html")
     .replace("<!--HERO-->", read("hero-v3.html").replace("<!--PHONE_MENU-->", read("phone-menu.html")))
     .replace("<!--TRIAL_SECTION-->", TRIAL_ENABLED ? read("trial-section.html") : "")
-    .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").replace("__NEWSLETTER_URL__", NEWSLETTER_URL) : "")
+    .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").split("__NEWSLETTER_URL__").join(NEWSLETTER_URL) : "")
     .replace("<!--REELS_SECTION-->", reelsSection())
     .replace("<!--FOOTER-->", read("footer.html"));
   if (!TRIAL_ENABLED) {
@@ -61,7 +61,7 @@ function reelsSection(): string {
 function faqSchema(html: string): string {
   const strip = (x: string) => x.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const items: { "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }[] = [];
-  const re = /<summary[^>]*>([\s\S]*?)<span class="faq-plus"[\s\S]*?<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g;
+  const re = /<details class="faq"><summary[^>]*>([\s\S]*?)<span class="faq-plus"[\s\S]*?<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
     items.push({ "@type": "Question", name: strip(m[1]), acceptedAnswer: { "@type": "Answer", text: strip(m[2]) } });
