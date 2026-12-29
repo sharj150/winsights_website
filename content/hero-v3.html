@@ -1,8 +1,8 @@
 <style>
-.hx{--navy:#001470;--deep:#000A45;--paper:#F6F5F0;--accent:#F2C14E;--mx:70%;--my:40%;position:relative;min-height:calc(100vh - 36px);min-height:calc(100svh - 36px);background:radial-gradient(1200px 700px at 80% -10%,#0a2a9e 0%,transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%);color:#FFFFFF;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.hx{--navy:#001470;--deep:#000A45;--paper:#F6F5F0;--accent:#F2A93B;--mx:70%;--my:40%;position:relative;min-height:calc(100vh - 36px);min-height:calc(100svh - 36px);background:radial-gradient(1200px 700px at 80% -10%,#0a2a9e 0%,transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%);color:#FFFFFF;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 .hx-bg{position:absolute;inset:0;z-index:-3;pointer-events:none}
 .hx-grid{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 100%);}
-.hx-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(242,193,78,.18),transparent 60%)}
+.hx-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(242,169,59,.18),transparent 60%)}
 .hx-bgchart{position:absolute;inset:0;z-index:-2;pointer-events:none;width:100%;height:100%}
 .hx-nav{max-width:1240px;width:100%;margin:0 auto;padding:18px 24px 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;box-sizing:border-box}
 .hx-nav a{color:#FFFFFF;text-decoration:none}
@@ -23,7 +23,7 @@
 .hx-f{position:relative;display:inline-flex;align-items:center;justify-content:center;width:.78em;height:1.12em;border-radius:.11em;background:linear-gradient(180deg,#0f1d63 0%,#0b1652 49.5%,#070f3f 50.5%,#0a1449 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 .06em .14em rgba(0,0,0,.45);overflow:hidden}
 .hx-f::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.65);box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .hx-f::before{content:"";position:absolute;top:50%;width:3px;height:.16em;margin-top:-.08em;left:-1px;background:#050b33;border-radius:0 2px 2px 0;box-shadow:calc(.78em - 1px) 0 0 #050b33}
-.hx-fc{display:block;color:#F2C14E;font-weight:700;line-height:1;text-shadow:0 0 .18em rgba(242,193,78,.35);transform-origin:50% 50%}
+.hx-fc{display:block;color:#F2A93B;font-weight:700;line-height:1;text-shadow:0 0 .18em rgba(242,169,59,.35);transform-origin:50% 50%}
 .hx-f.blank .hx-fc{color:transparent;text-shadow:none}
 .hx-fc.flip{animation:hxFlip .07s ease-out}
 @keyframes hxFlip{0%{transform:rotateX(-80deg) scaleY(.6);filter:brightness(1.6)}100%{transform:none;filter:none}}
@@ -31,16 +31,16 @@
 .hx-fade{opacity:0;transform:translateY(16px);animation:hxIn .8s cubic-bezier(.2,.8,.2,1) forwards}
 .hx-lead{margin:24px 0 0;font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:#D9DCEB;max-width:540px}
 .hx-ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.hx-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#000A45!important;font-weight:700;font-size:18px;padding:18px 30px;border-radius:999px;box-shadow:0 12px 36px rgba(242,193,78,.4),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .2s ease,box-shadow .2s}
+.hx-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#000A45!important;font-weight:700;font-size:18px;padding:18px 30px;border-radius:999px;box-shadow:0 12px 36px rgba(242,169,59,.4),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .2s ease,box-shadow .2s}
 .hx-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:hxShine 3.2s ease-in-out infinite}
 @keyframes hxShine{0%,60%{left:-60%}100%{left:130%}}
-.hx-btn:hover{box-shadow:0 18px 48px rgba(242,193,78,.6)}
+.hx-btn:hover{box-shadow:0 18px 48px rgba(242,169,59,.6)}
 .hx-ghost{color:#FFFFFF;font-weight:500;font-size:18px;padding:17px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);background:rgba(255,255,255,.04)}
 .hx-ghost:hover{background:rgba(255,255,255,.1)}
 .hx-trust{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#C9CEE6}
 .hx-trust b{color:var(--accent)}
 .hx-stage{position:relative;perspective:1200px}
-.hx-panel{position:relative;border-radius:24px;padding:1px;background:conic-gradient(from var(--ang,0deg),rgba(242,193,78,.9),rgba(255,255,255,.08) 25%,rgba(47,91,255,.6) 50%,rgba(255,255,255,.08) 75%,rgba(242,193,78,.9));animation:hxSpin 6s linear infinite;box-shadow:0 30px 80px rgba(0,5,40,.6);transform-style:preserve-3d;transition:transform .25s ease-out}
+.hx-panel{position:relative;border-radius:24px;padding:1px;background:conic-gradient(from var(--ang,0deg),rgba(242,169,59,.9),rgba(255,255,255,.08) 25%,rgba(47,91,255,.6) 50%,rgba(255,255,255,.08) 75%,rgba(242,169,59,.9));animation:hxSpin 6s linear infinite;box-shadow:0 30px 80px rgba(0,5,40,.6);transform-style:preserve-3d;transition:transform .25s ease-out}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes hxSpin{to{--ang:360deg}}
 .hx-panel-in{border-radius:23px;background:rgba(0,10,69,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 14px 8px;overflow:hidden}
@@ -89,7 +89,7 @@
 </div>
 <div class="hx-stage hx-fade" id="hx-stage" style="animation-delay:.5s">
 <div class="hx-panel" id="hx-panel"><div class="hx-panel-in"><div class="hx-panel-head"><span>Live markets</span><b>Gold · S&amp;P 500 · FTSE 100 · GBP/USD · Bitcoin</b></div>
-<div class="hx-tv-chart" id="hx-tv-chart" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" data-tv-config='{"symbols":[["Gold","OANDA:XAUUSD|1D"],["S&P 500","FOREXCOM:SPXUSD|1D"],["FTSE 100","FOREXCOM:UKXGBP|1D"],["GBP/USD","FX:GBPUSD|1D"],["Bitcoin","BITSTAMP:BTCUSD|1D"]],"chartOnly":false,"width":"100%","height":"100%","locale":"en","colorTheme":"dark","autosize":true,"showVolume":false,"showMA":false,"hideDateRanges":false,"hideMarketStatus":false,"hideSymbolLogo":false,"scalePosition":"right","scaleMode":"Normal","fontFamily":"-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif","fontSize":"10","noTimeScale":false,"valuesTracking":"1","changeMode":"price-and-percent","chartType":"area","lineWidth":2,"lineType":0,"dateRanges":["1d|1","1m|30","3m|60","12m|1D","60m|1W","all|1M"],"isTransparent":true,"lineColor":"rgba(242, 193, 78, 1)","topColor":"rgba(242, 193, 78, 0.35)","bottomColor":"rgba(242, 193, 78, 0)","gridLineColor":"rgba(255, 255, 255, 0.06)","fontColor":"rgba(217, 220, 235, 1)","backgroundColor":"rgba(0, 0, 0, 0)","widgetFontColor":"rgba(217, 220, 235, 1)"}'></div></div></div>
+<div class="hx-tv-chart" id="hx-tv-chart" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" data-tv-config='{"symbols":[["Gold","OANDA:XAUUSD|1D"],["S&P 500","FOREXCOM:SPXUSD|1D"],["FTSE 100","FOREXCOM:UKXGBP|1D"],["GBP/USD","FX:GBPUSD|1D"],["Bitcoin","BITSTAMP:BTCUSD|1D"]],"chartOnly":false,"width":"100%","height":"100%","locale":"en","colorTheme":"dark","autosize":true,"showVolume":false,"showMA":false,"hideDateRanges":false,"hideMarketStatus":false,"hideSymbolLogo":false,"scalePosition":"right","scaleMode":"Normal","fontFamily":"-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif","fontSize":"10","noTimeScale":false,"valuesTracking":"1","changeMode":"price-and-percent","chartType":"area","lineWidth":2,"lineType":0,"dateRanges":["1d|1","1m|30","3m|60","12m|1D","60m|1W","all|1M"],"isTransparent":true,"lineColor":"rgba(242, 169, 59, 1)","topColor":"rgba(242, 169, 59, 0.35)","bottomColor":"rgba(242, 169, 59, 0)","gridLineColor":"rgba(255, 255, 255, 0.06)","fontColor":"rgba(217, 220, 235, 1)","backgroundColor":"rgba(0, 0, 0, 0)","widgetFontColor":"rgba(217, 220, 235, 1)"}'></div></div></div>
 <div class="hx-card" data-depth="1.8" style="top: -38px; right: -22px"><div class="hx-card-top"><span class="hx-time">13:30</span><span class="hx-tag">Economic data</span></div><div class="hx-card-title">US CPI vs forecast</div><div class="hx-card-sub">What it means for rate cuts</div></div>
 <div class="hx-card" data-depth="2.2" style="bottom: -34px; left: -26px"><div class="hx-card-top"><span class="hx-time">08:00</span><span class="hx-tag">Morning briefing</span></div><div class="hx-card-title">Today’s trade ideas</div><div class="hx-card-sub">FX, gold and equities setups</div></div>
 </div>

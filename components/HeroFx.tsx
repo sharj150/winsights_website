@@ -206,8 +206,8 @@ export default function HeroFx() {
           for (let i = 1; i < pts.length; i++) ctx.lineTo(x(i), yAt(i));
         };
         const grad = ctx.createLinearGradient(0, top(), 0, h);
-        grad.addColorStop(0, "rgba(242,193,78,0.10)");
-        grad.addColorStop(1, "rgba(242,193,78,0)");
+        grad.addColorStop(0, "rgba(242,169,59,0.10)");
+        grad.addColorStop(1, "rgba(242,169,59,0)");
         path();
         ctx.lineTo(x(pts.length - 1), h);
         ctx.lineTo(x(0), h);
@@ -215,14 +215,14 @@ export default function HeroFx() {
         ctx.fillStyle = grad;
         ctx.fill();
         path();
-        ctx.strokeStyle = "rgba(242,193,78,0.32)";
+        ctx.strokeStyle = "rgba(242,169,59,0.32)";
         ctx.lineWidth = 2;
         ctx.lineJoin = "round";
         ctx.stroke();
         // last price marker
         const li = pts.length - 2;
         ctx.setLineDash([3, 6]);
-        ctx.strokeStyle = "rgba(242,193,78,0.22)";
+        ctx.strokeStyle = "rgba(242,169,59,0.22)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, yAt(li));
