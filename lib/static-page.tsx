@@ -15,7 +15,7 @@ export function StaticPage({ html, ld, className }: { html: string; ld?: string;
           dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }}
         />
       ))}
-      <main className={className} dangerouslySetInnerHTML={{ __html: read(html) }} />
+      <main className={className} dangerouslySetInnerHTML={{ __html: read(html).replace("<!--PHONE_MENU-->", read("phone-menu.html")) }} />
     </>
   );
 }

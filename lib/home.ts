@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { previewLinks } from "./preview";
 
 // Set to false to hide the 30-day free trial (trial card, hero/nav/CTA buttons fall back to membership).
 export const TRIAL_ENABLED = true;
@@ -9,35 +10,26 @@ export const NEWSLETTER_URL = "https://winsights.beehiiv.com/subscribe?utm_sourc
 
 // Instagram Reel links for the "Watch" section (e.g. "https://www.instagram.com/reel/ABC123/").
 // Leave empty to show a compact "follow us" band instead of embedded videos.
-// Reels section is switched off: put <!--REELS_SECTION--> back in content/home-v2.html (after the founder section) to show it again.
+// Reels section is switched off: put <!--REELS_SECTION--> back in content/home-v3.html (after the founder section) to show it again.
 export const REELS: string[] = [];
 
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), "content", file), "utf8");
 
-export function renderHome(file: string): string {
-  const trial = TRIAL_ENABLED ? read("trial-section.html") : "";
-  const newsletter = NEWSLETTER_URL
-    ? read("newsletter-section.html").replace("__NEWSLETTER_URL__", NEWSLETTER_URL)
-    : "";
-  let html = read(file)
-    .replace("<!--TRIAL_SECTION-->", trial)
-    .replace("<!--NEWSLETTER_SECTION-->", newsletter)
-    .replace("<!--REELS_SECTION-->", reelsSection());
-  if (TRIAL_ENABLED) {
-    // Older layout (home-v2): turn the hero's second button into a trial button.
-    html = html
-      .replace(">See what’s inside</a>", ">Try it free for 30 days</a>")
-      .replace(
-        '<a href="#inside" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px; padding: 16px 26px',
-        '<a href="#trial" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 18px; padding: 16px 26px'
-      );
-  } else {
+// The homepage is content/home-v3.html, with its opening screen, trial card, newsletter card and footer in files of their own.
+export function renderHome(): string {
+  let html = read("home-v3.html")
+    .replace("<!--HERO-->", read("hero-v3.html").replace("<!--PHONE_MENU-->", read("phone-menu.html")))
+    .replace("<!--TRIAL_SECTION-->", TRIAL_ENABLED ? read("trial-section.html") : "")
+    .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").replace("__NEWSLETTER_URL__", NEWSLETTER_URL) : "")
+    .replace("<!--REELS_SECTION-->", reelsSection())
+    .replace("<!--FOOTER-->", read("footer.html"));
+  if (!TRIAL_ENABLED) {
     html = html
       .split('href="#trial"').join('href="#membership"')
       .split("Start your 30-day free trial").join("Become a member")
       .split("Start free trial").join("Join now");
   }
-  return html + faqSchema(html);
+  return previewLinks(html) + faqSchema(html);
 }
 
 function reelsSection(): string {

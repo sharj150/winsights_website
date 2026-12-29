@@ -38,3 +38,109 @@ body {
   }
 }
 
+/* Phone menu, shared by every page (content/phone-menu.html) */
+.pm {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .pm {
+    display: block;
+    position: relative;
+  }
+  .pm summary {
+    list-style: none;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+  .pm summary::-webkit-details-marker {
+    display: none;
+  }
+  .pm-panel {
+    position: absolute;
+    right: 0;
+    top: 54px;
+    z-index: 60;
+    width: min(calc(100vw - 32px), 300px);
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 24px 60px rgba(0, 5, 40, 0.45);
+  }
+  .pm-panel a {
+    display: block;
+    padding: 13px 16px;
+    border-radius: 10px;
+    color: #0b1033 !important;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .pm-panel .pm-login {
+    margin-top: 6px;
+    background: #eef0f8;
+    color: #001470 !important;
+  }
+  .nav-links {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  .nav-name {
+    font-size: 16px !important;
+  }
+  .nav-trial {
+    font-size: 15px !important;
+    padding: 12px 14px !important;
+    white-space: nowrap;
+  }
+}
+
+/* Preview website only (lib/preview.ts) */
+.preview-bar {
+  background: #f2a93b;
+  color: #000a45;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 7px 16px;
+}
+.preview-checkout {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 5, 40, 0.7);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.preview-checkout:target {
+  display: flex;
+}
+.preview-checkout > div {
+  background: #ffffff;
+  color: #0b1033;
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.preview-checkout a {
+  align-self: flex-start;
+  background: #001470;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 600;
+}

@@ -14,7 +14,8 @@ export default function HeroFx() {
 
     // TradingView widgets (real market data)
     hero.querySelectorAll<HTMLElement>("[data-tv-src]").forEach((slot) => {
-      if (slot.dataset.tvLoaded) return;
+      // The chart is hidden on phones, so don't download it there.
+      if (slot.dataset.tvLoaded || !slot.getClientRects().length) return;
       slot.dataset.tvLoaded = "1";
       const wrap = document.createElement("div");
       wrap.className = "tradingview-widget-container";
@@ -63,6 +64,25 @@ export default function HeroFx() {
     status();
     const clockTimer = window.setInterval(status, 15000);
     cleanups.push(() => window.clearInterval(clockTimer));
+
+    // Phones: close the menu once a link is tapped, and show the bottom bar only after the main trial button has scrolled away
+    const menu = hero.querySelector<HTMLDetailsElement>(".pm");
+    const closeMenu = (e: Event) => {
+      if (menu && (e.type === "keydown" ? (e as KeyboardEvent).key === "Escape" : !(e.target as HTMLElement).closest(".pm summary"))) menu.open = false;
+    };
+    document.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", closeMenu);
+    cleanups.push(() => {
+      document.removeEventListener("click", closeMenu);
+      document.removeEventListener("keydown", closeMenu);
+    });
+    const bar = document.getElementById("hv-bar");
+    const mainCta = document.getElementById("hx-magnet");
+    if (bar && mainCta) {
+      const barIo = new IntersectionObserver(([en]) => bar.classList.toggle("away", en.isIntersecting));
+      barIo.observe(mainCta);
+      cleanups.push(() => barIo.disconnect());
+    }
 
     // Pointer: glow, card parallax, panel tilt, magnetic button
     const cards = Array.from(hero.querySelectorAll<HTMLElement>(".hx-card"));
@@ -125,18 +145,18 @@ export default function HeroFx() {
           const from = current[i];
           const to = target[i];
           if (from === to) return;
-          const steps = 5 + Math.floor(Math.random() * 5);
+          const steps = 2 + Math.floor(Math.random() * 3);
           let k = 0;
           const run = () => {
             if (k < steps) {
               setTile(tile, charset[Math.floor(Math.random() * charset.length)]);
               k++;
-              timers.push(window.setTimeout(run, 55));
+              timers.push(window.setTimeout(run, 50));
             } else {
               setTile(tile, to);
             }
           };
-          timers.push(window.setTimeout(run, i * 30));
+          timers.push(window.setTimeout(run, i * 20));
         });
         current = target;
       };
@@ -144,7 +164,7 @@ export default function HeroFx() {
         if (document.hidden) return;
         wi = (wi + 1) % words.length;
         flipTo(words[wi]);
-      }, 2600);
+      }, 6500);
       cleanups.push(() => {
         window.clearInterval(t);
         timers.forEach((x) => window.clearTimeout(x));

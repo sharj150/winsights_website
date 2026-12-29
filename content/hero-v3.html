@@ -64,18 +64,19 @@
 .hx-term:hover{color:var(--accent)!important}
 .hx-dot{color:var(--accent);font-size:8px}
 @media (max-width:980px){.hx-main{grid-template-columns:1fr;gap:40px;padding-top:18px}.hx-card{display:none}.hx-card:first-of-type{display:block;top:-26px!important;right:-6px!important;width:200px}}
-@media (max-width:760px){.hx-navtext{display:none!important}.hx-status{display:none!important}.hx h1{margin-top:4px}.hx{min-height:calc(100svh - 76px)}.hx-tv-chart{height:320px}.hx-card:first-of-type{display:none}}
+@media (max-width:760px){.hx-navtext{display:none!important}.hx-status,.hx-stage{display:none!important}.hx-nav{padding:14px 16px 6px;gap:8px}.hx h1{margin-top:4px}.hx{min-height:calc(100svh - 76px)}}
 @media (prefers-reduced-motion:reduce){.hx *,.hx *::before,.hx *::after{animation:none!important;transition:none!important}.hx-w,.hx-fade{opacity:1;transform:none;filter:none}}
 </style>
 <header class="hx" id="hx">
 <div class="hx-grid" aria-hidden="true"></div><canvas class="hx-bgchart" id="hx-bgchart" aria-hidden="true"></canvas><div class="hx-glow" aria-hidden="true"></div>
 <div class="hx-live"><div class="hx-tv-tape" id="hx-tv-tape" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" data-tv-config='{"symbols":[{"proName":"OANDA:XAUUSD","title":"Gold"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FOREXCOM:UKXGBP","title":"FTSE 100"},{"proName":"FX:GBPUSD","title":"GBP/USD"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},{"proName":"TVC:USOIL","title":"US oil"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"en"}'></div></div>
 <nav class="hx-nav" aria-label="Main">
-<a href="/" aria-label="Winsights home" style="display: flex; align-items: center; gap: 14px"><img src="/images/v2/logo-mark.png" alt="" style="height: 30px; width: auto; display: block"><span style="font-weight: 700; font-size: 20px; letter-spacing: 0.14em">WINSIGHTS</span></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; font-weight: 500">
-<a href="#inside" class="hx-navtext">What you get</a><a href="#newsfeed" class="hx-navtext">Newsfeed</a><a href="#day-traders" class="hx-navtext">Day traders</a><a href="#membership" class="hx-navtext">Membership</a><a href="/learn" class="hx-navtext">Learn</a>
-<a href="https://portal.winsightsmarkets.com" style="border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 10px 18px">Member login</a>
-<a href="#trial" style="color: #001470; background: #FFFFFF; border-radius: 999px; padding: 11px 20px; font-weight: 600">Start free trial</a>
+<a href="/" aria-label="Winsights home" style="display: flex; align-items: center; gap: 14px"><img src="/images/v2/logo-mark.png" alt="" style="height: 30px; width: auto; display: block"><span class="nav-name" style="font-weight: 700; font-size: 20px; letter-spacing: 0.14em">WINSIGHTS</span></a>
+<div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; font-weight: 500">
+<a href="#inside" class="hx-navtext">What you get</a><a href="#membership" class="hx-navtext">Prices</a><a href="#newsfeed" class="hx-navtext">Newsfeed</a><a href="/learn" class="hx-navtext">Learn</a>
+<a href="https://portal.winsightsmarkets.com" class="hx-navtext" style="border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 10px 18px">Member login</a>
+<a href="#trial" class="nav-trial" style="color: #001470; background: #FFFFFF; border-radius: 999px; padding: 11px 20px; font-weight: 600">Start free trial</a>
+<!--PHONE_MENU-->
 </div>
 </nav>
 <div class="hx-main">

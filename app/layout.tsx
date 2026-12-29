@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { leagueSpartan } from "./brand-fonts";
 import "./globals.css";
+import { IS_PREVIEW } from "@/lib/preview";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.winsightsmarkets.com"),
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
     images: ["/og-image.png"],
   },
-  robots: {
+  robots: IS_PREVIEW ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {
@@ -123,7 +124,17 @@ export default function RootLayout({
         />
       </head>
       <body className={`${leagueSpartan.variable} font-sans antialiased`}>
+        {IS_PREVIEW && <div className="preview-bar">PREVIEW · not the live site · checkout is switched off</div>}
         {children}
+        {IS_PREVIEW && (
+          <div id="checkout-preview" className="preview-checkout" role="dialog" aria-label="Checkout preview">
+            <div>
+              <strong>This is where the secure Stripe checkout opens.</strong>
+              <p>You’ve reached the end of the test. Nothing has been paid and no details were taken.</p>
+              <a href="#membership">Back to the page</a>
+            </div>
+          </div>
+        )}
       </body>
     </html>
   );
