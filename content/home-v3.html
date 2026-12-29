@@ -20,7 +20,7 @@
 .hv-deep .hv-small,.hv-navy .hv-small{color:#B3B9D6}
 .hv-label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#464C66}
 .hv-deep .hv-label,.hv-navy .hv-label{color:#C9CEE6}
-.hv-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:18px;line-height:1.2;padding:17px 28px;border-radius:4px;background:#001470;color:#FFFFFF;text-align:center}
+.hv-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:18px;line-height:1.2;padding:17px 28px;border-radius:999px;background:#001470;color:#FFFFFF;text-align:center}
 .hv-btn.light{background:#FFFFFF;color:#001470}
 .hv-btn.line{background:none;color:#001470;box-shadow:inset 0 0 0 1.5px #001470}
 .hv-btn.line-light{background:none;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
@@ -38,15 +38,15 @@
 .hv-note{background:#FFFFFF;border:1px solid #CFCDC4;border-top:4px solid #F2A93B;padding:clamp(22px,3vw,38px);min-width:0}
 .hv-note-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,3vw,40px);align-items:start;margin-top:24px}
 .hv-note figure{margin:0}
-.hv-note img{display:block;width:100%;height:auto;border:1px solid #E4E2DA}
+.hv-note img{display:block;width:100%;height:auto;border:1px solid #E4E2DA;border-radius:18px}
 .hv-note figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:#464C66}
 .hv-rows>div{border-top:1px solid #DCDAD2;padding:15px 0}
 .hv-rows>div:last-child{border-bottom:1px solid #DCDAD2}
-.hv-tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:2px;background:#EEF0F8;color:#001470;white-space:nowrap}
+.hv-tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#EEF0F8;color:#001470;white-space:nowrap}
 .hv-dl{margin:0;display:flex;flex-direction:column;gap:15px}
 .hv-dl dt{font-weight:600;font-size:16px}
 .hv-dl dd{margin:2px 0 0;font-size:15px;line-height:1.5;color:#464C66}
-.hv-feed{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:24px;min-width:0}
+.hv-feed{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:24px;min-width:0;border-radius:22px}
 .hv-feed ul{list-style:none;margin:14px 0 0;padding:0}
 .hv-feed li{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:17px;line-height:1.4}
 .hv-feed time{flex:0 0 46px;font-size:14px;color:#C9CEE6;font-variant-numeric:tabular-nums;padding-top:3px}
@@ -61,7 +61,7 @@
 .hv-desks dd{margin:0;font-size:16px;line-height:1.45;color:#D9DCEB}
 .hv-shot{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
 .hv-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.hv-shot img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
+.hv-shot img{display:block;width:100%;height:auto;border-radius:20px 20px 0 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
 .hv-shot figcaption{font-size:16px;line-height:1.5;color:#464C66}
 .hv-shot strong{color:#0B1033}
 .hv-steps{counter-reset:s;list-style:none;margin:0;padding:0}
@@ -106,11 +106,11 @@
 .w2-slide figcaption{font-size:15px;font-weight:600;color:#C9CEE6}
 .hv-from{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C9CEE6;line-height:18px;margin-bottom:12px}
 .hv-stars{color:#F2A93B;font-size:18px;letter-spacing:2px;line-height:1;margin-bottom:12px}
-.hv-arrow{width:48px;height:48px;border-radius:4px;border:1px solid rgba(255,255,255,.35);background:none;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hv-arrow{width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .hv-arrow[disabled]{opacity:.35;cursor:default}
-.hv-wa{position:fixed;right:20px;bottom:24px;z-index:49;display:flex;align-items:center;gap:10px;background:#25D366;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px 12px 14px;border-radius:4px;box-shadow:0 10px 28px rgba(0,10,69,.25)}
+.hv-wa{position:fixed;right:20px;bottom:24px;z-index:49;display:flex;align-items:center;gap:10px;background:#25D366;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(0,10,69,.25)}
 .hv-bar{display:none}
-.hv-social{width:44px;height:44px;border-radius:4px;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.hv-social{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
 .hv-social img{width:20px;height:20px;display:block}
 .hv footer a{color:#C9CEE6}
 @media (max-width:1000px){.hv-day{grid-template-columns:minmax(0,1fr)}.hv-who{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.hv-who>div:nth-child(odd){padding-left:0;border-left:0}.hv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.w2-slide{flex-basis:calc((100% - 20px)/2)}}
@@ -130,7 +130,7 @@
 .hv-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;background:#FFFFFF;border-top:1px solid #DCDAD2;box-shadow:0 -8px 24px rgba(0,10,69,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));transition:transform .25s ease,visibility .25s}
 .hv-bar.away{transform:translateY(110%);visibility:hidden}
 .hv-bar .hv-btn{flex:1;font-size:16px;padding:15px 16px}
-.hv-bar-wa{flex:0 0 auto;width:48px;height:48px;border-radius:4px;background:#25D366;display:flex;align-items:center;justify-content:center}
+.hv-bar-wa{flex:0 0 auto;width:48px;height:48px;border-radius:999px;background:#25D366;display:flex;align-items:center;justify-content:center}
 .hv-bar-wa img{width:22px;height:22px;display:block}
 .hv-price{font-size:44px}
 .hv-shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px 24px}
@@ -343,7 +343,7 @@
 <section id="founder" class="hv-white">
 <div class="hv-wrap">
 <div class="hv-split hv-founder">
-<img src="/images/v2/founder.png" alt="Sharjeel Khatri, founder of Winsights" loading="lazy" width="640" height="640" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#E4E2DA">
+<img src="/images/v2/founder.png" alt="Sharjeel Khatri, founder of Winsights" loading="lazy" width="640" height="640" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:24px;background:#E4E2DA">
 <div style="display:flex;flex-direction:column;gap:22px">
 <h2>Built by someone who reads the market for a living.</h2>
 <p style="font-family:var(--font-caslon),Georgia,serif;font-size:21px;line-height:1.6">“After years spent engrossed in markets and the financial space, one thing became clear to me: market intelligence shouldn’t belong only to institutions. Everyone deserves quality financial research, market transparency and the confidence to make their own informed decisions.”</p>

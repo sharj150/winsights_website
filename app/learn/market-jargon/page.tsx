@@ -29,7 +29,7 @@ export default function MarketJargonPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }}
         />
       ))}
-      <main dangerouslySetInnerHTML={{ __html: read("glossary.html") }} />
+      <main dangerouslySetInnerHTML={{ __html: read("glossary.html").replace("<!--PHONE_MENU-->", read("phone-menu.html")) }} />
     </>
   );
 }

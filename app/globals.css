@@ -69,14 +69,14 @@ body {
     z-index: 60;
     width: min(calc(100vw - 32px), 300px);
     background: #ffffff;
-    border-radius: 4px;
+    border-radius: 18px;
     padding: 8px;
     box-shadow: 0 24px 60px rgba(0, 5, 40, 0.45);
   }
   .pm-panel a {
     display: block;
     padding: 13px 16px;
-    border-radius: 4px;
+    border-radius: 12px;
     color: #0b1033 !important;
     font-size: 17px;
     font-weight: 600;
@@ -131,7 +131,7 @@ body {
 .preview-checkout > div {
   background: #ffffff;
   color: #0b1033;
-  border-radius: 4px;
+  border-radius: 18px;
   padding: 28px;
   max-width: 420px;
   display: flex;
@@ -144,7 +144,7 @@ body {
   align-self: flex-start;
   background: #001470;
   color: #ffffff;
-  border-radius: 4px;
+  border-radius: 999px;
   padding: 12px 22px;
   font-weight: 600;
 }
