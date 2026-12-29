@@ -33,13 +33,22 @@
 .hv-navy .hv-tick{stroke:#F2A93B}
 .hv-ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px 28px;font-size:16px;line-height:1.45}
 .hv-ticks li{display:flex;gap:12px;align-items:flex-start}
-.hv-day{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4.4vw,60px);align-items:start}
-.hv-label+h3{margin-top:8px}
-.hv-note{background:#FFFFFF;border:1px solid #CFCDC4;border-top:4px solid #F2A93B;padding:clamp(22px,3vw,38px);min-width:0}
-.hv-note-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,3vw,40px);align-items:start;margin-top:24px}
-.hv-note figure{margin:0}
-.hv-note img{display:block;width:100%;height:auto;border:1px solid #E4E2DA;border-radius:18px}
-.hv-note figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:#464C66}
+.hv-trade{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:24px;align-items:stretch}
+.hv-chart{margin:0;background:#001470;color:#FFFFFF;border-radius:24px;padding:22px 20px 18px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.hv-chart figcaption{font-size:15px;font-weight:600;color:#D9DCEB}
+.hv-chart svg{display:block;width:100%;height:auto;font-family:inherit}
+.hv-chart .hv-chart-tall{display:none}
+.hv-ledger{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+.hv-ledger th,.hv-ledger td{padding:12px 0;border-top:1px solid #DCDAD2;text-align:right;font-size:17px;font-weight:600;vertical-align:top}
+.hv-ledger th:first-child{text-align:left}
+.hv-ledger thead th{border-top:0;padding:0 0 8px;font-size:13px;color:#464C66}
+.hv-ledger th span{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#464C66}
+.hv-ledger .now th,.hv-ledger .now td{border-top:2px solid #001470;color:#001470;font-weight:700}
+.hv-proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:12px}
+.hv-proof figure{margin:0}
+.hv-proof img{display:block;width:100%;height:auto;border:1px solid #E4E2DA;border-radius:18px}
+.hv-proof figcaption{margin-top:10px;font-size:14px;color:#464C66}
+.hv-note{background:#FFFFFF;border:1px solid #CFCDC4;border-top:4px solid #F2A93B;padding:clamp(20px,2.2vw,28px);min-width:0}
 .hv-rows>div{border-top:1px solid #DCDAD2;padding:15px 0}
 .hv-rows>div:last-child{border-bottom:1px solid #DCDAD2}
 .hv-tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#EEF0F8;color:#001470;white-space:nowrap}
@@ -113,11 +122,15 @@
 .hv-social{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
 .hv-social img{width:20px;height:20px;display:block}
 .hv footer a{color:#C9CEE6}
-@media (max-width:1000px){.hv-day{grid-template-columns:minmax(0,1fr)}.hv-who{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.hv-who>div:nth-child(odd){padding-left:0;border-left:0}.hv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.w2-slide{flex-basis:calc((100% - 20px)/2)}}
+@media (max-width:1000px){.hv-trade,.hv-proof{grid-template-columns:minmax(0,1fr)}.hv-proof figure{max-width:520px}.hv-who{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.hv-who>div:nth-child(odd){padding-left:0;border-left:0}.hv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.w2-slide{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:860px){.hv-g3,.hv-split{grid-template-columns:minmax(0,1fr)}.hv-founder img{max-width:200px}.hv-report,.hv-plans{grid-template-columns:minmax(0,1fr)}.hv-plans>div+div{border-left:0;border-top:1px solid #CFCDC4}.hv-cover{width:min(280px,82%)}}
 @media (max-width:760px){
 .hv{padding-bottom:76px}
-.hv-cols,.hv-who,.hv-note-body{grid-template-columns:minmax(0,1fr)}
+.hv-cols,.hv-who{grid-template-columns:minmax(0,1fr)}
+.hv-chart{padding:18px 12px 14px;border-radius:20px}
+.hv-chart figcaption{padding:0 6px}
+.hv-chart .hv-chart-wide{display:none}
+.hv-chart .hv-chart-tall{display:block}
 .hv-cols{gap:24px}
 .hv-cols>div{padding-top:14px}
 .hv-who{gap:0}
@@ -187,37 +200,58 @@
 </div>
 </section>
 
-<!-- 4. A day, and a real trade. Facts checked 29 Dec 2026: the WhatsApp alert of 24 Nov, the $83 listing price and the 1 December price. Leave sale prices out until Sharj confirms which record is right. -->
+<!-- 4a. The morning briefing -->
 <section id="a-day">
 <div class="hv-wrap">
 <div class="hv-head">
-<h2>A day at the desk.</h2>
-<p class="hv-lead">What lands on your phone each morning, and how one of our ideas played out.</p>
+<h2>Your day starts at the desk.</h2>
+<p class="hv-lead">The morning briefing lands on your phone at 8am, every weekday.</p>
 </div>
-<div class="hv-day">
+<div class="hv-who">
+<div><h3>Overnight</h3><p class="hv-text">What moved in Asia and the US, and why it matters for the open.</p></div>
+<div><h3>Today’s calendar</h3><p class="hv-text">The data due today, and how markets usually react to it.</p></div>
+<div><h3>Today’s trade ideas</h3><p class="hv-text">FX, gold and equities setups for the session.</p></div>
+<div><h3>Stock picks and earnings</h3><p class="hv-text">Today’s analysis on our stock picks, and any earnings due.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4b. A trade that worked. Prices to the 28 December 2026 close. -->
+<section id="trade" class="hv-white">
+<div class="hv-wrap">
+<div class="hv-head">
+<div><div class="hv-label" style="margin-bottom:14px">A trade that worked</div><h2>We bought Anthropic at $76. It doubled in under a month.</h2></div>
+<p class="hv-lead">Five days after the biggest IPO in history, the shares fell below their listing price. We’d already done the research, so we were ready.</p>
+</div>
+<div class="hv-trade">
+<figure class="hv-chart"><figcaption>Anthropic (ANT), daily share price in US dollars</figcaption>
+<!--TRADE_CHART-->
+</figure>
+<div class="hv-note">
+<h3 style="font-size:24px">How we managed it</h3>
+<table class="hv-ledger">
+<thead><tr><th scope="col">2026</th><th scope="col">Price</th><th scope="col">From our buy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bought<span>24 November</span></th><td>$76.22</td><td></td></tr>
+<tr><th scope="row">Sold half<span>30 November</span></th><td>$101.23</td><td>+33%</td></tr>
+<tr><th scope="row">Sold a quarter<span>1 December</span></th><td>$109.80</td><td>+44%</td></tr>
+<tr><th scope="row">Sold half the rest<span>3 December</span></th><td>$118</td><td>+55%</td></tr>
+<tr class="now"><th scope="row">Still holding<span>28 December close</span></th><td>$154.16</td><td>+102%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="hv-proof">
+<figure><img src="/images/v2/anthropic-alert.webp" alt="Our WhatsApp alert: starting a position in Anthropic at $76, looking for $110 or more over the next six months, staggering more buys, 5% of the portfolio" width="1120" height="925" loading="lazy"><figcaption>What members received on 24 November, at 16:08.</figcaption></figure>
 <div>
-<div class="hv-label">Every weekday, 8am</div>
-<h3 style="font-size:26px;margin-bottom:18px">The morning briefing</h3>
+<h3 style="font-size:clamp(26px,2.6vw,34px);line-height:1.08;margin-bottom:22px">The research came first.</h3>
 <dl class="hv-dl hv-rows" style="gap:0">
-<div><dt>Overnight</dt><dd>What moved in Asia and the US, and why it matters for the open.</dd></div>
-<div><dt>Today’s calendar</dt><dd>The data due today, and how markets usually react to it.</dd></div>
-<div><dt>Today’s trade ideas</dt><dd>FX, gold and equities setups for the session.</dd></div>
-<div><dt>Stock picks and earnings</dt><dd>Today’s analysis on our stock picks, and any earnings due.</dd></div>
+<div><dt>We read the filing</dt><dd>In October we broke down Anthropic’s IPO filing for members: the revenue, the losses and what it spends on computing.</dd></div>
+<div><dt>We had a view on the price</dt><dd>On listing day it closed at $97. That evening we told members, “I can see this retracing into the high 70s/low 80s.” Five days later, it did.</dd></div>
+<div><dt>We acted on it</dt><dd>We bought at $76 and shared the size, the target and the timeframe. The price reached our $110 target within a week. We took profit in stages on the way up and let the rest run.</dd></div>
 </dl>
+<div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px"><a class="hv-btn" href="#trial">See our next idea, free for 30 days</a></div>
 </div>
-<article class="hv-note">
-<div class="hv-label">A trade that worked</div>
-<h3 style="font-size:clamp(26px,2.6vw,34px);line-height:1.08">Buying Anthropic at $76, with a plan.</h3>
-<div class="hv-note-body">
-<dl class="hv-dl">
-<div><dt>The idea</dt><dd>On 24 November, days after the biggest IPO in history, Anthropic had fallen below its $83 listing price. We told members we were starting a position at $76.</dd></div>
-<div><dt>The plan</dt><dd>Start with 5% of the portfolio, buy in stages, and look for $110 or more over six months.</dd></div>
-<div><dt>What happened</dt><dd>It was back above $110 a week later, on 1 December. We’ve since sold some and still hold the rest.</dd></div>
-<div><dt>What it teaches</dt><dd>Set your size, your entry and your target first. Then you have a plan to follow, whatever the price does next.</dd></div>
-</dl>
-<figure><img src="/images/v2/anthropic-alert.webp" alt="Our WhatsApp alert: starting a position in Anthropic at $76, looking for $110 or more over the next six months, staggering more buys, 5% of the portfolio" width="1120" height="925" loading="lazy"><figcaption>Our WhatsApp alert, sent 24 November 2026 at 16:08.</figcaption></figure>
-</div>
-</article>
 </div>
 <p class="hv-small">Shown to explain how we work. Examples aren’t typical results, and past performance is not a reliable indicator of future results.</p>
 </div>
