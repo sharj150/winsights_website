@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Interactions for the full-screen hero (content/hero-v3.html): live TradingView widgets,
-// background price-action line, cursor glow, 3D panel tilt, card parallax, magnetic CTA, cycling headline
+// background price-action line, cursor glow, 3D panel tilt, card parallax, cycling headline
 // word and a live London clock with London / New York session status.
 export default function HeroFx() {
   useEffect(() => {
@@ -65,7 +65,7 @@ export default function HeroFx() {
     const clockTimer = window.setInterval(status, 15000);
     cleanups.push(() => window.clearInterval(clockTimer));
 
-    // Phones: close the menu once a link is tapped, and show the bottom bar only after the main trial button has scrolled away
+    // Phones: close the menu once a link is tapped
     const menu = hero.querySelector<HTMLDetailsElement>(".pm");
     const closeMenu = (e: Event) => {
       if (menu && (e.type === "keydown" ? (e as KeyboardEvent).key === "Escape" : !(e.target as HTMLElement).closest(".pm summary"))) menu.open = false;
@@ -76,18 +76,9 @@ export default function HeroFx() {
       document.removeEventListener("click", closeMenu);
       document.removeEventListener("keydown", closeMenu);
     });
-    const bar = document.getElementById("hv-bar");
-    const mainCta = document.getElementById("hx-magnet");
-    if (bar && mainCta) {
-      const barIo = new IntersectionObserver(([en]) => bar.classList.toggle("away", en.isIntersecting));
-      barIo.observe(mainCta);
-      cleanups.push(() => barIo.disconnect());
-    }
-
-    // Pointer: glow, card parallax, panel tilt, magnetic button
+    // Pointer: glow, card parallax, panel tilt
     const cards = Array.from(hero.querySelectorAll<HTMLElement>(".hx-card"));
     const panel = document.getElementById("hx-panel");
-    const magnet = document.getElementById("hx-magnet");
     const onMove = (e: PointerEvent) => {
       const r = hero.getBoundingClientRect();
       const x = e.clientX - r.left;
@@ -102,17 +93,10 @@ export default function HeroFx() {
         c.style.transform = `translate3d(${dx * d * -12}px, ${dy * d * -12}px, 0)`;
       });
       if (panel) panel.style.transform = `rotateY(${dx * 6}deg) rotateX(${dy * -5}deg)`;
-      if (magnet) {
-        const b = magnet.getBoundingClientRect();
-        const mx = e.clientX - (b.left + b.width / 2);
-        const my = e.clientY - (b.top + b.height / 2);
-        magnet.style.transform = Math.hypot(mx, my) < 150 ? `translate(${mx * 0.18}px, ${my * 0.25}px)` : "";
-      }
     };
     const onLeave = () => {
       cards.forEach((c) => (c.style.transform = ""));
       if (panel) panel.style.transform = "";
-      if (magnet) magnet.style.transform = "";
     };
     hero.addEventListener("pointermove", onMove);
     hero.addEventListener("pointerleave", onLeave);

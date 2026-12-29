@@ -19,6 +19,7 @@ const read = (file: string) => fs.readFileSync(path.join(process.cwd(), "content
 export function renderHome(): string {
   let html = read("home-v3.html")
     .replace("<!--HERO-->", read("hero-v3.html").replace("<!--PHONE_MENU-->", read("phone-menu.html")))
+    .replace("<!--CHAT_DEMO-->", () => read("chat-demo.html"))
     .replace("<!--TRADE_CHART-->", () => read("trade-chart.html"))
     .replace("<!--TRIAL_SECTION-->", TRIAL_ENABLED ? read("trial-section.html") : "")
     .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").split("__NEWSLETTER_URL__").join(NEWSLETTER_URL) : "")

@@ -1,0 +1,397 @@
+// The free guides at /learn/<slug>. Add one here and it appears on the Learn page, the site map and its own page.
+export type Guide = {
+  slug: string;
+  topic: string;
+  title: string;
+  line: string; // the one-sentence answer, shown at the top of the page
+  parts: [heading: string, ...paragraphs: string[]][];
+  example: { title: string; rows: [string, string][]; note: string };
+  remember: string[];
+  next: string[]; // slugs, or "market-jargon"
+};
+
+export const TOPICS: [name: string, intro: string][] = [
+  ["Investing basics", "The words you meet first, and the ideas everything else is built on."],
+  ["Reading a company", "What the numbers mean when people talk about a stock."],
+  ["The economy", "The data and decisions that move every market at once."],
+  ["Trading", "How a trade is planned, sized and managed."],
+  ["Crypto", "The two ideas that explain most crypto headlines."],
+];
+
+export const GUIDES: Guide[] = [
+  // Investing basics
+  {
+    slug: "what-is-a-share",
+    topic: "Investing basics",
+    title: "What is a share?",
+    line: "A share is a small slice of a company. Own one, and you own part of the business.",
+    parts: [
+      ["How it works", "Companies sell shares to raise money. Once a company is listed on a stock exchange, such as London or New York, anyone can buy and sell its shares while the market is open.", "“Stock”, “share” and “equity” mean much the same thing in everyday use."],
+      ["How shares make money", "There are two ways. The price can rise, so your slice is worth more than you paid. Or the company can pay out some of its profit in cash, which is called a dividend."],
+      ["What moves the price", "A share price reflects what people expect the company to earn in future. Results, interest rates, new products and news all change that expectation, so they all move the price."],
+    ],
+    example: { title: "Ten shares at £20", rows: [["You buy", "10 × £20 = £200"], ["The price rises to £25", "10 × £25 = £250"], ["Gain", "£50, or 25%"], ["A 50p dividend per share", "£5 in cash"]], note: "Work in percentages. A £5 move means a lot on a £20 share and very little on a £500 one." },
+    remember: ["A share is part-ownership of a real business.", "You can gain from the price, from dividends, or both.", "Prices move on what people expect next, more than on what has already happened."],
+    next: ["what-is-market-cap", "dividends-explained", "what-is-a-stock-market-index"],
+  },
+  {
+    slug: "what-is-a-stock-market-index",
+    topic: "Investing basics",
+    title: "What is a stock market index?",
+    line: "An index tracks a group of shares as one number, so you can see how a whole market is doing at a glance.",
+    parts: [
+      ["The ones you’ll hear about", "The FTSE 100 follows 100 of the largest companies listed in London. The S&P 500 follows about 500 large US companies. The Nasdaq-100 follows 100 of the largest non-financial companies on the Nasdaq exchange, so it leans towards technology."],
+      ["How it’s worked out", "Most big indices are weighted by size. A move in the largest company counts for far more than the same move in the smallest, which is why a handful of giants can lift an index on a day when most shares fall."],
+      ["How people use it", "Investors use an index as a yardstick for their own results. You can’t buy an index directly, but you can buy a fund that follows one."],
+    ],
+    example: { title: "A two-company index", rows: [["Company A, worth £900m, rises 2%", "+£18m"], ["Company B, worth £100m, falls 10%", "−£10m"], ["The index, worth £1,000m", "+£8m, or +0.8%"]], note: "Half the companies fell sharply, and the index still went up. Size decides." },
+    remember: ["An index is a scoreboard for a group of shares.", "Bigger companies usually count for more.", "Check what’s inside an index before you compare two of them."],
+    next: ["etfs-and-index-funds", "bull-and-bear-markets", "what-is-market-cap"],
+  },
+  {
+    slug: "etfs-and-index-funds",
+    topic: "Investing basics",
+    title: "ETFs and index funds explained",
+    line: "Both let you buy a whole basket of investments in one go. The main difference is how you buy them.",
+    parts: [
+      ["What they have in common", "An index fund copies an index, such as the FTSE 100, by holding the companies in it. One purchase spreads your money across all of them. Most ETFs do the same job."],
+      ["What’s different", "ETF stands for exchange-traded fund. It trades on a stock exchange, so its price moves all day like a share. A traditional index fund is priced once a day, and you buy it from a fund platform."],
+      ["Words on the label", "The ongoing charge is the yearly cost, taken from the fund for you. “Accumulating” means dividends are reinvested. “Distributing” means they’re paid out to you."],
+    ],
+    example: { title: "What fees do to £10,000", rows: [["Fund with a 0.1% charge", "£10 a year"], ["Fund with a 0.8% charge", "£80 a year"], ["Difference", "£70, every year"]], note: "The gap grows with your pot, so the charge is worth checking first." },
+    remember: ["One purchase can spread your money across hundreds of companies.", "ETFs trade all day. Index funds are priced once a day.", "Compare the ongoing charge and what the fund holds."],
+    next: ["what-is-a-stock-market-index", "pound-cost-averaging", "stocks-and-shares-isa"],
+  },
+  {
+    slug: "stocks-and-shares-isa",
+    topic: "Investing basics",
+    title: "What is a stocks and shares ISA?",
+    line: "It’s an account that shelters your investments from UK tax. You pay no tax on the gains or dividends inside it.",
+    parts: [
+      ["How it works", "An ISA is a wrapper, and you choose what goes inside. In a stocks and shares ISA that can be shares, funds, ETFs and bonds. In a cash ISA it’s savings."],
+      ["How much you can put in", "The allowance is £20,000 across all your ISAs in the 2026/27 tax year, which runs from 6 April to 5 April. It doesn’t roll over: what you don’t use by 5 April is gone, and a new allowance begins. Rules can change, so check gov.uk for the latest."],
+      ["Why people start here", "Outside an ISA you may owe tax on gains and dividends above certain limits. Inside one, there’s nothing to work out and nothing to declare."],
+    ],
+    example: { title: "£5,000 that grows to £8,000", rows: [["You put in", "£5,000"], ["It grows to", "£8,000"], ["Gain", "£3,000"], ["UK tax on the gain in an ISA", "£0"]], note: "Your investments can go up or down in value. The ISA changes the tax, not the risk." },
+    remember: ["An ISA is the wrapper. You choose the investments.", "The yearly allowance doesn’t roll over.", "Gains and dividends inside an ISA are free of UK tax."],
+    next: ["etfs-and-index-funds", "compounding-explained", "pound-cost-averaging"],
+  },
+  {
+    slug: "pound-cost-averaging",
+    topic: "Investing basics",
+    title: "What is pound-cost averaging?",
+    line: "It means investing the same amount at regular intervals, whatever the price is doing.",
+    parts: [
+      ["How it works", "Pick an amount and a date, such as £100 on the first of every month. When the price is low, your £100 buys more. When it’s high, it buys less. Your average cost evens out over time."],
+      ["Why people like it", "Nobody can reliably pick the perfect day to buy. A regular amount removes that decision, and turns investing into a habit."],
+      ["The trade-off", "If a market climbs steadily, putting everything in at the start would have done better. Averaging gives up some of that in return for a smoother ride."],
+    ],
+    example: { title: "£100 a month for four months", rows: [["Month 1, price £10", "10 shares"], ["Month 2, price £8", "12.5 shares"], ["Month 3, price £5", "20 shares"], ["Month 4, price £10", "10 shares"], ["£400 buys 52.5 shares", "£7.62 each on average"]], note: "The average price over those months was £8.25. Buying more when it was cheap brought the cost down to £7.62." },
+    remember: ["Same amount, same day, every time.", "You buy more when prices are low.", "It’s often called DCA, short for dollar-cost averaging."],
+    next: ["compounding-explained", "etfs-and-index-funds", "stocks-and-shares-isa"],
+  },
+  {
+    slug: "compounding-explained",
+    topic: "Investing basics",
+    title: "Compounding explained",
+    line: "Compounding is earning returns on your past returns, so growth speeds up the longer you leave it.",
+    parts: [
+      ["How it works", "In year one you earn a return on what you put in. In year two you earn it on that plus the first year’s growth. Each year starts from a bigger number than the last."],
+      ["Why time matters most", "The early years look slow and the later ones do the heavy lifting. Starting sooner often beats starting bigger."],
+      ["A quick sum to remember", "The rule of 72: divide 72 by the yearly return to see roughly how many years it takes to double. At 7% a year, that’s about 10 years."],
+    ],
+    example: { title: "£1,000 growing at a steady 7% a year", rows: [["After 10 years", "£1,967"], ["After 20 years", "£3,870"], ["After 30 years", "£7,612"]], note: "This shows the maths. Real markets move up and down from year to year." },
+    remember: ["Growth builds on growth.", "Time does more of the work than the amount.", "Fees compound too, so they’re worth keeping low."],
+    next: ["pound-cost-averaging", "dividends-explained", "stocks-and-shares-isa"],
+  },
+  {
+    slug: "bull-and-bear-markets",
+    topic: "Investing basics",
+    title: "Bull and bear markets explained",
+    line: "A bull market is a long stretch of rising prices. A bear market is a long stretch of falling ones.",
+    parts: [
+      ["Where the line is", "The usual rule is 20%. A fall of 20% or more from a recent high is a bear market, and a rise of 20% or more from a low is a bull market. A fall of 10% is called a correction."],
+      ["What drives them", "Bull markets tend to come with growing profits, and confidence that they’ll keep growing. Bear markets tend to come with rising interest rates, a slowing economy or a shock nobody saw coming."],
+      ["How people use the words", "“I’m bullish on gold” means “I think gold will rise”. “Bearish” means the opposite. You can be bullish on one thing and bearish on another."],
+    ],
+    example: { title: "An index falls from 8,000 to 6,400", rows: [["The fall", "1,600 points, or 20%"], ["What it’s called", "A bear market"], ["Rise needed to get back to 8,000", "25%"]], note: "A 20% fall needs a 25% rise to recover, because the rise starts from a smaller number." },
+    remember: ["20% up from a low: bull. 20% down from a high: bear.", "10% down is a correction.", "Bullish and bearish describe a view, as well as a market."],
+    next: ["risk-on-and-risk-off", "long-and-short", "what-is-a-stock-market-index"],
+  },
+
+  // Reading a company
+  {
+    slug: "what-is-market-cap",
+    topic: "Reading a company",
+    title: "What is market cap?",
+    line: "Market cap is what the stock market says a whole company is worth: the share price times the number of shares.",
+    parts: [
+      ["Why the share price isn’t enough", "A £100 share can belong to a smaller company than a £10 share. The price only tells you the cost of one slice. Market cap tells you the size of the whole."],
+      ["The size groups", "You’ll hear large cap, mid cap and small cap. Large companies tend to be steadier. Smaller ones can grow faster, and their prices usually swing more."],
+      ["Where it matters", "Most big indices are weighted by market cap, so the largest companies have the most pull. It’s also the starting point for judging whether a company looks expensive."],
+    ],
+    example: { title: "Which company is bigger?", rows: [["Company A: £10 a share, 1 billion shares", "£10bn"], ["Company B: £100 a share, 50 million shares", "£5bn"]], note: "Company A’s shares cost a tenth of the price, and the company is twice the size." },
+    remember: ["Market cap = share price × number of shares.", "Compare companies by market cap, never by share price.", "Bigger usually means steadier."],
+    next: ["pe-ratio-explained", "what-is-a-stock-market-index", "what-is-an-ipo"],
+  },
+  {
+    slug: "pe-ratio-explained",
+    topic: "Reading a company",
+    title: "The P/E ratio explained",
+    line: "The P/E ratio shows how much you pay for each £1 of a company’s yearly profit.",
+    parts: [
+      ["How it’s worked out", "P/E stands for price to earnings. Divide the share price by earnings per share, which is the yearly profit split across every share."],
+      ["What it tells you", "A high P/E usually means investors expect fast growth. A low one can mean a bargain, or a business people have doubts about. The number starts the question, and your research answers it."],
+      ["Compare like with like", "A bank and a software company grow in different ways, so their P/Es differ too. Compare a company with its rivals and with its own past. Check whether it’s “trailing” (last year’s profit) or “forward” (next year’s forecast)."],
+    ],
+    example: { title: "A £30 share", rows: [["Share price", "£30"], ["Earnings per share", "£2"], ["P/E ratio", "30 ÷ 2 = 15"]], note: "You’re paying £15 for each £1 of yearly profit." },
+    remember: ["P/E = share price ÷ earnings per share.", "A high P/E means high expectations.", "Only compare similar companies."],
+    next: ["earnings-season-explained", "what-is-market-cap", "dividends-explained"],
+  },
+  {
+    slug: "earnings-season-explained",
+    topic: "Reading a company",
+    title: "Earnings season explained",
+    line: "Earnings season is the few weeks, four times a year, when most big US companies report their results.",
+    parts: [
+      ["What gets reported", "Three things matter most. Revenue is the money coming in. Earnings per share is the profit for each share. Guidance is what the company expects next. Many UK companies report full results twice a year instead."],
+      ["Beat, miss and in line", "Analysts publish forecasts before every report. Better than forecast is a beat, worse is a miss, and close to it is in line. The share price reacts to the gap between the result and the forecast."],
+      ["Why good results can sink a share", "Guidance is about the future, and so are share prices. A company can beat every forecast, sound careful about the next quarter, and still fall."],
+    ],
+    example: { title: "A beat that falls", rows: [["Forecast earnings per share", "$1.00"], ["Reported", "$1.10, a 10% beat"], ["Guidance for next quarter", "Below forecasts"], ["Likely first move", "Down"]], note: "Read the guidance before you decide whether a report was good." },
+    remember: ["Watch revenue, earnings per share and guidance.", "Prices react to the surprise, not the size of the number.", "Guidance often matters most."],
+    next: ["pe-ratio-explained", "what-is-an-ipo", "what-is-market-cap"],
+  },
+  {
+    slug: "dividends-explained",
+    topic: "Reading a company",
+    title: "Dividends explained",
+    line: "A dividend is a share of a company’s profit, paid to you in cash for owning the stock.",
+    parts: [
+      ["Who pays them", "Steady, established companies often do: banks, energy firms, supermarkets. Fast-growing companies often pay nothing, because they put the money back into the business."],
+      ["What dividend yield means", "The yield is the yearly dividend as a percentage of the share price. It lets you compare the income from different shares. It moves when the price moves, even if the dividend stays the same."],
+      ["The date that matters", "To get the next payment, you need to own the share before its ex-dividend date. The price usually drops by about the size of the dividend that morning."],
+    ],
+    example: { title: "A share that pays £2 a year", rows: [["Price £50", "4% yield"], ["Price falls to £40", "5% yield"], ["Dividend", "Still £2"]], note: "The yield went up because the price came down. A very high yield is a reason to look closer." },
+    remember: ["Yield = yearly dividend ÷ share price.", "Buy before the ex-dividend date to get the next payment.", "Companies can raise, cut or stop a dividend at any time."],
+    next: ["compounding-explained", "what-is-a-share", "bonds-gilts-and-yields"],
+  },
+  {
+    slug: "what-is-an-ipo",
+    topic: "Reading a company",
+    title: "What is an IPO?",
+    line: "An IPO is the first time a company sells its shares to the public and joins a stock exchange.",
+    parts: [
+      ["How it works", "IPO stands for initial public offering. The company publishes a long document about its business, called a prospectus, or an S-1 in the US. Banks help set an offer price, and then trading begins."],
+      ["Offer price and opening price", "The offer price is what the first investors pay, mostly large funds. The opening price is where the shares first trade for everyone else. In a popular IPO the two can be far apart."],
+      ["What a lock-up is", "Staff and early investors usually can’t sell for the first few months. When that lock-up ends, more shares can reach the market, so traders keep an eye on the date."],
+    ],
+    example: { title: "Anthropic, November 2026", rows: [["Offer price", "$83"], ["Opening price, 19 November", "$111.50"], ["First day’s close", "$97.17"], ["Low on 24 November", "$75.61"]], note: "The price moved more than $35 in its first four trading days. The first price is rarely the last word." },
+    remember: ["The prospectus tells you how the business really makes money.", "The offer price and the opening price are different things.", "Know when the lock-up ends."],
+    next: ["what-is-market-cap", "earnings-season-explained", "support-and-resistance"],
+  },
+
+  // The economy
+  {
+    slug: "inflation-and-cpi",
+    topic: "The economy",
+    title: "Inflation and CPI explained",
+    line: "Inflation is how fast prices are rising. CPI is the monthly number that measures it.",
+    parts: [
+      ["How it’s measured", "CPI stands for consumer price index. It tracks the cost of a typical basket of goods and services. If the basket cost £100 a year ago and £103 now, inflation is 3%."],
+      ["When it comes out", "UK CPI is published once a month at 7am. US CPI comes out at 1:30pm UK time for most of the year, and it moves markets around the world."],
+      ["Why markets care", "The Bank of England aims for 2% inflation. When CPI comes in above forecast, traders expect higher interest rates. The currency often rises, while bonds and fast-growing shares often fall."],
+      ["What “core” means", "Core inflation leaves out items that jump around, such as food and energy, to show the underlying trend. Central banks watch it closely."],
+    ],
+    example: { title: "Reading the number", rows: [["Forecast", "3.0%"], ["Actual", "3.4%"], ["What it says", "Prices are rising faster than expected"], ["Typical reaction", "Rate expectations up, currency up"]], note: "Compare the figure with the forecast first, then with last month." },
+    remember: ["CPI is the main inflation number.", "The gap to the forecast is what moves prices.", "Falling inflation means prices are rising more slowly. They’re still rising."],
+    next: ["interest-rates-and-bank-rate", "hawkish-and-dovish", "bonds-gilts-and-yields"],
+  },
+  {
+    slug: "interest-rates-and-bank-rate",
+    topic: "The economy",
+    title: "Interest rates and Bank Rate explained",
+    line: "Bank Rate is the interest rate set by the Bank of England. It feeds into mortgages, savings and almost every market.",
+    parts: [
+      ["Who decides", "Nine people on the Monetary Policy Committee vote on it eight times a year. The decision comes out with the vote split, which shows how close it was. In the US, the Federal Reserve does the same job."],
+      ["Why they move it", "Higher rates cool spending and bring inflation down. Lower rates make borrowing cheaper and support growth. The committee is always weighing one against the other."],
+      ["What it does to markets", "Higher rates often lift the currency and weigh on shares and gold, because cash and bonds pay more. Markets move before the meeting too, as traders price in what they expect."],
+    ],
+    example: { title: "A £200,000 mortgage over 25 years", rows: [["At 4%", "about £1,056 a month"], ["At 5%", "about £1,169 a month"], ["Difference", "about £113 a month"]], note: "One percentage point takes real money out of millions of budgets. That’s how rates slow an economy." },
+    remember: ["Rates go up to slow inflation, and down to support growth.", "The vote split and the wording matter as much as the decision.", "Markets trade what they expect, then adjust to what they get."],
+    next: ["hawkish-and-dovish", "inflation-and-cpi", "bonds-gilts-and-yields"],
+  },
+  {
+    slug: "bonds-gilts-and-yields",
+    topic: "The economy",
+    title: "Bonds, gilts and yields explained",
+    line: "A bond is a loan you make to a government or company. A gilt is a loan to the UK government. The yield is what you earn.",
+    parts: [
+      ["How a bond works", "You lend money for a fixed time. The borrower pays you a set amount of interest each year, called the coupon, then returns the loan at the end."],
+      ["Why price and yield move in opposite directions", "Bonds are bought and sold after they’re issued. The coupon stays the same, so if the price falls, a new buyer gets the same income for less money. Their yield is higher."],
+      ["Why everyone watches the 10-year", "The yield on 10-year government bonds is a guide price for borrowing. When it rises, mortgages and company loans tend to cost more, and shares have to work harder to look attractive."],
+    ],
+    example: { title: "A gilt that pays £4 a year", rows: [["Price £100", "4% yield"], ["Price £80", "5% yield"], ["Price £125", "3.2% yield"]], note: "Price down, yield up. Price up, yield down." },
+    remember: ["A gilt is a UK government bond.", "Prices and yields move in opposite directions.", "Rising yields put pressure on shares and gold."],
+    next: ["interest-rates-and-bank-rate", "inflation-and-cpi", "risk-on-and-risk-off"],
+  },
+  {
+    slug: "hawkish-and-dovish",
+    topic: "The economy",
+    title: "What do hawkish and dovish mean?",
+    line: "A hawkish central banker leans towards higher interest rates. A dovish one leans towards lower rates.",
+    parts: [
+      ["Where you’ll hear it", "After every central bank meeting and speech. Traders read each sentence for clues about the next move, then sum up the tone in one word."],
+      ["What each one is worried about", "Hawks worry most about inflation, so they favour keeping rates high. Doves worry most about jobs and growth, so they favour cutting."],
+      ["Why the tone can beat the decision", "A bank can hold rates and still move the market. If it sounds readier to raise them than people expected, that’s a “hawkish hold”, and the currency often rises."],
+    ],
+    example: { title: "Spot the tone", rows: [["“Inflation remains persistent”", "Hawkish"], ["“Policy needs to stay restrictive”", "Hawkish"], ["“The jobs market is cooling”", "Dovish"], ["“Risks to growth have increased”", "Dovish"]], note: "Compare the statement with the last one. The words that changed are the news." },
+    remember: ["Hawkish: higher rates. Dovish: lower rates.", "Hawkish surprises often lift the currency.", "What changed since last time matters most."],
+    next: ["interest-rates-and-bank-rate", "inflation-and-cpi", "non-farm-payrolls-explained"],
+  },
+  {
+    slug: "non-farm-payrolls-explained",
+    topic: "The economy",
+    title: "Non-farm payrolls explained",
+    line: "Non-farm payrolls, or NFP, is the monthly count of how many jobs the US economy added. Few numbers move markets more.",
+    parts: [
+      ["When it comes out", "Usually the first Friday of the month, at 1:30pm UK time for most of the year. It leaves out farm workers, because farm jobs swing with the seasons."],
+      ["The three numbers to read", "The headline is jobs added. The unemployment rate shows how many people are looking for work. Average hourly earnings show how fast pay is rising, which feeds into inflation."],
+      ["How markets tend to react", "Strong jobs suggest interest rates can stay higher. The dollar often rises and gold often falls. A weak number tends to do the opposite."],
+    ],
+    example: { title: "A strong report", rows: [["Forecast", "150,000 jobs"], ["Actual", "250,000 jobs"], ["Typical first move in the dollar", "Up"], ["Typical first move in gold", "Down"]], note: "Earlier months are often revised in the same report. A big revision can turn the reaction around." },
+    remember: ["Read jobs, unemployment and pay together.", "Check the revisions to past months.", "The first move can reverse within minutes."],
+    next: ["interest-rates-and-bank-rate", "pips-lots-and-spreads", "hawkish-and-dovish"],
+  },
+  {
+    slug: "risk-on-and-risk-off",
+    topic: "The economy",
+    title: "What do risk-on and risk-off mean?",
+    line: "Risk-on means investors feel confident and buy riskier assets. Risk-off means they’re cautious and move to safer ones.",
+    parts: [
+      ["What moves in each", "On a risk-on day, shares and crypto tend to rise. On a risk-off day, money tends to move into government bonds, the US dollar, the Japanese yen and gold. Those are known as safe havens."],
+      ["What flips the switch", "A calm inflation number or a peace deal can turn the mood on. A bank in trouble, a conflict or a shock from a central bank can turn it off, sometimes within an hour."],
+      ["How to use it", "If everything you own moves together, the mood of the market may be driving it more than your research. Knowing which day you’re in explains a lot."],
+    ],
+    example: { title: "A typical risk-off day", rows: [["Shares", "Down"], ["Bitcoin", "Down"], ["Government bonds", "Up"], ["Gold and the yen", "Up"]], note: "These are tendencies. When yields jump, even bonds and gold can fall alongside shares." },
+    remember: ["Risk-on: shares and crypto. Risk-off: safe havens.", "News can flip the mood quickly.", "Look at several markets together to read it."],
+    next: ["bull-and-bear-markets", "bonds-gilts-and-yields", "bitcoin-and-the-halving"],
+  },
+
+  // Trading
+  {
+    slug: "long-and-short",
+    topic: "Trading",
+    title: "Going long and going short explained",
+    line: "Going long means you gain if the price rises. Going short means you gain if it falls.",
+    parts: [
+      ["Going long", "This is ordinary buying. You buy at one price and aim to sell at a higher one."],
+      ["Going short", "You sell first and buy back later. In practice a trader borrows the asset to sell it, or uses a product that does this in the background. If the price falls, they buy back for less and keep the difference."],
+      ["The key difference", "A share you’ve bought can only fall to zero. A price you’ve shorted has no ceiling, so traders who go short set a stop loss from the start."],
+    ],
+    example: { title: "Shorting a share at £50", rows: [["Price falls to £40, buy back", "£10 gain per share"], ["Price rises to £60, buy back", "£10 loss per share"]], note: "The same £10 move, with the result turned around." },
+    remember: ["Long: buy, then sell. Short: sell, then buy back.", "Shorts need a stop loss from the start.", "“I’m long gold” means “I gain if gold rises”."],
+    next: ["stop-loss-and-take-profit", "leverage-and-margin", "bull-and-bear-markets"],
+  },
+  {
+    slug: "leverage-and-margin",
+    topic: "Trading",
+    title: "Leverage and margin explained",
+    line: "Leverage lets you control a large position with a small deposit. That deposit is called margin.",
+    parts: [
+      ["How it works", "At 10:1 leverage, £1,000 of margin controls a £10,000 position. Your gains and losses are worked out on the full £10,000."],
+      ["Why size matters", "Leverage multiplies both directions equally. A small move in the market becomes a big move in your account, so good traders decide what they could lose before they decide what to use."],
+      ["What a margin call is", "If losses eat into your deposit, the broker can ask for more money or close your trades. UK rules cap leverage for everyday traders at between 30:1 and 2:1, depending on the market."],
+    ],
+    example: { title: "£1,000 of margin at 10:1", rows: [["Position size", "£10,000"], ["Market rises 2%", "+£200, or +20% on your margin"], ["Market falls 2%", "−£200, or −20% on your margin"]], note: "A 10% move against this position would use up the whole deposit." },
+    remember: ["Margin is the deposit. Leverage is the multiplier.", "Gains and losses are based on the full position.", "Choose the position size first, then the leverage."],
+    next: ["risk-reward-and-position-sizing", "stop-loss-and-take-profit", "long-and-short"],
+  },
+  {
+    slug: "stop-loss-and-take-profit",
+    topic: "Trading",
+    title: "Stop loss and take profit explained",
+    line: "A stop loss closes a trade if it goes against you. A take profit closes it when it reaches your target.",
+    parts: [
+      ["How they work", "You set both when you open the trade. They sit with your broker and act on their own, so you don’t need to watch the screen."],
+      ["Where to put a stop", "At the price that proves your idea wrong, such as just below a level the market has held. If a normal wobble would hit it, it’s too close."],
+      ["What partials are", "Many traders close part of a position on the way to the target and move the stop to their entry price. That locks something in and lets the rest run."],
+      ["When the price jumps", "In a fast market your stop can fill at a slightly worse price. That’s called slippage."],
+    ],
+    example: { title: "One of our gold trades, 17 December 2026", rows: [["Entry (buy)", "3,667"], ["Stop loss", "3,659, risking 8 points"], ["Target", "3,690, aiming for 23 points"], ["Reward for each point risked", "About 2.9"]], note: "You know the most you plan to lose and what you’re aiming for before you start." },
+    remember: ["Set both before you enter.", "The stop goes where the idea is wrong.", "SL and TP are short for stop loss and take profit."],
+    next: ["risk-reward-and-position-sizing", "support-and-resistance", "pips-lots-and-spreads"],
+  },
+  {
+    slug: "risk-reward-and-position-sizing",
+    topic: "Trading",
+    title: "Risk/reward and position sizing explained",
+    line: "Risk/reward compares what you could lose with what you’re aiming to make. Position sizing decides how much to put in.",
+    parts: [
+      ["Risk/reward", "If you risk £1 to aim for £2, that’s 1:2. At 1:2 you can be wrong more often than you’re right and still come out ahead, before costs. You’d break even with one winner in three."],
+      ["Position sizing", "Start with the amount you’re prepared to lose on one trade. Many traders use 1% of their account. Then let the distance to your stop decide how much to buy."],
+      ["Why it matters so much", "Even a good system has losing runs. Ten losses in a row at 1% each leaves you about 90% of your account. At 10% each, it leaves about 35%."],
+    ],
+    example: { title: "Sizing a trade on a £5,000 account", rows: [["Risk 1%", "£50"], ["Buy at £20, stop at £18", "£2 risk per share"], ["£50 ÷ £2", "25 shares"], ["Position size", "£500"]], note: "The stop decides the size. A wider stop means fewer shares and the same £50 at risk." },
+    remember: ["Decide the loss first, then the size.", "At 1:2 you break even with one winner in three, before costs.", "Small, steady risk keeps you in the game."],
+    next: ["stop-loss-and-take-profit", "leverage-and-margin", "pips-lots-and-spreads"],
+  },
+  {
+    slug: "pips-lots-and-spreads",
+    topic: "Trading",
+    title: "Pips, lots and spreads explained",
+    line: "A pip measures how far a currency moves, a lot measures how much you trade, and the spread is what it costs.",
+    parts: [
+      ["Pips", "For most currency pairs a pip is the fourth decimal place, 0.0001. For pairs with the Japanese yen it’s the second, 0.01. For gold, most traders count 10 cents as a pip."],
+      ["Lots", "A standard lot is 100,000 units of the first currency in the pair. A mini lot is 10,000 and a micro lot is 1,000. The bigger the lot, the more each pip is worth."],
+      ["The spread", "Every market has two prices: one to buy at and a slightly lower one to sell at. The gap between them is the spread. It’s part of the cost of every trade."],
+    ],
+    example: { title: "GBP/USD moves from 1.2700 to 1.2750", rows: [["Distance", "50 pips"], ["Micro lot, $0.10 a pip", "$5"], ["Mini lot, $1 a pip", "$50"], ["Standard lot, $10 a pip", "$500"]], note: "The market made one move. The lot size decided what it was worth." },
+    remember: ["A pip is distance. A lot is size.", "Spreads often widen around big news.", "Check what a pip is worth before you place the trade."],
+    next: ["risk-reward-and-position-sizing", "leverage-and-margin", "non-farm-payrolls-explained"],
+  },
+  {
+    slug: "support-and-resistance",
+    topic: "Trading",
+    title: "Support and resistance explained",
+    line: "Support is a price where falls tend to stop. Resistance is a price where rises tend to stop.",
+    parts: [
+      ["Why they form", "People remember prices. Buyers who did well at £40 often come back at £40. Sellers who missed their chance at £50 often sell when it returns there. Enough of them makes a level."],
+      ["How to find them", "Look left on the chart for places where the price turned more than once. Treat each one as a zone rather than an exact line. Round numbers and old highs and lows are good places to start."],
+      ["When a level breaks", "A clean break often changes a level’s job. Old resistance becomes support, and old support becomes resistance. Traders wait for the price to come back and test it."],
+    ],
+    example: { title: "A share that trades between £40 and £50", rows: [["Support", "£40, held three times"], ["Resistance", "£50, turned back twice"], ["Buy near £41, stop at £38", "£3 risk"], ["Target £49", "£8 reward"]], note: "Levels give you a sensible place for the entry, the stop and the target." },
+    remember: ["Think zones, not lines.", "The more often a level holds, the more people watch it.", "Broken resistance often turns into support."],
+    next: ["stop-loss-and-take-profit", "risk-reward-and-position-sizing", "long-and-short"],
+  },
+
+  // Crypto
+  {
+    slug: "bitcoin-and-the-halving",
+    topic: "Crypto",
+    title: "Bitcoin and the halving explained",
+    line: "Bitcoin is digital money with a fixed supply. The halving cuts the number of new coins in half about every four years.",
+    parts: [
+      ["What makes it different", "No company or government runs Bitcoin. A worldwide network of computers keeps the record, and there will only ever be 21 million coins."],
+      ["What the halving is", "Computers called miners add new blocks to the record and earn new bitcoin for it. Every 210,000 blocks, which takes about four years, that reward is cut in half."],
+      ["Why traders watch it", "Fewer new coins means less new supply. In past cycles big rises came after a halving, along with big falls later on. There have only been four, so treat it as one clue among many."],
+    ],
+    example: { title: "The reward for each block", rows: [["2012", "25 BTC"], ["2016", "12.5 BTC"], ["2020", "6.25 BTC"], ["2024", "3.125 BTC"], ["Next, expected in 2028", "1.5625 BTC"]], note: "Each halving slows the flow of new coins until the 21 million limit is reached." },
+    remember: ["There will only ever be 21 million bitcoin.", "The halving happens about every four years.", "Bitcoin’s price can move a long way in both directions."],
+    next: ["stablecoins-explained", "risk-on-and-risk-off", "support-and-resistance"],
+  },
+  {
+    slug: "stablecoins-explained",
+    topic: "Crypto",
+    title: "Stablecoins explained",
+    line: "A stablecoin is a crypto token designed to stay at a steady value, usually one US dollar.",
+    parts: [
+      ["What they’re for", "Traders use stablecoins to move between cryptocurrencies without going back to a bank account. People also use them to send money abroad quickly."],
+      ["How they hold their value", "The largest ones are backed by reserves. For every token, the company behind it says it holds a dollar’s worth of cash or short-term government bonds."],
+      ["What a depeg is", "If people doubt the reserves, the price can slip below a dollar. That’s a depeg. Some recover within days, and some never do, so what stands behind a coin matters."],
+    ],
+    example: { title: "Holding 1,000 tokens", rows: [["At $1.00 each", "$1,000"], ["Slips to $0.97", "$970"], ["Back to $1.00", "$1,000"]], note: "A small slip is a sign of doubt. Look at who issues the coin and what backs it." },
+    remember: ["Most stablecoins aim for one US dollar.", "The reserves behind a coin are what keep it stable.", "“Stable” is the aim. Check how it’s backed."],
+    next: ["bitcoin-and-the-halving", "risk-on-and-risk-off", "bonds-gilts-and-yields"],
+  },
+];

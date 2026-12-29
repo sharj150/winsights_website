@@ -1,0 +1,70 @@
+<!-- Click-through demo of the WhatsApp chats. components/ChatDemo.tsx plays the messages. Markets, Stocks and Crypto are our own posts, shortened. News is an example built from real events. -->
+<div class="cd" id="chat-demo">
+<div class="cd-menu" role="tablist" aria-label="Winsights chats" aria-orientation="vertical">
+<button type="button" role="tab" id="cd-tab-news" aria-controls="cd-news" aria-selected="true"><strong>News</strong><span>Headlines, data and central bank decisions as they happen.</span></button>
+<button type="button" role="tab" id="cd-tab-markets" aria-controls="cd-markets" aria-selected="false" tabindex="-1"><strong>Markets</strong><span>FX, gold and indices: daily ideas with key levels, and the 8am briefing.</span></button>
+<button type="button" role="tab" id="cd-tab-stocks" aria-controls="cd-stocks" aria-selected="false" tabindex="-1"><strong>Stocks</strong><span>Stock picks with the full thesis, plus earnings.</span></button>
+<button type="button" role="tab" id="cd-tab-crypto" aria-controls="cd-crypto" aria-selected="false" tabindex="-1"><strong>Crypto</strong><span>Market updates, key levels and the news behind the moves.</span></button>
+<p class="cd-more">There’s also Chat, where you can ask anything, however basic. Members and the team reply.</p>
+</div>
+<div class="cd-stage">
+
+<div class="cd-panel" role="tabpanel" id="cd-news" aria-labelledby="cd-tab-news">
+<div class="cd-phone"><div class="cd-head"><span class="cd-av"><img src="/images/v2/logo-mark.png" alt="" width="26" height="21"></span><div><b>Winsights News</b><span>Example of the feed</span></div></div>
+<div class="cd-msgs" tabindex="0" role="group" aria-label="Messages in Winsights News">
+<div class="cd-day">Thursday 19 November</div>
+<div class="cd-msg"><p><b>Anthropic opens at $111.50 on its first day of trading</b>, up 34% from its $83 offer price.</p><time>16:49</time></div>
+<div class="cd-day">Friday 20 November</div>
+<div class="cd-msg"><p><b>Bitcoin falls below $58,000</b></p><time>19:10</time></div>
+<div class="cd-day">Friday 18 December</div>
+<div class="cd-msg"><p><b>Anthropic closes at a record $155.07</b>, up 12.8% on the day.</p><time>21:00</time></div>
+<div class="cd-day">Wednesday 23 December</div>
+<div class="cd-msg"><p><b>Today’s calendar</b></p><p>13:30 US core PCE, monthly<br>Forecast 0.2%, previous 0.3%</p><p>13:30 US final GDP, quarterly<br>Forecast 4.3%, previous 4.3%</p><time>07:00</time></div>
+</div></div>
+<div class="cd-note"><p>Headlines land as they break. The day’s calendar arrives at 7am, so you know what’s coming.</p><a href="/learn/inflation-and-cpi">What the inflation numbers mean</a></div>
+</div>
+
+<div class="cd-panel" role="tabpanel" id="cd-markets" aria-labelledby="cd-tab-markets" hidden>
+<div class="cd-phone"><div class="cd-head"><span class="cd-av"><img src="/images/v2/logo-mark.png" alt="" width="26" height="21"></span><div><b>Winsights Markets</b><span>Real posts, shortened</span></div></div>
+<div class="cd-msgs" tabindex="0" role="group" aria-label="Messages in Winsights Markets">
+<div class="cd-day">Thursday 17 December</div>
+<div class="cd-msg"><p><b>XAU BUY</b></p><p>ENTRY 3667<br>SL 3659<br>TP 3690+</p><time>13:42</time></div>
+<div class="cd-msg"><p>60pips up, take partials</p><time>14:18</time></div>
+<div class="cd-msg"><p>80pips up, holding til this breakout</p><time>14:40</time></div>
+<div class="cd-msg"><p>We have hit TP</p><time>17:01</time></div>
+<div class="cd-msg"><p>Closed full for 210pips</p><time>17:01</time></div>
+</div></div>
+<div class="cd-note"><p>One gold trade from start to finish: the entry, the stop loss (SL), the target (TP), then updates until it’s closed.</p><a href="/learn/stop-loss-and-take-profit">Stop loss and take profit explained</a></div>
+</div>
+
+<div class="cd-panel" role="tabpanel" id="cd-stocks" aria-labelledby="cd-tab-stocks" hidden>
+<div class="cd-phone"><div class="cd-head"><span class="cd-av"><img src="/images/v2/logo-mark.png" alt="" width="26" height="21"></span><div><b>Winsights Stocks</b><span>Real posts, shortened</span></div></div>
+<div class="cd-msgs" tabindex="0" role="group" aria-label="Messages in Winsights Stocks">
+<div class="cd-day">Wednesday 4 November</div>
+<div class="cd-msg"><p><b>SPOT LIMIT BUY $AMD</b></p><p>CMP (25%) &amp; limit orders set for $420 (50% size) &amp; $380 (25%)</p><p>AMD hasn’t broken market structure and reacted very positively to the earnings yesterday, which is a signal to me that the market wants to own this stock when the AI trade flips</p><time>16:03</time></div>
+<div class="cd-day">Thursday 5 November</div>
+<div class="cd-msg"><p>AMD SPOT LIMIT hit<br>$423 ✅</p><time>14:59</time></div>
+<div class="cd-day">Friday 6 November</div>
+<div class="cd-msg"><p>Solid bounce on AMD</p><p>TP target for this is top of the range around $580</p><time>15:50</time></div>
+<div class="cd-day">Wednesday 11 November</div>
+<div class="cd-msg"><p>Cutting full AMD today @ market open, would rather hold more cash here.</p><time>11:51</time></div>
+<div class="cd-msg"><p>AMD $560 ✅</p><p>Just thought I’d give a trade breakdown and why I took it.</p><p>There was a clear deviation above $580 and a close back below meant we would test the bottom of the range at around $400-410. As soon as we tagged that level we saw a lot of strength</p><time>17:46</time></div>
+</div></div>
+<div class="cd-note"><p>A stock idea with the reasoning, every step until we sold, and a breakdown of why it worked.</p><a href="/learn/support-and-resistance">Support and resistance explained</a></div>
+</div>
+
+<div class="cd-panel" role="tabpanel" id="cd-crypto" aria-labelledby="cd-tab-crypto" hidden>
+<div class="cd-phone"><div class="cd-head"><span class="cd-av"><img src="/images/v2/logo-mark.png" alt="" width="26" height="21"></span><div><b>Winsights Crypto</b><span>Real posts, shortened</span></div></div>
+<div class="cd-msgs" tabindex="0" role="group" aria-label="Messages in Winsights Crypto">
+<div class="cd-day">Friday 13 November</div>
+<div class="cd-msg"><p>Thoughts on BTC are if we don’t hold the 200w (67k) then we will revisit the lows of the summer around 58k.</p><p>My base case right now is a new macro low which would be below 60k</p><time>21:01</time></div>
+<div class="cd-day">Sunday 22 November</div>
+<div class="cd-msg"><p>BTC created a new macro low of $55k on Friday.</p><p>I’m letting the accumulation part of the process play out. After FTX crash in 2022, BTC was range bound for 12 months before breaking out in strength</p><time>23:53</time></div>
+<div class="cd-day">Friday 4 December</div>
+<div class="cd-msg"><p><b>What is an asymmetric bet?</b></p><p>An asymmetric bet is one where the possible upside is much bigger than the possible downside.</p><time>23:38</time></div>
+</div></div>
+<div class="cd-note"><p>A view on Bitcoin, what happened next, and a term explained along the way.</p><a href="/learn/bitcoin-and-the-halving">Bitcoin and the halving explained</a></div>
+</div>
+
+</div>
+</div>
