@@ -125,6 +125,9 @@
 .hv-case svg{display:block;width:100%;height:auto;margin:16px 0 14px}
 .hv-case p.why{margin:0;font-size:16px;line-height:1.5;color:#464C66}
 .hv-case a{margin-top:auto;padding-top:12px;color:#001470;font-weight:600;font-size:15.5px;text-underline-offset:4px;align-self:flex-start}
+.hv-free{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,3.4vw,48px);margin-top:clamp(40px,5vw,64px)}
+.hv-free>div{border-top:2px solid #001470;padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hv-free a{margin-top:auto;padding-top:8px;color:#001470;font-weight:600;font-size:17px;text-underline-offset:5px;text-decoration:underline;text-decoration-color:#F2A93B;text-decoration-thickness:2px}
 .hv-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14.5px;color:#464C66}
 .hv-key span{display:inline-flex;align-items:center;gap:8px}
 .hv-key span::before{content:"";width:12px;height:12px;border-radius:999px;border:2px solid #001470;background:#F2A93B}
@@ -227,7 +230,7 @@
 .hv-flow::-webkit-scrollbar{display:none}
 .hv-flow figure{flex:0 0 74%;scroll-snap-align:center}
 .hv-flow figure:nth-child(3)::before{display:block}
-.hv-both,.hv-axe>div{grid-template-columns:minmax(0,1fr)}
+.hv-both,.hv-free,.hv-axe>div{grid-template-columns:minmax(0,1fr)}
 .hv-cases{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px}
 .hv-cases::-webkit-scrollbar{display:none}
 .hv-case{flex:0 0 84%;scroll-snap-align:center}
@@ -403,7 +406,7 @@
 <thead><tr><th scope="col">2026</th><th scope="col">Price</th><th scope="col">From our buy</th></tr></thead>
 <tbody>
 <tr><th scope="row">Bought<span>24 November</span></th><td>$76.22</td><td></td></tr>
-<tr><th scope="row">Sold half<span>30 November</span></th><td>$101.23</td><td>+33%</td></tr>
+<tr><th scope="row">Sold half<span>30 November</span></th><td>$108</td><td>+42%</td></tr>
 <tr><th scope="row">Sold a quarter<span>1 December</span></th><td>$109.80</td><td>+44%</td></tr>
 <tr><th scope="row">Sold half the rest<span>3 December</span></th><td>$118</td><td>+55%</td></tr>
 <tr class="now"><th scope="row">Still holding<span>28 December close</span></th><td>$154.16</td><td>+102%</td></tr>
@@ -454,7 +457,7 @@
 <div class="hv-wrap">
 <div class="hv-head">
 <h2>One membership. Everything included.</h2>
-<p class="hv-lead">Every plan includes everything. The only difference is how you pay.</p>
+<p class="hv-lead">Every plan includes everything. Your price is locked for as long as you stay a member.</p>
 </div>
 <!--TRIAL_SECTION-->
 <div class="hv-plans">
