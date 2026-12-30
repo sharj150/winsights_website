@@ -4,14 +4,14 @@ import type { Metadata } from "next";
 import { glossaryPage } from "@/lib/guide-pages";
 
 export const metadata: Metadata = {
-  title: { absolute: "50 trading and investing terms explained | Winsights" },
+  title: { absolute: "Stock market jargon: 50 terms explained | Winsights" },
   description:
-    "Plain-English definitions of the trading and investing terms you'll hear most, from ISAs and gilts to pips, leverage and CPI. Written for UK investors.",
+    "Stock market and investment jargon in plain English: 50 terms explained, from ISAs and gilts to pips, leverage and CPI. Written for UK investors.",
   alternates: { canonical: "/learn/market-jargon" },
   openGraph: {
     type: "article",
     url: "/learn/market-jargon",
-    title: "Market jargon, decoded | Winsights",
+    title: "Stock market jargon, decoded | Winsights",
     description: "50 trading and investing terms explained in plain English, written for UK investors.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },

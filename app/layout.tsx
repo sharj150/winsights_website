@@ -8,7 +8,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.winsightsmarkets.com"),
   title: {
-    default: "UK trading community and research desk | Winsights",
+    default: "Winsights: UK trading community and research desk",
     template: "%s | Winsights",
   },
   description: "A UK research desk open to everyone. Market news in plain English, daily trade and investment ideas, and education, all on WhatsApp. Try it free for 30 days.",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "/",
     siteName: "Winsights",
-    title: "UK trading community and research desk | Winsights",
+    title: "Winsights: UK trading community and research desk",
     description: "A UK research desk open to everyone. Market news in plain English, daily trade and investment ideas, and education, all on WhatsApp. Try it free for 30 days.",
     images: [
       {

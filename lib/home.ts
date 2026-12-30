@@ -9,6 +9,13 @@ export const TRIAL_ENABLED = true;
 // beehiiv subscribe link for The Winsights Open Desk. The newsletter section shows once this is set.
 export const NEWSLETTER_URL = "https://winsights.beehiiv.com/subscribe?utm_source=website&utm_medium=homepage";
 
+// Set to true once the 2027 investment report is in the newsletter. It changes the wording in the hero and the newsletter section.
+export const REPORT_OUT = false;
+
+const REPORT = REPORT_OUT
+  ? { LINK: "Read our 2027 investment report", TITLE: "Read our 2027 investment report.", LINE: "It’s free in our weekly newsletter.", BUTTON: "Get the report and newsletter" }
+  : { LINK: "Be first to read our 2027 investment report", TITLE: "Be first to read our 2027 investment report.", LINE: "It’s on its way, and it’s free for newsletter readers.", BUTTON: "Join the newsletter" };
+
 // Instagram Reel links for the "Watch" section (e.g. "https://www.instagram.com/reel/ABC123/").
 // Leave empty to show a compact "follow us" band instead of embedded videos.
 // Reels section is switched off: put <!--REELS_SECTION--> back in content/home-v3.html (after the founder section) to show it again.
@@ -28,6 +35,7 @@ export function renderHome(): string {
     .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").split("__NEWSLETTER_URL__").join(NEWSLETTER_URL) : "")
     .replace("<!--REELS_SECTION-->", reelsSection())
     .replace("<!--FOOTER-->", read("footer.html"));
+  html = html.replace(/__REPORT_(LINK|TITLE|LINE|BUTTON)__/g, (_, k: keyof typeof REPORT) => REPORT[k]);
   if (!TRIAL_ENABLED) {
     html = html
       .split('href="#trial"').join('href="#membership"')
