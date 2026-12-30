@@ -44,13 +44,8 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    site: "@joinwinsights",
-    title: "Markets made easy: UK investing and trading education",
-    description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
-    images: ["/og-image.png"],
-  },
+  // Title, description and picture come from each page's openGraph
+  twitter: { card: "summary_large_image", site: "@joinwinsights" },
   robots: {
     index: true,
     follow: true,
