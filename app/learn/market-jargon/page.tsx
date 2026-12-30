@@ -1,9 +1,10 @@
 import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
+import { glossaryPage } from "@/lib/guide-pages";
 
 export const metadata: Metadata = {
-  title: { absolute: "Market jargon decoded: 50 trading and investing terms explained" },
+  title: { absolute: "50 trading and investing terms explained | Winsights" },
   description:
     "Plain-English definitions of the trading and investing terms you'll hear most, from ISAs and gilts to pips, leverage and CPI. Written for UK investors.",
   alternates: { canonical: "/learn/market-jargon" },
@@ -29,7 +30,7 @@ export default function MarketJargonPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }}
         />
       ))}
-      <main dangerouslySetInnerHTML={{ __html: read("glossary.html") }} />
+      <main dangerouslySetInnerHTML={{ __html: glossaryPage() }} />
     </>
   );
 }
