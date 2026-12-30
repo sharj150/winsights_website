@@ -5,7 +5,7 @@ import { GUIDES } from "./guides";
 import { withNav } from "./nav";
 import { previewLinks } from "./preview";
 
-// Set to false to hide the 30-day free trial (trial card, hero/nav/CTA buttons fall back to membership).
+// Set to false to hide the 30-day free trial (trial card, bottom bar, hero/nav/CTA buttons fall back to membership).
 export const TRIAL_ENABLED = true;
 
 // beehiiv subscribe link for The Winsights Open Desk. The newsletter section shows once this is set.
@@ -34,6 +34,7 @@ export function renderHome(): string {
     .replace(/<!--SPARK:(\w+)-->/g, (_, id: string) => charts[id])
     .replace("<!--TRADE_CHART-->", () => read("trade-chart.html"))
     .replace("<!--TRIAL_SECTION-->", TRIAL_ENABLED ? read("trial-section.html") : "")
+    .replace("<!--TRIAL_BAR-->", TRIAL_ENABLED ? read("trial-bar.html") : "")
     .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").split("__NEWSLETTER_URL__").join(NEWSLETTER_URL) : "")
     .replace("<!--REELS_SECTION-->", reelsSection())
     .replace("__GUIDES__", String(GUIDES.length));
