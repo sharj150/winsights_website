@@ -1,6 +1,7 @@
 <style>
 .hx{padding-top:68px;box-sizing:border-box;--navy:#001470;--deep:#000A45;--paper:#F6F5F0;--accent:#F2A93B;--mx:70%;--my:40%;position:relative;min-height:calc(100vh - 36px);min-height:calc(100svh - 36px);background:radial-gradient(1200px 700px at 80% -10%,#0a2a9e 0%,transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%);color:#FFFFFF;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 .hx-grid{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 100%);}
+.hx-bgchart{position:absolute;inset:0;z-index:-2;pointer-events:none;width:100%;height:100%}
 .hx-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx) var(--my),rgba(242,169,59,.18),transparent 60%)}
 .hx-live{width:100%;background:rgba(0,10,69,.55);border-top:1px solid rgba(255,255,255,.1)}
 .hx-tv-tape{min-height:46px;padding:2px 0}.hx-tv-tape iframe{display:block}
@@ -37,7 +38,7 @@
 @media (prefers-reduced-motion:reduce){.hx *,.hx *::before,.hx *::after{animation:none!important;transition:none!important}.hx-w,.hx-fade{opacity:1;transform:none;filter:none}}
 </style>
 <header class="hx" id="hx">
-<div class="hx-grid" aria-hidden="true"></div><div class="hx-glow" aria-hidden="true"></div>
+<div class="hx-grid" aria-hidden="true"></div><canvas class="hx-bgchart" id="hx-bgchart" aria-hidden="true"></canvas><div class="hx-glow" aria-hidden="true"></div>
 <div class="hx-main">
 <div>
 <h1><span class="hx-w" style="animation-delay:0.15s">Understand</span> <span class="hx-w" style="animation-delay:0.23s">the</span> <span class="hx-w" style="animation-delay:0.31s">market</span> <span class="hx-w" style="animation-delay:0.39s">before</span> <span class="hx-w" style="animation-delay:0.47s">you</span> <span class="hx-sr">invest in it.</span><span class="hx-w" style="display:block;animation-delay:0.55s" aria-hidden="true"><span class="hx-flap" id="hx-flap"><span class="hx-f"><span class="hx-fc" data-c="I"></span></span><span class="hx-f"><span class="hx-fc" data-c="N"></span></span><span class="hx-f"><span class="hx-fc" data-c="V"></span></span><span class="hx-f"><span class="hx-fc" data-c="E"></span></span><span class="hx-f"><span class="hx-fc" data-c="S"></span></span><span class="hx-f"><span class="hx-fc" data-c="T"></span></span><span class="hx-f blank"><span class="hx-fc" data-c="&nbsp;"></span></span><span class="hx-f"><span class="hx-fc" data-c="I"></span></span><span class="hx-f"><span class="hx-fc" data-c="N"></span></span><span class="hx-f blank"><span class="hx-fc" data-c="&nbsp;"></span></span><span class="hx-f"><span class="hx-fc" data-c="I"></span></span><span class="hx-f"><span class="hx-fc" data-c="T"></span></span><span class="hx-f"><span class="hx-fc" data-c="."></span></span></span></span></h1>

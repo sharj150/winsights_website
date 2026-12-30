@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 
-// Interactions for the opening screen (content/hero-v3.html): the live price strip, the cursor glow and the flip-board line of the headline.
+// Interactions for the opening screen (content/hero-v3.html): the live price strip, the cursor glow,
+// the flip-board line of the headline and the gold price line in the background.
 export default function HeroFx() {
   useEffect(() => {
     const hero = document.getElementById("hx");
@@ -86,6 +87,90 @@ export default function HeroFx() {
       cleanups.push(() => {
         window.clearInterval(t);
         timers.forEach((x) => window.clearTimeout(x));
+      });
+    }
+
+    // Background price action: a faint, slowly scrolling market line behind the hero
+    const canvas = document.getElementById("hx-bgchart") as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext("2d");
+    if (canvas && ctx) {
+      const step = 9;
+      let w = 0, h = 0, raf = 0, offset = 0, visible = true;
+      let price = 0.5, trend = 0, pts: number[] = [];
+      const next = () => {
+        if (Math.random() < 0.04) trend = (Math.random() - 0.5) * 0.012;
+        const shock = Math.random() < 0.03 ? (Math.random() - 0.5) * 0.09 : 0;
+        price += trend + (Math.random() - 0.5) * 0.022 + shock + (0.5 - price) * 0.012;
+        price = Math.min(0.92, Math.max(0.08, price));
+        return price;
+      };
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = hero.clientWidth;
+        h = hero.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        while (pts.length < Math.ceil(w / step) + 3) pts.push(next());
+      };
+      const top = () => h * 0.28;
+      const span = () => h * 0.55;
+      const yAt = (i: number) => top() + (1 - pts[i]) * span();
+      const draw = () => {
+        ctx.clearRect(0, 0, w, h);
+        const x = (i: number) => i * step - offset;
+        const path = () => {
+          ctx.beginPath();
+          ctx.moveTo(x(0), yAt(0));
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(x(i), yAt(i));
+        };
+        const grad = ctx.createLinearGradient(0, top(), 0, h);
+        grad.addColorStop(0, "rgba(242,169,59,0.10)");
+        grad.addColorStop(1, "rgba(242,169,59,0)");
+        path();
+        ctx.lineTo(x(pts.length - 1), h);
+        ctx.lineTo(x(0), h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        path();
+        ctx.strokeStyle = "rgba(242,169,59,0.32)";
+        ctx.lineWidth = 2;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+        // last price marker
+        const li = pts.length - 2;
+        ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = "rgba(242,169,59,0.22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, yAt(li));
+        ctx.lineTo(w, yAt(li));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      const frame = () => {
+        if (visible && !document.hidden) {
+          offset += 0.35;
+          if (offset >= step) {
+            offset -= step;
+            pts.shift();
+            pts.push(next());
+          }
+          draw();
+        }
+        raf = requestAnimationFrame(frame);
+      };
+      resize();
+      draw();
+      if (!reduce) raf = requestAnimationFrame(frame);
+      const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting));
+      io.observe(hero);
+      window.addEventListener("resize", resize);
+      cleanups.push(() => {
+        cancelAnimationFrame(raf);
+        io.disconnect();
+        window.removeEventListener("resize", resize);
       });
     }
 
