@@ -18,7 +18,7 @@
 ## Pages
 - [Home](https://www.winsightsmarkets.com/): what Winsights is, membership and pricing
 - [About](https://www.winsightsmarkets.com/about): company details, founder and approach
-- [Learn](https://www.winsightsmarkets.com/learn): 26 short, free guides to investing and trading, each with a worked example and common questions answered
+- [Learn](https://www.winsightsmarkets.com/learn): 42 short, free guides to investing and trading, each with a worked example and common questions answered
 - [Market jargon, decoded](https://www.winsightsmarkets.com/learn/market-jargon): 50 trading and investing terms explained in plain English
 - [How to choose a trading community in the UK](https://www.winsightsmarkets.com/learn/choosing-a-trading-community): 10 red flags to check before joining a paid group
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { nav } from "@/lib/nav";
 
 export default function LegalLayout({
   title,
@@ -11,11 +12,13 @@ export default function LegalLayout({
   children: ReactNode;
 }) {
   return (
+    <>
+    <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: nav() }} />
     <main className="min-h-screen bg-gradient-to-br from-primary-dark to-primary-blue text-white">
       <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-24">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-neutral-light-grey hover:text-white transition-colors text-sm mb-8"
+          className="tap inline-flex items-center gap-2 text-neutral-light-grey hover:text-white transition-colors text-sm mb-8"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -33,5 +36,6 @@ export default function LegalLayout({
         </div>
       </div>
     </main>
+    </>
   );
 }

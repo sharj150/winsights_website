@@ -213,7 +213,13 @@
 .hv footer a{color:#C9CEE6}
 @media (max-width:1000px){.cd{grid-template-columns:minmax(0,1fr);gap:28px}.cd-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.3)}.cd-menu button{border-top:0;padding:15px 4px;text-align:center;align-items:center}.cd-menu button+button{border-left:1px solid rgba(255,255,255,.3)}.cd-menu button span,.cd-more{display:none}.hv-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}.hv-flow figure:nth-child(3)::before{display:none}.hv-cases{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-axe>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hv-axe>div h3{grid-column:1/-1}.hv-axe>.hv-axe-top{display:none}.hv-trade,.hv-proof{grid-template-columns:minmax(0,1fr)}.hv-proof figure{max-width:520px}.hv-who{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.hv-who>div:nth-child(odd){padding-left:0;border-left:0}.hv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.w2-slide{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:860px){.hv-g3,.hv-split{grid-template-columns:minmax(0,1fr)}.hv-founder img{max-width:200px}.hv-report,.hv-plans{grid-template-columns:minmax(0,1fr)}.hv-plans>div+div{border-left:0;border-top:1px solid #CFCDC4}.hv-cover{width:min(280px,82%)}}
-@media (max-width:760px){html:not([data-scrolled]) .hv-wa{opacity:0;visibility:hidden}}
+.hv-pop{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px 40px;margin-top:clamp(32px,4vw,52px);border-top:1px solid #C4C2B8;padding-top:26px}
+.hv-pop h3{padding-top:8px}
+.hv-pop ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 32px}
+.hv-pop a{display:block;padding:9px 0;font-size:17px;line-height:1.35;font-weight:600;color:#001470;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:860px){.hv-pop{grid-template-columns:minmax(0,1fr)}.hv-pop ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.hv-pop ul{grid-template-columns:minmax(0,1fr);gap:0}.hv-pop a{padding:12px 0;border-bottom:1px solid #DCDAD2;text-decoration:none}}
+@media (max-width:760px){html:not([data-scrolled]) .hv-wa,html[data-down] .hv-wa{opacity:0;visibility:hidden}}
 @media (max-width:760px){
 .hv-cols,.hv-who{grid-template-columns:minmax(0,1fr)}
 .cd{gap:20px}
@@ -221,6 +227,7 @@
 .cd-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"jump" "phone" "side" "foot";grid-template-rows:none;gap:18px}
 .cd-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:2px 24px}
 .cd-jump::-webkit-scrollbar{display:none}
+.cd-jump button,.cd-play{padding:12px 16px}
 .cd-msgs{height:400px}
 .cd-side{position:relative;min-height:212px;border-top:3px solid #F2A93B;padding-top:16px;margin:2px 6px 0}
 .cd-side::before{content:"";position:absolute;left:34px;top:-15px;width:22px;height:13px;background:#F2A93B;clip-path:polygon(50% 0,100% 100%,0 100%)}
@@ -256,6 +263,7 @@
 </style>
 <div class="hv">
 <div style="background:#000A45;color:#D9DCEB;font-size:13px;line-height:1.4;padding:10px 24px;text-align:center;letter-spacing:.01em">Education and research only, not financial advice. Cryptoassets and leveraged products are high risk and you could lose all the money you invest.</div>
+<!--NAV-->
 <!--HERO-->
 
 <!-- 2. The desk: what you get, and who it’s for -->
@@ -339,7 +347,7 @@
 <h2>Learn the language of the markets.</h2>
 <p class="hv-lead">Education is what Winsights is built on. We teach you our system in plain English, from your first ISA to reading a central bank decision, so you can make the most of everything the desk produces.</p>
 <p class="hv-text">Read the PDF guides on your commute, watch the video lessons at your desk, and message us when you want to talk something through. The full library opens when your membership starts.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:4px"><a class="hv-btn" href="/learn">Read our 26 free guides</a><a class="hv-link" href="/learn/market-jargon">50 market terms, decoded</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:4px"><a class="hv-btn" href="/learn">Read our __GUIDES__ free guides</a><a class="hv-link" href="/learn/market-jargon">50 market terms, decoded</a></div>
 </div>
 <dl class="hv-syllabus">
 <div><dt>Foundations</dt><dd>ISAs and pensions, compounding and returns, market maths</dd></div>
@@ -354,6 +362,7 @@
 <li><div><h3>See it</h3><p class="hv-text" style="margin-top:4px">Spot the same idea at work in the morning briefing and our research.</p></div></li>
 <li><div><h3>Use it</h3><p class="hv-text" style="margin-top:4px">Follow our trade ideas step by step, then build your own.</p></div></li>
 </ol>
+<nav class="hv-pop" aria-label="Popular guides"><h3>Popular guides</h3><ul><li><a href="/learn/how-to-start-investing-uk">How to start investing in the UK</a></li><li><a href="/learn/how-to-start-trading">How to start trading</a></li><li><a href="/learn/ai-stock-trading">AI stock trading, explained</a></li><li><a href="/learn/sp-500-from-the-uk">Buying the S&amp;P 500 from the UK</a></li><li><a href="/learn/stock-market-opening-times-uk">Market opening times, UK time</a></li><li><a href="/learn/isa-vs-sipp">ISA or SIPP: which does what</a></li></ul></nav>
 </div>
 </section>
 
@@ -448,7 +457,7 @@
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="8 of 9"><div><div class="hv-from">Winsights member</div><blockquote>“I had so many questions and they were all answered efficiently and with no judgment no matter how simple the questions were.”</blockquote></div><figcaption>Kiran, 22</figcaption></figure>
 <figure class="w2-slide" role="group" aria-roledescription="slide" aria-label="9 of 9"><div><div class="hv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I was very new and I felt like the community made me comfortable and confident.”</blockquote></div><figcaption>Karam A. · Trustpilot</figcaption></figure>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:16px"><a href="https://uk.trustpilot.com/review/winsightsmarkets.com" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:600">Read our reviews</a><a href="https://uk.trustpilot.com/evaluate/winsightsmarkets.com" target="_blank" rel="noopener" style="color:#C9CEE6">Member? Leave a review</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:16px"><a href="https://uk.trustpilot.com/review/winsightsmarkets.com" target="_blank" rel="noopener" class="tap" style="color:#FFFFFF;font-weight:600">Read our reviews</a><a href="https://uk.trustpilot.com/evaluate/winsightsmarkets.com" target="_blank" rel="noopener" class="tap" style="color:#C9CEE6">Member? Leave a review</a></div>
 </div>
 </section>
 

@@ -5,20 +5,84 @@ export type Guide = {
   title: string;
   line: string; // the one-sentence answer, shown at the top of the page
   parts: [heading: string, ...paragraphs: string[]][];
-  example: { title: string; rows: [string, string][]; note: string };
+  example: { label?: string; title: string; rows: [string, string][]; note: string };
   remember: string[];
   next: string[]; // slugs, or "market-jargon"
 };
 
 export const TOPICS: [name: string, intro: string][] = [
+  ["Getting started", "Where to begin, whether you want to invest for years or trade this week."],
   ["Investing basics", "The words you meet first, and the ideas everything else is built on."],
   ["Reading a company", "What the numbers mean when people talk about a stock."],
+  ["ISAs, pensions and tax", "Which account does what, and how UK tax works on what you make."],
   ["The economy", "The data and decisions that move every market at once."],
   ["Trading", "How a trade is planned, sized and managed."],
+  ["Charts and markets", "How to read a chart, when markets open, and what moves currencies and gold."],
   ["Crypto", "The two ideas that explain most crypto headlines."],
 ];
 
 export const GUIDES: Guide[] = [
+  // Getting started
+  {
+    slug: "how-to-start-investing-uk",
+    topic: "Getting started",
+    title: "How to start investing in the UK",
+    line: "Decide what the money is for, open an account, pick a broad investment you understand, and add to it regularly.",
+    parts: [
+      ["1. Know your goal and your time", "Investing suits money you won’t need for at least five years, because prices need time to recover from a bad spell. Money you might need sooner usually sits better in savings, and so does a cushion for emergencies."],
+      ["2. Choose the account", "The account decides how you’re taxed. A stocks and shares ISA shelters your gains and dividends from UK tax. A pension gives you tax relief on the way in. A general account has no limit and no shelter."],
+      ["3. Choose what goes in it", "Many beginners start with a fund that follows a whole index, because one purchase spreads the money across hundreds of companies. Single shares take more research. Compare the yearly charge, what’s inside and how long you’d hold it."],
+      ["4. Make it a habit", "A set amount each month takes the timing decision away. Check in now and then, keep learning, and give it years instead of weeks."],
+    ],
+    example: { title: "£100 a month for ten years", rows: [["You pay in", "£12,000"], ["If it grew 5% a year", "About £15,530"], ["Growth", "About £3,530"]], note: "An illustration. Real returns move around, and some years are negative." },
+    remember: ["Goal first, account second, investment third.", "A broad fund spreads your money in one purchase.", "Time and habit do more than picking the perfect day."],
+    next: ["stocks-and-shares-isa", "etfs-and-index-funds", "investing-vs-trading"],
+  },
+  {
+    slug: "how-to-start-trading",
+    topic: "Getting started",
+    title: "How to start trading: a beginner’s guide",
+    line: "Learn one market well, practise with a demo account, write a plan for every trade, and keep each one small while you learn.",
+    parts: [
+      ["1. Pick one market", "Gold, a currency pair, an index or a handful of shares. Learn what moves it, when it’s busy and how far it usually travels in a day. One market you know beats ten you don’t."],
+      ["2. Practise first", "Most brokers offer a demo account with pretend money. Use it to learn how orders work, and treat it as if it were real. The aim is to follow your plan, trade after trade."],
+      ["3. Plan the whole trade", "Before you enter, write down the reason, the entry, the stop loss and the target. Then work out the size, so that being wrong costs a small, known amount."],
+      ["4. Keep a journal", "Note why you took each trade and what happened. After twenty or thirty, patterns appear: what you’re good at, and what to drop."],
+    ],
+    example: { title: "Sizing a first trade", rows: [["Account", "£2,000"], ["Risk on one trade, 1%", "£20"], ["Stop loss distance", "40 points"], ["Stake", "£20 ÷ 40 = 50p a point"], ["Target of 80 points", "£40"]], note: "The stop sets the size. That order keeps every loss the same." },
+    remember: ["Start with one market and learn its habits.", "Plan the entry, stop, target and size before you trade.", "Your journal is the fastest teacher you’ll have."],
+    next: ["risk-reward-and-position-sizing", "stop-loss-and-take-profit", "day-trading-vs-swing-trading"],
+  },
+  {
+    slug: "investing-vs-trading",
+    topic: "Getting started",
+    title: "Investing vs trading: what’s the difference?",
+    line: "Investors own something for years as it grows. Traders aim for shorter price moves, over minutes, days or weeks.",
+    parts: [
+      ["Time", "An investor thinks in years, so a bad month matters little. A trader thinks in days or weeks, so timing and news matter a lot."],
+      ["What drives the decision", "Investors study the business: its profits, its rivals and its price against its earnings. Traders look at what could move the price next, such as economic data, and at levels on the chart."],
+      ["How risk is managed", "Investors spread money across many holdings and wait. Traders set a stop loss on each trade and decide the most they’ll lose before they start."],
+      ["Doing both", "Plenty of people keep a long-term portfolio and a smaller trading account. Keeping them separate stops a trade that went wrong from turning into an “investment”."],
+    ],
+    example: { title: "The same share, two approaches", rows: [["Investor holds", "3 to 5 years"], ["Investor watches", "Yearly profits"], ["Trader holds", "3 days"], ["Trader watches", "Results day and the chart"]], note: "Both can be right about the same share, because they’re answering different questions." },
+    remember: ["The main difference is time.", "Investors study the business, traders study the next move.", "Know which one you’re doing before you buy."],
+    next: ["how-to-start-investing-uk", "how-to-start-trading", "fundamental-vs-technical-analysis"],
+  },
+  {
+    slug: "sp-500-from-the-uk",
+    topic: "Getting started",
+    title: "How to invest in the S&P 500 from the UK",
+    line: "Most people in the UK use a fund or ETF that follows the index. You can hold it in an ISA and buy it in pounds.",
+    parts: [
+      ["What you’re buying", "The S&P 500 follows about 500 of the largest US companies. It’s weighted by size, so the biggest technology firms move it the most."],
+      ["How to buy it", "Search a UK platform for “S&P 500” and you’ll see several funds and ETFs that do the same job. Compare the yearly charge, whether dividends are paid out or reinvested, and what the platform charges you to hold it."],
+      ["The pound matters", "The companies are priced in dollars. If the pound rises against the dollar, your return in pounds is smaller. If it falls, your return is bigger. A “GBP hedged” version removes most of that effect, usually for a slightly higher charge."],
+    ],
+    example: { title: "When the pound moves too", rows: [["S&P 500 rises", "10%"], ["Pound rises against the dollar", "5%"], ["Your return in pounds", "About 4.8%"]], note: "1.10 ÷ 1.05 = 1.048. With no change in the pound, you’d have the full 10%." },
+    remember: ["One fund gives you a slice of about 500 US companies.", "You can hold it in a stocks and shares ISA.", "Your return depends on the index and on the pound."],
+    next: ["etfs-and-index-funds", "what-is-a-stock-market-index", "stocks-and-shares-isa"],
+  },
+
   // Investing basics
   {
     slug: "what-is-a-share",
@@ -32,7 +96,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "Ten shares at £20", rows: [["You buy", "10 × £20 = £200"], ["The price rises to £25", "10 × £25 = £250"], ["Gain", "£50, or 25%"], ["A 50p dividend per share", "£5 in cash"]], note: "Work in percentages. A £5 move means a lot on a £20 share and very little on a £500 one." },
     remember: ["A share is part-ownership of a real business.", "You can gain from the price, from dividends, or both.", "Prices move on what people expect next, more than on what has already happened."],
-    next: ["what-is-market-cap", "dividends-explained", "what-is-a-stock-market-index"],
+    next: ["what-is-market-cap", "dividends-explained", "what-is-a-stock-market-index", "how-to-research-a-stock"],
   },
   {
     slug: "what-is-a-stock-market-index",
@@ -46,7 +110,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A two-company index", rows: [["Company A, worth £900m, rises 2%", "+£18m"], ["Company B, worth £100m, falls 10%", "−£10m"], ["The index, worth £1,000m", "+£8m, or +0.8%"]], note: "Half the companies fell sharply, and the index still went up. Size decides." },
     remember: ["An index is a scoreboard for a group of shares.", "Bigger companies usually count for more.", "Check what’s inside an index before you compare two of them."],
-    next: ["etfs-and-index-funds", "bull-and-bear-markets", "what-is-market-cap"],
+    next: ["etfs-and-index-funds", "bull-and-bear-markets", "what-is-market-cap", "sp-500-from-the-uk"],
   },
   {
     slug: "etfs-and-index-funds",
@@ -60,11 +124,11 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "What fees do to £10,000", rows: [["Fund with a 0.1% charge", "£10 a year"], ["Fund with a 0.8% charge", "£80 a year"], ["Difference", "£70, every year"]], note: "The gap grows with your pot, so the charge is worth checking first." },
     remember: ["One purchase can spread your money across hundreds of companies.", "ETFs trade all day. Index funds are priced once a day.", "Compare the ongoing charge and what the fund holds."],
-    next: ["what-is-a-stock-market-index", "pound-cost-averaging", "stocks-and-shares-isa"],
+    next: ["what-is-a-stock-market-index", "pound-cost-averaging", "stocks-and-shares-isa", "sp-500-from-the-uk", "how-to-start-investing-uk"],
   },
   {
     slug: "stocks-and-shares-isa",
-    topic: "Investing basics",
+    topic: "ISAs, pensions and tax",
     title: "What is a stocks and shares ISA?",
     line: "It’s an account that shelters your investments from UK tax. You pay no tax on the gains or dividends inside it.",
     parts: [
@@ -74,7 +138,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "£5,000 that grows to £8,000", rows: [["You put in", "£5,000"], ["It grows to", "£8,000"], ["Gain", "£3,000"], ["UK tax on the gain in an ISA", "£0"]], note: "Your investments can go up or down in value. The ISA changes the tax, not the risk." },
     remember: ["An ISA is the wrapper. You choose the investments.", "The yearly allowance doesn’t roll over.", "Gains and dividends inside an ISA are free of UK tax."],
-    next: ["etfs-and-index-funds", "compounding-explained", "pound-cost-averaging"],
+    next: ["etfs-and-index-funds", "compounding-explained", "pound-cost-averaging", "cash-isa-vs-stocks-and-shares-isa", "isa-vs-sipp"],
   },
   {
     slug: "pound-cost-averaging",
@@ -88,7 +152,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "£100 a month for four months", rows: [["Month 1, price £10", "10 shares"], ["Month 2, price £8", "12.5 shares"], ["Month 3, price £5", "20 shares"], ["Month 4, price £10", "10 shares"], ["£400 buys 52.5 shares", "£7.62 each on average"]], note: "The average price over those months was £8.25. Buying more when it was cheap brought the cost down to £7.62." },
     remember: ["Same amount, same day, every time.", "You buy more when prices are low.", "It’s often called DCA, short for dollar-cost averaging."],
-    next: ["compounding-explained", "etfs-and-index-funds", "stocks-and-shares-isa"],
+    next: ["compounding-explained", "etfs-and-index-funds", "stocks-and-shares-isa", "how-to-start-investing-uk"],
   },
   {
     slug: "compounding-explained",
@@ -102,7 +166,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "£1,000 growing at a steady 7% a year", rows: [["After 10 years", "£1,967"], ["After 20 years", "£3,870"], ["After 30 years", "£7,612"]], note: "This shows the maths. Real markets move up and down from year to year." },
     remember: ["Growth builds on growth.", "Time does more of the work than the amount.", "Fees compound too, so they’re worth keeping low."],
-    next: ["pound-cost-averaging", "dividends-explained", "stocks-and-shares-isa"],
+    next: ["pound-cost-averaging", "dividends-explained", "stocks-and-shares-isa", "isa-vs-sipp"],
   },
   {
     slug: "bull-and-bear-markets",
@@ -116,7 +180,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "An index falls from 8,000 to 6,400", rows: [["The fall", "1,600 points, or 20%"], ["What it’s called", "A bear market"], ["Rise needed to get back to 8,000", "25%"]], note: "A 20% fall needs a 25% rise to recover, because the rise starts from a smaller number." },
     remember: ["20% up from a low: bull. 20% down from a high: bear.", "10% down is a correction.", "Bullish and bearish describe a view, as well as a market."],
-    next: ["risk-on-and-risk-off", "long-and-short", "what-is-a-stock-market-index"],
+    next: ["risk-on-and-risk-off", "long-and-short", "what-is-a-stock-market-index", "investing-vs-trading"],
   },
 
   // Reading a company
@@ -132,7 +196,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "Which company is bigger?", rows: [["Company A: £10 a share, 1 billion shares", "£10bn"], ["Company B: £100 a share, 50 million shares", "£5bn"]], note: "Company A’s shares cost a tenth of the price, and the company is twice the size." },
     remember: ["Market cap = share price × number of shares.", "Compare companies by market cap, never by share price.", "Bigger usually means steadier."],
-    next: ["pe-ratio-explained", "what-is-a-stock-market-index", "what-is-an-ipo"],
+    next: ["pe-ratio-explained", "what-is-a-stock-market-index", "what-is-an-ipo", "how-to-research-a-stock"],
   },
   {
     slug: "pe-ratio-explained",
@@ -146,7 +210,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A £30 share", rows: [["Share price", "£30"], ["Earnings per share", "£2"], ["P/E ratio", "30 ÷ 2 = 15"]], note: "You’re paying £15 for each £1 of yearly profit." },
     remember: ["P/E = share price ÷ earnings per share.", "A high P/E means high expectations.", "Only compare similar companies."],
-    next: ["earnings-season-explained", "what-is-market-cap", "dividends-explained"],
+    next: ["earnings-season-explained", "what-is-market-cap", "dividends-explained", "how-to-research-a-stock"],
   },
   {
     slug: "earnings-season-explained",
@@ -160,7 +224,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A beat that falls", rows: [["Forecast earnings per share", "$1.00"], ["Reported", "$1.10, a 10% beat"], ["Guidance for next quarter", "Below forecasts"], ["Likely first move", "Down"]], note: "Read the guidance before you decide whether a report was good." },
     remember: ["Watch revenue, earnings per share and guidance.", "Prices react to the surprise, not the size of the number.", "Guidance often matters most."],
-    next: ["pe-ratio-explained", "what-is-an-ipo", "what-is-market-cap"],
+    next: ["pe-ratio-explained", "what-is-an-ipo", "what-is-market-cap", "how-to-research-a-stock"],
   },
   {
     slug: "dividends-explained",
@@ -174,7 +238,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A share that pays £2 a year", rows: [["Price £50", "4% yield"], ["Price falls to £40", "5% yield"], ["Dividend", "Still £2"]], note: "The yield went up because the price came down. A very high yield is a reason to look closer." },
     remember: ["Yield = yearly dividend ÷ share price.", "Buy before the ex-dividend date to get the next payment.", "Companies can raise, cut or stop a dividend at any time."],
-    next: ["compounding-explained", "what-is-a-share", "bonds-gilts-and-yields"],
+    next: ["compounding-explained", "what-is-a-share", "bonds-gilts-and-yields", "capital-gains-tax-on-shares"],
   },
   {
     slug: "what-is-an-ipo",
@@ -189,6 +253,21 @@ export const GUIDES: Guide[] = [
     example: { title: "Anthropic, November 2026", rows: [["Offer price", "$83"], ["Opening price, 19 November", "$111.50"], ["First day’s close", "$97.17"], ["Low on 24 November", "$75.61"]], note: "The price moved more than $35 in its first four trading days. The first price is rarely the last word." },
     remember: ["The prospectus tells you how the business really makes money.", "The offer price and the opening price are different things.", "Know when the lock-up ends."],
     next: ["what-is-market-cap", "earnings-season-explained", "support-and-resistance"],
+  },
+  {
+    slug: "how-to-research-a-stock",
+    topic: "Reading a company",
+    title: "How to research a stock before you buy",
+    line: "Work out how the company makes money, whether that’s growing, what could go wrong, and what price makes sense.",
+    parts: [
+      ["1. The business", "Can you explain how it makes money in one sentence? Read the first pages of its annual report. Look at who pays it, how often, and what would stop them."],
+      ["2. The numbers", "Look at sales, profit and cash over five years. Rising sales with falling profit deserves a closer look. Check how much debt it has and when it’s due."],
+      ["3. The price", "A great company can still be expensive. Compare its price with its earnings, its own history and its rivals."],
+      ["4. The reason and the risk", "Write down why you’d own it, what would prove you wrong, and the price you’d like. When the market drops, you’ll already have your answer."],
+    ],
+    example: { title: "A one-page research note", rows: [["Business", "Sells software by subscription"], ["Sales over five years", "Up 12% a year"], ["Price against earnings", "25, rivals average 30"], ["Reason", "Customers rarely leave"], ["Would change our mind", "Customers leaving"]], note: "If it doesn’t fit on a page, it isn’t clear enough yet." },
+    remember: ["Business first, then numbers, then price.", "Write down what would prove you wrong.", "Set your price before the market offers it."],
+    next: ["pe-ratio-explained", "earnings-season-explained", "what-is-market-cap"],
   },
 
   // The economy
@@ -205,7 +284,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "Reading the number", rows: [["Forecast", "3.0%"], ["Actual", "3.4%"], ["What it says", "Prices are rising faster than expected"], ["Typical reaction", "Rate expectations up, currency up"]], note: "Compare the figure with the forecast first, then with last month." },
     remember: ["CPI is the main inflation number.", "The gap to the forecast is what moves prices.", "Falling inflation means prices are rising more slowly. They’re still rising."],
-    next: ["interest-rates-and-bank-rate", "hawkish-and-dovish", "bonds-gilts-and-yields"],
+    next: ["interest-rates-and-bank-rate", "hawkish-and-dovish", "bonds-gilts-and-yields", "how-to-trade-gold"],
   },
   {
     slug: "interest-rates-and-bank-rate",
@@ -219,7 +298,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A £200,000 mortgage over 25 years", rows: [["At 4%", "about £1,056 a month"], ["At 5%", "about £1,169 a month"], ["Difference", "about £113 a month"]], note: "One percentage point takes real money out of millions of budgets. That’s how rates slow an economy." },
     remember: ["Rates go up to slow inflation, and down to support growth.", "The vote split and the wording matter as much as the decision.", "Markets trade what they expect, then adjust to what they get."],
-    next: ["hawkish-and-dovish", "inflation-and-cpi", "bonds-gilts-and-yields"],
+    next: ["hawkish-and-dovish", "inflation-and-cpi", "bonds-gilts-and-yields", "how-forex-trading-works"],
   },
   {
     slug: "bonds-gilts-and-yields",
@@ -261,7 +340,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A strong report", rows: [["Forecast", "150,000 jobs"], ["Actual", "250,000 jobs"], ["Typical first move in the dollar", "Up"], ["Typical first move in gold", "Down"]], note: "Earlier months are often revised in the same report. A big revision can turn the reaction around." },
     remember: ["Read jobs, unemployment and pay together.", "Check the revisions to past months.", "The first move can reverse within minutes."],
-    next: ["interest-rates-and-bank-rate", "pips-lots-and-spreads", "hawkish-and-dovish"],
+    next: ["interest-rates-and-bank-rate", "pips-lots-and-spreads", "hawkish-and-dovish", "stock-market-opening-times-uk"],
   },
   {
     slug: "risk-on-and-risk-off",
@@ -275,7 +354,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A typical risk-off day", rows: [["Shares", "Down"], ["Bitcoin", "Down"], ["Government bonds", "Up"], ["Gold and the yen", "Up"]], note: "These are tendencies. When yields jump, even bonds and gold can fall alongside shares." },
     remember: ["Risk-on: shares and crypto. Risk-off: safe havens.", "News can flip the mood quickly.", "Look at several markets together to read it."],
-    next: ["bull-and-bear-markets", "bonds-gilts-and-yields", "bitcoin-and-the-halving"],
+    next: ["bull-and-bear-markets", "bonds-gilts-and-yields", "bitcoin-and-the-halving", "how-to-trade-gold"],
   },
 
   // Trading
@@ -291,7 +370,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "Shorting a share at £50", rows: [["Price falls to £40, buy back", "£10 gain per share"], ["Price rises to £60, buy back", "£10 loss per share"]], note: "The same £10 move, with the result turned around." },
     remember: ["Long: buy, then sell. Short: sell, then buy back.", "Shorts need a stop loss from the start.", "“I’m long gold” means “I gain if gold rises”."],
-    next: ["stop-loss-and-take-profit", "leverage-and-margin", "bull-and-bear-markets"],
+    next: ["stop-loss-and-take-profit", "leverage-and-margin", "bull-and-bear-markets", "spread-betting-vs-cfds"],
   },
   {
     slug: "leverage-and-margin",
@@ -305,7 +384,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "£1,000 of margin at 10:1", rows: [["Position size", "£10,000"], ["Market rises 2%", "+£200, or +20% on your margin"], ["Market falls 2%", "−£200, or −20% on your margin"]], note: "A 10% move against this position would use up the whole deposit." },
     remember: ["Margin is the deposit. Leverage is the multiplier.", "Gains and losses are based on the full position.", "Choose the position size first, then the leverage."],
-    next: ["risk-reward-and-position-sizing", "stop-loss-and-take-profit", "long-and-short"],
+    next: ["risk-reward-and-position-sizing", "stop-loss-and-take-profit", "long-and-short", "spread-betting-vs-cfds"],
   },
   {
     slug: "stop-loss-and-take-profit",
@@ -320,7 +399,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "One of our gold trades, 17 December 2026", rows: [["Entry (buy)", "3,667"], ["Stop loss", "3,659, risking 8 points"], ["Target", "3,690, aiming for 23 points"], ["Reward for each point risked", "About 2.9"]], note: "You know the most you plan to lose and what you’re aiming for before you start." },
     remember: ["Set both before you enter.", "The stop goes where the idea is wrong.", "SL and TP are short for stop loss and take profit."],
-    next: ["risk-reward-and-position-sizing", "support-and-resistance", "pips-lots-and-spreads"],
+    next: ["risk-reward-and-position-sizing", "support-and-resistance", "pips-lots-and-spreads", "how-to-start-trading"],
   },
   {
     slug: "risk-reward-and-position-sizing",
@@ -334,7 +413,7 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "Sizing a trade on a £5,000 account", rows: [["Risk 1%", "£50"], ["Buy at £20, stop at £18", "£2 risk per share"], ["£50 ÷ £2", "25 shares"], ["Position size", "£500"]], note: "The stop decides the size. A wider stop means fewer shares and the same £50 at risk." },
     remember: ["Decide the loss first, then the size.", "At 1:2 you break even with one winner in three, before costs.", "Small, steady risk keeps you in the game."],
-    next: ["stop-loss-and-take-profit", "leverage-and-margin", "pips-lots-and-spreads"],
+    next: ["stop-loss-and-take-profit", "leverage-and-margin", "pips-lots-and-spreads", "how-to-start-trading", "day-trading-vs-swing-trading"],
   },
   {
     slug: "pips-lots-and-spreads",
@@ -348,11 +427,11 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "GBP/USD moves from 1.2700 to 1.2750", rows: [["Distance", "50 pips"], ["Micro lot, $0.10 a pip", "$5"], ["Mini lot, $1 a pip", "$50"], ["Standard lot, $10 a pip", "$500"]], note: "The market made one move. The lot size decided what it was worth." },
     remember: ["A pip is distance. A lot is size.", "Spreads often widen around big news.", "Check what a pip is worth before you place the trade."],
-    next: ["risk-reward-and-position-sizing", "leverage-and-margin", "non-farm-payrolls-explained"],
+    next: ["risk-reward-and-position-sizing", "leverage-and-margin", "non-farm-payrolls-explained", "how-forex-trading-works"],
   },
   {
     slug: "support-and-resistance",
-    topic: "Trading",
+    topic: "Charts and markets",
     title: "Support and resistance explained",
     line: "Support is a price where falls tend to stop. Resistance is a price where rises tend to stop.",
     parts: [
@@ -362,7 +441,169 @@ export const GUIDES: Guide[] = [
     ],
     example: { title: "A share that trades between £40 and £50", rows: [["Support", "£40, held three times"], ["Resistance", "£50, turned back twice"], ["Buy near £41, stop at £38", "£3 risk"], ["Target £49", "£8 reward"]], note: "Levels give you a sensible place for the entry, the stop and the target." },
     remember: ["Think zones, not lines.", "The more often a level holds, the more people watch it.", "Broken resistance often turns into support."],
-    next: ["stop-loss-and-take-profit", "risk-reward-and-position-sizing", "long-and-short"],
+    next: ["stop-loss-and-take-profit", "risk-reward-and-position-sizing", "long-and-short", "how-to-read-candlestick-charts", "fundamental-vs-technical-analysis"],
+  },
+
+  {
+    slug: "ai-stock-trading",
+    topic: "Trading",
+    title: "AI stock trading explained",
+    line: "AI stock trading means using software that learns from data to research, plan or place trades. It speeds up the work, and the decision stays with you.",
+    parts: [
+      ["What it covers", "People use the phrase for three different things. Research tools read results, news and charts and sum them up for you. Signal tools score shares or flag patterns. Trading bots go a step further and place the orders themselves."],
+      ["How it works", "A model studies past data, such as prices, company results and headlines, and learns which patterns tended to come before a move. Then it looks for those patterns in new data.", "Algorithmic trading is the simpler cousin. It follows fixed rules that a person sets, such as “sell if the price falls 5%”."],
+      ["What it does well", "Speed. AI can read a 200-page annual report in seconds, compare hundreds of companies at once and keep watching while you sleep."],
+      ["Where you come in", "A model learns from the past, so a new kind of event can catch it out, and it can sound certain when it’s wrong. Check its facts at the source, decide how much to risk, and know why you’re in a trade before you place it."],
+    ],
+    example: { title: "Researching one share with AI", rows: [["You ask", "Sum up the latest results"], ["AI answers", "Sales up 12%, margin down"], ["You check", "The company’s own report"], ["You decide", "Price, size and stop loss"]], note: "AI did the reading in seconds. The judgement was yours." },
+    remember: ["It covers research tools, signal tools and bots that place orders.", "AI is quick at reading and comparing, and it learns from the past.", "You choose the trade, the size and the exit."],
+    next: ["risk-reward-and-position-sizing", "stop-loss-and-take-profit", "pe-ratio-explained", "how-to-start-trading"],
+  },
+  {
+    slug: "spread-betting-vs-cfds",
+    topic: "Trading",
+    title: "Spread betting vs CFDs",
+    line: "Both let you trade a price without owning the asset. The big difference in the UK is tax.",
+    parts: [
+      ["What they share", "You can go long or short, you use leverage, and you pay no stamp duty. UK rules cap the leverage and mean you can’t lose more than the money in your account with an FCA-authorised firm."],
+      ["How you size them", "With a spread bet you choose pounds per point, such as £2 a point. With a CFD you choose a number of contracts, often priced in the asset’s own currency."],
+      ["How they’re taxed", "Spread betting profits are free of Capital Gains Tax for most people, and losses can’t be used to cut your tax. CFD profits can be taxed, but CFD losses can be set against other gains."],
+    ],
+    example: { title: "The FTSE 100 rises 50 points", rows: [["Spread bet at £2 a point", "+£100"], ["CFD worth £2 a point", "+£100"], ["Tax on the spread bet", "Usually none"], ["Tax on the CFD", "Counts towards your gains"]], note: "Same move, same result. The tax treatment is what differs." },
+    remember: ["Same markets, same leverage limits.", "Spread bets are sized in pounds per point.", "Tax treatment is the main difference, and it can change."],
+    next: ["leverage-and-margin", "long-and-short", "capital-gains-tax-on-shares"],
+  },
+  {
+    slug: "day-trading-vs-swing-trading",
+    topic: "Trading",
+    title: "Day trading vs swing trading",
+    line: "Day traders open and close within the same day. Swing traders hold for a few days to a few weeks.",
+    parts: [
+      ["Day trading", "Positions are closed before the session ends, so nothing is left open overnight. It needs hours of attention, quick decisions and low costs, because you pay the spread on every trade."],
+      ["Swing trading", "You aim for a larger move and give it time. Checking once or twice a day can be enough, which fits around a job. You accept that news can move the price while you’re away, so size and stops matter."],
+      ["Which one fits", "Look at your day before your strategy. If you can’t watch the screen from 1pm to 4.30pm, swing trading gives you more room."],
+    ],
+    example: { title: "What the costs do", rows: [["Cost of each trade", "£3"], ["Day trader, 4 trades a day", "£240 over 20 days"], ["Swing trader, 6 trades a month", "£18"]], note: "Small costs add up with every trade, so frequency is a real decision." },
+    remember: ["Day trades close the same day. Swing trades run for days or weeks.", "More trades mean more costs.", "Choose the style that fits your time."],
+    next: ["how-to-start-trading", "stock-market-opening-times-uk", "risk-reward-and-position-sizing"],
+  },
+
+  // Charts and markets
+  {
+    slug: "fundamental-vs-technical-analysis",
+    topic: "Charts and markets",
+    title: "Fundamental vs technical analysis",
+    line: "Fundamental analysis asks what something is worth. Technical analysis asks what the price is doing. Many people use one for the reason and the other for the timing.",
+    parts: [
+      ["Fundamental analysis", "It looks at the causes: company profits, interest rates, inflation, supply and demand. It helps you decide what to buy or sell, and why."],
+      ["Technical analysis", "It looks at the chart: trends, momentum and levels where buyers or sellers have stepped in before. It helps you decide when, and where you’d be wrong."],
+      ["Using them together", "A view with no level leaves you guessing on entry. A level with no reason can fail when news lands. Together they give you a reason, a price and an exit."],
+    ],
+    example: { title: "One gold trade, both methods", rows: [["Reason", "Rate cuts look more likely"], ["Chart", "Price is back at support"], ["Entry", "Near support"], ["Exit if wrong", "Just below support"]], note: "The first line comes from the news. The other three come from the chart." },
+    remember: ["Fundamentals give you the reason.", "Technicals give you the timing and the exit.", "They work best as a pair."],
+    next: ["support-and-resistance", "how-to-read-candlestick-charts", "how-to-research-a-stock"],
+  },
+  {
+    slug: "how-to-read-candlestick-charts",
+    topic: "Charts and markets",
+    title: "How to read candlestick charts",
+    line: "Each candle shows four prices for a period: where it opened, the highest, the lowest and where it closed.",
+    parts: [
+      ["The body", "The thick part runs from the open to the close. On most charts green means the price closed higher than it opened, and red means it closed lower. A long body shows one side was in control."],
+      ["The wicks", "The thin lines show the highest and lowest prices reached. A long wick below the body means sellers pushed it down and buyers brought it back."],
+      ["The time frame", "One candle can cover a minute, an hour, a day or a week. Higher time frames filter out noise, so many people read the daily chart first and then zoom in."],
+      ["Reading a group", "One candle says little by itself. Look at where it forms, such as at support, and what the next one does."],
+    ],
+    example: { title: "One daily candle", rows: [["Opened", "100"], ["Highest", "106"], ["Lowest", "98"], ["Closed", "104"], ["Body", "4 points, green"], ["Wicks", "2 above, 2 below"]], note: "Buyers finished the day ahead, but couldn’t hold the high." },
+    remember: ["Body: open to close. Wicks: high and low.", "Long wicks show a price that was rejected.", "Where a candle forms matters more than its shape."],
+    next: ["support-and-resistance", "fundamental-vs-technical-analysis", "stop-loss-and-take-profit"],
+  },
+  {
+    slug: "stock-market-opening-times-uk",
+    topic: "Charts and markets",
+    title: "Stock market opening times in UK time",
+    line: "London trades from 8am to 4.30pm. New York’s main session runs from 2.30pm to 9pm UK time, Monday to Friday.",
+    parts: [
+      ["London", "The London Stock Exchange opens at 8am and closes at 4.30pm, with a short closing auction after that to set the day’s final prices."],
+      ["New York", "The main session is 9.30am to 4pm in New York, which is 2.30pm to 9pm in the UK. The clocks change on different dates, so for a few weeks a year it’s an hour earlier here: 14 to 27 March and 31 October to 6 November in 2027."],
+      ["Overnight US trading", "Since 6 December 2026, Nasdaq and NYSE Arca have traded US shares for 23 hours a day on weekdays. The opening and closing bells haven’t moved, and most of the activity still happens between them. Whether you can trade overnight depends on your broker."],
+      ["Currencies, gold and crypto", "Forex runs from about 10pm on Sunday to 10pm on Friday. Gold follows similar hours with a one-hour break each night. Crypto never closes. The busiest stretch for most markets is 1pm to 4.30pm UK time, when London and New York overlap."],
+    ],
+    example: { label: "Dates", title: "London Stock Exchange closed in 2027", rows: [["New Year’s Day", "1 January"], ["Good Friday", "26 March"], ["Easter Monday", "29 March"], ["May bank holidays", "3 and 31 May"], ["Summer bank holiday", "30 August"], ["Christmas (substitute days)", "27 and 28 December"], ["Close at lunchtime", "24 and 31 December"]], note: "New York keeps its own holidays, such as Thanksgiving on 25 November." },
+    remember: ["London: 8am to 4.30pm.", "New York: 2.30pm to 9pm UK time, for most of the year.", "The overlap in the afternoon is the busiest time."],
+    next: ["non-farm-payrolls-explained", "how-forex-trading-works", "day-trading-vs-swing-trading"],
+  },
+  {
+    slug: "how-forex-trading-works",
+    topic: "Charts and markets",
+    title: "How forex trading works",
+    line: "Forex is trading one currency against another. If you think the pound will rise against the dollar, you buy GBP/USD.",
+    parts: [
+      ["Reading a pair", "GBP/USD at 1.2700 means one pound buys 1.27 dollars. The first currency is the one you’re buying or selling. If the number rises, the pound is getting stronger against the dollar."],
+      ["What moves it", "Interest rates come first. Money tends to flow to the currency with higher or rising rates, so central banks, inflation and jobs data cause the biggest moves."],
+      ["How a trade is measured", "Moves are counted in pips, usually the fourth decimal place. The size of your trade decides what each pip is worth. Most people trade with leverage, which UK rules cap at 30:1 on major pairs."],
+    ],
+    example: { title: "Buying 10,000 pounds’ worth of GBP/USD", rows: [["You buy at", "1.2700"], ["You sell at", "1.2750"], ["Move", "50 pips"], ["Each pip is worth", "$1"], ["Result", "+$50"]], note: "The same move the other way would be −$50. Costs come off either result." },
+    remember: ["You’re always buying one currency and selling another.", "Interest rates are the main driver.", "Pips measure the move, and size decides what it’s worth."],
+    next: ["pips-lots-and-spreads", "interest-rates-and-bank-rate", "leverage-and-margin"],
+  },
+  {
+    slug: "how-to-trade-gold",
+    topic: "Charts and markets",
+    title: "How to trade gold (XAU/USD)",
+    line: "Gold is priced in US dollars an ounce. It tends to rise when interest rates look set to fall, when the dollar weakens, or when investors are nervous.",
+    parts: [
+      ["What moves it", "Gold pays no interest. When rates fall, that matters less, so gold becomes more attractive. A weaker dollar makes it cheaper for buyers elsewhere. Central banks buying for their reserves, and world events, move it too."],
+      ["Ways to buy or trade it", "You can own coins or bars, buy a fund that tracks the price, buy shares in mining companies, or trade the price itself through CFDs and spread bets. The first three suit holding. The last suits shorter trades and uses leverage, capped at 20:1 in the UK."],
+      ["When it moves", "US data is the big one. CPI, jobs numbers and Federal Reserve decisions often move gold within seconds, so check the calendar before you plan a trade."],
+    ],
+    example: { title: "Trading 10 ounces", rows: [["You buy at", "$3,500"], ["Stop loss", "$3,480, risking $200"], ["Target", "$3,540, aiming for $400"], ["Risk and reward", "1 to 2"]], note: "Each $1 move is worth $10 on 10 ounces. Work that out before you choose the stop." },
+    remember: ["Rates, the dollar and nerves drive gold.", "US data days bring the biggest moves.", "Know what a $1 move is worth to you."],
+    next: ["inflation-and-cpi", "risk-on-and-risk-off", "stop-loss-and-take-profit"],
+  },
+
+  // ISAs, pensions and tax
+  {
+    slug: "cash-isa-vs-stocks-and-shares-isa",
+    topic: "ISAs, pensions and tax",
+    title: "Cash ISA vs stocks and shares ISA",
+    line: "A cash ISA is tax-free savings. A stocks and shares ISA is tax-free investing. One gives certainty, the other gives growth potential.",
+    parts: [
+      ["What they share", "Both shelter you from UK tax, and they use the same yearly allowance: £20,000 in total for 2026/27. You can split it between them however you like."],
+      ["What’s different", "In a cash ISA your balance only goes up, by the interest rate. In a stocks and shares ISA the value moves with the market, so it can fall as well as rise, with more room to grow over many years."],
+      ["How people choose", "Time is the usual guide. Money needed within a few years tends to go in cash. Money for ten years or more has time to ride out the dips. Inflation matters too: cash that earns 3% while prices rise 4% buys a little less each year."],
+    ],
+    example: { title: "£10,000 for a year", rows: [["Cash ISA at 4%", "£10,400"], ["Shares rise 8%", "£10,800"], ["Shares fall 8%", "£9,200"]], note: "One known result, or a range of them. That’s the trade you’re making." },
+    remember: ["Both are free of UK tax on what you earn inside.", "They share one £20,000 allowance in 2026/27.", "Cash suits short-term goals, investing suits long ones."],
+    next: ["stocks-and-shares-isa", "how-to-start-investing-uk", "inflation-and-cpi"],
+  },
+  {
+    slug: "isa-vs-sipp",
+    topic: "ISAs, pensions and tax",
+    title: "ISA vs SIPP: which does what?",
+    line: "An ISA is tax-free on the way out. A SIPP, a pension you run yourself, gives you tax relief on the way in and locks the money away until later life.",
+    parts: [
+      ["How the tax works", "You pay into an ISA from money you’ve already paid tax on, and everything you take out is tax-free. With a SIPP the government adds tax relief: pay in £80 and it becomes £100. Higher-rate taxpayers can claim more. When you take it out, usually 25% is tax-free and the rest is taxed as income."],
+      ["When you can use it", "ISA money is yours at any time. SIPP money is usually locked until 55, rising to 57 on 6 April 2028."],
+      ["How much you can put in", "For 2026/27 it’s £20,000 across your ISAs. For pensions it’s usually up to £60,000 or your yearly earnings, whichever is lower, including what your employer pays."],
+    ],
+    example: { title: "£100 inside each, for a basic-rate taxpayer", rows: [["ISA costs you", "£100"], ["SIPP costs you", "£80"], ["Take out £100 from the ISA", "£100"], ["Take out £100 from the SIPP", "£85 after 20% tax on £75"]], note: "£80 in and £85 out, before any growth. In return, you wait until pension age." },
+    remember: ["ISA: no tax on the way out, and open any time.", "SIPP: tax relief on the way in, and locked until later life.", "Many people use both for different goals."],
+    next: ["stocks-and-shares-isa", "compounding-explained", "how-to-start-investing-uk"],
+  },
+  {
+    slug: "capital-gains-tax-on-shares",
+    topic: "ISAs, pensions and tax",
+    title: "Capital Gains Tax on shares explained",
+    line: "If you sell shares outside an ISA or pension for a profit, you may owe tax on gains above £3,000 in the 2026/27 tax year.",
+    parts: [
+      ["When it applies", "The tax is on the profit you lock in when you sell, not on the full amount and not on paper gains. Anything inside an ISA or a pension is left out."],
+      ["How much you pay", "Your first £3,000 of gains in 2026/27 is tax-free. Above that, the rate is 18% within the basic-rate band and 24% above it. Your gains sit on top of your income to decide which applies."],
+      ["Losses help", "A loss on one share comes off your gains on another. If you have more losses than gains, you can report them to HMRC and carry them forward."],
+    ],
+    example: { title: "An £8,000 gain", rows: [["Gain", "£8,000"], ["Tax-free amount", "£3,000"], ["Taxable gain", "£5,000"], ["Tax at 18%", "£900"], ["Tax at 24%", "£1,200"]], note: "The same gain inside an ISA: £0." },
+    remember: ["Only gains you’ve locked in are taxed.", "The first £3,000 is tax-free in 2026/27.", "ISAs and pensions are outside the tax."],
+    next: ["stocks-and-shares-isa", "dividends-explained", "isa-vs-sipp"],
   },
 
   // Crypto

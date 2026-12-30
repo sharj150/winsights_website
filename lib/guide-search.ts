@@ -1,6 +1,6 @@
 // How each guide appears in search, and the common questions at the end of it.
 // title: up to 48 characters (" | Winsights" is added). desc: 110 to 160 characters.
-// Checked 30 December 2026: UK tax figures for 2026/27, UK leverage limits and the next Bitcoin halving. Update UPDATED when a guide changes.
+// Checked 30 December 2026: UK tax figures for 2026/27, UK leverage limits, ISA rules after the October 2026 Budget, 2027 market holidays and the next Bitcoin halving. Update UPDATED when a guide changes.
 export const UPDATED = "2026-12-30";
 
 type Search = { title: string; desc: string; asks: [question: string, answer: string][] };
@@ -223,6 +223,151 @@ export const SEARCH: Record<string, Search> = {
       ["Why do round numbers matter?", "People like to place orders at them. Levels such as $4,000 on gold or 1.30 on GBP/USD collect more buyers and sellers than the prices around them."],
     ],
   },
+  "ai-stock-trading": {
+    title: "AI stock trading explained: how it works",
+    desc: "What AI stock trading means, how AI research tools and trading bots work, what they do well, and how to check a website before you use it. UK guide.",
+    asks: [
+      ["Can AI predict the stock market?", "It can spot patterns and weigh up the odds, but prices also move on news nobody has seen yet. Use it to do the reading faster, then make the call yourself."],
+      ["Is AI stock trading legal in the UK?", "Yes, you can use AI tools and trading bots. A firm that advises you, manages your money or arranges trades for you in the UK usually has to be authorised by the Financial Conduct Authority (FCA)."],
+      ["How do I check an AI trading website?", 'Search its name on the <a href="https://www.fca.org.uk/consumers/fca-firm-checker" target="_blank" rel="noopener">FCA’s Firm Checker</a>. It shows whether the firm is authorised and what it’s allowed to do. The FCA also publishes warnings about named websites, and many of them have “AI” in the name.'],
+    ],
+  },
+  "how-to-start-investing-uk": {
+    title: "How to start investing in the UK: 4 steps",
+    desc: "How to start investing in the UK, in four steps: set a goal, choose an account such as an ISA, pick an investment and make it a habit. With a worked example.",
+    asks: [
+      ["How much money do I need to start investing?", "Many UK platforms let you start with £25 a month or less, and some let you buy a fraction of a share for £1. <a href=\"/learn/pound-cost-averaging\">How investing a set amount works</a>."],
+      ["What is the best way for a beginner to invest?", "There’s no single answer, as it depends on your goal and your time. Many people begin with a low-cost index fund inside an ISA, then add single shares as they learn. <a href=\"/learn/etfs-and-index-funds\">ETFs and index funds compared</a>."],
+      ["Do I need to pay tax on my investments?", "Inside an ISA, no. Outside one, you may owe tax on gains above £3,000 and dividends above £500 in 2026/27. <a href=\"/learn/capital-gains-tax-on-shares\">How Capital Gains Tax works on shares</a>."],
+    ],
+  },
+  "how-to-start-trading": {
+    title: "How to start trading: a UK beginner’s guide",
+    desc: "How to start trading in the UK, step by step: choose one market, practise on a demo, plan your entry, stop and target, and size it. With a worked example.",
+    asks: [
+      ["How much money do I need to start trading?", "Some brokers accept £50 to £100, but the amount matters less than the share you risk each time. Many traders risk 1% to 2% of the account on a trade. <a href=\"/learn/risk-reward-and-position-sizing\">How to work out your size</a>."],
+      ["Can I teach myself to trade?", "Yes, and many people do. Expect it to take months, not days. Learn the basics, practise on a demo account, and review your trades with people who’ll tell you what you missed."],
+      ["What’s the difference between trading and investing?", "Mostly time. Traders hold for minutes to weeks, investors for years. <a href=\"/learn/investing-vs-trading\">The two compared</a>."],
+    ],
+  },
+  "investing-vs-trading": {
+    title: "Investing vs trading: the difference explained",
+    desc: "Investing vs trading explained: how long you hold, what you look at, how risk is managed and why some people do both. Plain-English guide for UK beginners.",
+    asks: [
+      ["Is trading or investing better for beginners?", "Investing asks for less time and fewer decisions, so many people begin there. Trading needs regular attention and a plan for every position. Your time and temperament matter as much as the money."],
+      ["Is trading taxed differently in the UK?", "It depends on the product. Gains on shares and CFDs can be liable to Capital Gains Tax, and spread betting profits usually aren’t. <a href=\"/learn/spread-betting-vs-cfds\">Spread betting and CFDs compared</a>."],
+      ["Can I trade inside an ISA?", "You can buy and sell shares, funds and ETFs as often as you like in a stocks and shares ISA. Leveraged products such as CFDs and spread bets can’t go in one."],
+    ],
+  },
+  "sp-500-from-the-uk": {
+    title: "How to invest in the S&P 500 from the UK",
+    desc: "How UK investors buy the S&P 500: funds and ETFs, holding one in an ISA, what the charges mean and how the pound changes your return. With an example.",
+    asks: [
+      ["Can I buy the S&P 500 in an ISA?", "Yes. UK-listed ETFs and many index funds that follow it can go in a stocks and shares ISA. <a href=\"/learn/stocks-and-shares-isa\">How the ISA works</a>."],
+      ["What’s the difference between an accumulating and a distributing fund?", "Accumulating funds reinvest the dividends for you, so the price grows faster. Distributing funds pay them out as cash. The underlying companies are the same."],
+      ["Is the S&P 500 the same as the Nasdaq?", "No. The S&P 500 covers all kinds of large US companies. The Nasdaq-100 holds 100 large companies listed on the Nasdaq exchange and leans more towards technology. <a href=\"/learn/what-is-a-stock-market-index\">How an index works</a>."],
+    ],
+  },
+  "cash-isa-vs-stocks-and-shares-isa": {
+    title: "Cash ISA vs stocks and shares ISA: compared",
+    desc: "Cash ISA or stocks and shares ISA? Compare returns, ups and downs, the shared £20,000 allowance and how time affects the choice. Clear UK guide for 2026/27.",
+    asks: [
+      ["Is the cash ISA limit being cut to £12,000?", "No. A £12,000 limit for under-65s was planned for April 2027, and the Budget on 28 October 2026 dropped it. You can still put up to £20,000 a year into a cash ISA."],
+      ["Can I have both types of ISA?", "Yes. You can pay into both in the same tax year, as long as the total stays within your £20,000 allowance for 2026/27."],
+      ["Can I move money from a cash ISA to a stocks and shares ISA?", "Yes. Ask the new provider to do an ISA transfer. If you withdraw the cash yourself and pay it back in, it can count towards this year’s allowance."],
+      ["Is my money protected?", "Savings are covered by the Financial Services Compensation Scheme up to £120,000 for each bank. Investments are covered up to £85,000 if an authorised firm fails. It doesn’t cover a fall in the market."],
+    ],
+  },
+  "isa-vs-sipp": {
+    title: "ISA vs SIPP: the key differences explained",
+    desc: "ISA vs SIPP compared: tax relief, when you can take the money out, how much you can pay in for 2026/27, and a £100 worked example. Plain-English UK guide.",
+    asks: [
+      ["Can I have an ISA and a SIPP?", "Yes. They have separate allowances, so you can pay into both in the same tax year."],
+      ["What does SIPP stand for?", "Self-invested personal pension. It’s a pension where you choose the investments, such as shares, funds and ETFs."],
+      ["Should I use my workplace pension first?", "Many people look there first, because employers usually add money when you do. Compare what your employer pays in before you decide where the next pound goes."],
+    ],
+  },
+  "capital-gains-tax-on-shares": {
+    title: "Capital Gains Tax on shares: 2026/27 UK guide",
+    desc: "How Capital Gains Tax works on shares in 2026/27: the £3,000 tax-free amount, the 18% and 24% rates, how losses help and a worked £8,000 example. UK guide.",
+    asks: [
+      ["When do I pay Capital Gains Tax on shares?", "Usually by 31 January after the tax year ends, through Self Assessment. For gains in 2026/27, that’s 31 January 2028."],
+      ["Can I sell shares and buy them straight back?", "You can, but if you buy the same shares within 30 days, HMRC matches the sale to the new purchase, so it may not lock in the gain you planned."],
+      ["Where can I check the latest rates?", "On <a href=\"https://www.gov.uk/capital-gains-tax\" target=\"_blank\" rel=\"noopener\">GOV.UK’s Capital Gains Tax pages</a>. Rates and allowances can change at each Budget."],
+    ],
+  },
+  "how-to-research-a-stock": {
+    title: "How to research a stock before you buy it",
+    desc: "How to research a stock in four steps: the business, the numbers, the price, and the reason and risk. Includes a one-page research note you can copy.",
+    asks: [
+      ["Where do I find a company’s annual report?", "On its own website, usually under “Investors”. UK companies also file accounts at Companies House, and US companies file theirs with the SEC."],
+      ["What should a beginner look at first?", "Sales, profit and debt, over at least five years. They tell you whether the business is growing, whether it makes money and whether it owes too much."],
+      ["How long does it take to research a share?", "A first look can take an hour. A view you’d back with real money usually takes several, and it’s worth updating after each set of results."],
+    ],
+  },
+  "fundamental-vs-technical-analysis": {
+    title: "Fundamental vs technical analysis explained",
+    desc: "Fundamental vs technical analysis: what each one looks at, when to use it, and how traders combine the two. With a gold example, in plain English.",
+    asks: [
+      ["Which is better for beginners?", "Start with what moves your market, because it explains the big swings. Then learn support, resistance and trends, so you know where to act."],
+      ["Do professional traders use technical analysis?", "Many do, often for timing and for setting stops. Research desks usually begin with the fundamentals and use the chart to plan the trade."],
+      ["What are examples of fundamental data?", "Company results, inflation, interest rates and jobs reports. <a href=\"/learn/inflation-and-cpi\">What CPI tells you</a>."],
+    ],
+  },
+  "how-to-read-candlestick-charts": {
+    title: "How to read candlestick charts for beginners",
+    desc: "How to read a candlestick chart: what the body, wicks and colours mean, which time frame to use and a worked example of one daily candle. For beginners.",
+    asks: [
+      ["What do red and green candles mean?", "Green usually means the price closed above its open, and red means it closed below. Some charts use white and black, or let you choose."],
+      ["What is a doji?", "A candle that opens and closes at almost the same price, so it has hardly any body. It shows buyers and sellers were evenly matched."],
+      ["Which time frame is best for beginners?", "The daily chart is a calm place to start. It has less noise, and you only need to check it once a day."],
+    ],
+  },
+  "stock-market-opening-times-uk": {
+    title: "Stock market opening times in UK time (2027)",
+    desc: "UK stock market opening times: London 8am to 4.30pm, New York 2.30pm to 9pm UK time. Plus forex and gold hours, clock changes and 2027 bank holidays.",
+    asks: [
+      ["What time does the US stock market open in the UK?", "2.30pm UK time for most of the year, and 1.30pm in the short periods when only one country has changed its clocks."],
+      ["Is the stock market open on bank holidays?", "London closes on the bank holidays of England and Wales. New York usually stays open on UK bank holidays, unless it’s a US holiday too."],
+      ["What time does the forex market open on Sunday?", "About 10pm UK time on Sunday, when trading begins in Asia and the Pacific. It runs until about 10pm on Friday."],
+    ],
+  },
+  "how-forex-trading-works": {
+    title: "How forex trading works: a beginner’s guide",
+    desc: "How forex trading works: reading a currency pair, what moves the pound and dollar, what pips are and a worked GBP/USD trade. Plain-English UK guide.",
+    asks: [
+      ["Which currency pairs are best for beginners?", "The majors, such as EUR/USD and GBP/USD. They’re the most traded, so costs are usually lower and there’s plenty of news to learn from."],
+      ["What time is best to trade forex in the UK?", "The busiest hours are 1pm to 4.30pm, when London and New York are both open. <a href=\"/learn/stock-market-opening-times-uk\">Market hours in UK time</a>."],
+      ["Is forex trading taxed in the UK?", "It depends how you trade it. Spread betting profits usually aren’t taxed, and CFD profits can be. <a href=\"/learn/spread-betting-vs-cfds\">The two compared</a>."],
+    ],
+  },
+  "how-to-trade-gold": {
+    title: "How to trade gold (XAU/USD): a UK guide",
+    desc: "How to trade gold in the UK: what moves XAU/USD, the ways to buy or trade it, the best times to watch and a worked trade with a stop loss and target.",
+    asks: [
+      ["What does XAU/USD mean?", "XAU is the market code for one troy ounce of gold, and USD is the US dollar. XAU/USD at 3,500 means an ounce costs $3,500."],
+      ["What time does gold trade in the UK?", "Almost round the clock, from late Sunday to late Friday with a one-hour break each night. It’s busiest from 1pm to 4.30pm. <a href=\"/learn/stock-market-opening-times-uk\">Market hours in UK time</a>."],
+      ["Do you pay tax on gold in the UK?", "UK legal tender coins such as Britannias and Sovereigns are free of Capital Gains Tax. Bars, funds and CFDs can be taxed on gains above your £3,000 allowance for 2026/27."],
+    ],
+  },
+  "spread-betting-vs-cfds": {
+    title: "Spread betting vs CFDs: UK differences",
+    desc: "Spread betting vs CFDs in the UK: how each one works, how you choose your size, how they’re taxed in 2026/27 and the same trade worked through both ways.",
+    asks: [
+      ["Is spread betting tax-free in the UK?", "For most people, profits are free of Capital Gains Tax and stamp duty. It depends on your circumstances, and tax rules can change."],
+      ["Can I hold a CFD or spread bet for a long time?", "You can, but there’s usually a charge for each night you keep it open, so the cost builds up. They’re mostly used for shorter trades."],
+      ["Do I own the shares with a CFD?", "No. You’re trading the change in price. You don’t get voting rights, though your account is usually adjusted when a dividend is paid."],
+    ],
+  },
+  "day-trading-vs-swing-trading": {
+    title: "Day trading vs swing trading: which fits you?",
+    desc: "Day trading vs swing trading compared: how long you hold, how much time it takes, what it costs and which one fits around a job. Plain-English UK guide.",
+    asks: [
+      ["Can I swing trade with a full-time job?", "Yes, it’s a common choice. You can plan in the evening, set your entry, stop and target as orders, and check once or twice a day."],
+      ["How long do swing traders hold?", "Usually from two days to a few weeks. The trade ends when the price reaches the target or the stop, or when the reason for it has gone."],
+      ["Is day trading legal in the UK?", "Yes. The $25,000 minimum you may read about was a US rule for US brokers, and it was replaced in June 2026."],
+    ],
+  },
   "bitcoin-and-the-halving": {
     title: "Bitcoin halving explained: what it is and when",
     desc: "What Bitcoin is, how the halving works, when the next one is due and why traders watch it. Plain English, with the reward for each block so far.",
@@ -281,4 +426,8 @@ export const GLOSSARY_GUIDES: Record<string, string> = {
   bitcoin: "bitcoin-and-the-halving",
   halving: "bitcoin-and-the-halving",
   stablecoin: "stablecoins-explained",
+  sipp: "isa-vs-sipp",
+  cfd: "spread-betting-vs-cfds",
+  "spread-betting": "spread-betting-vs-cfds",
+  diversification: "etfs-and-index-funds",
 };

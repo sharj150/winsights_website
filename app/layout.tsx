@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { leagueSpartan } from "./brand-fonts";
 import "./globals.css";
 import { IS_PREVIEW } from "@/lib/preview";
+import NavFx from "@/components/NavFx";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#001470" };
 
@@ -121,6 +122,7 @@ export default function RootLayout({
       <body className={`${leagueSpartan.variable} font-sans antialiased`}>
         {IS_PREVIEW && <div className="preview-bar">PREVIEW · not the live site · checkout is switched off</div>}
         {children}
+        <NavFx />
         {IS_PREVIEW && (
           <div id="checkout-preview" className="preview-checkout" role="dialog" aria-label="Checkout preview">
             <div>

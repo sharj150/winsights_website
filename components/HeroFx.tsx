@@ -65,23 +65,6 @@ export default function HeroFx() {
     const clockTimer = window.setInterval(status, 15000);
     cleanups.push(() => window.clearInterval(clockTimer));
 
-    // Phones: the WhatsApp button appears once you start scrolling (styles in content/home-v3.html)
-    const onScroll = () => document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 200);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    cleanups.push(() => window.removeEventListener("scroll", onScroll));
-
-    // Phones: close the menu once a link is tapped
-    const menu = hero.querySelector<HTMLDetailsElement>(".pm");
-    const closeMenu = (e: Event) => {
-      if (menu && (e.type === "keydown" ? (e as KeyboardEvent).key === "Escape" : !(e.target as HTMLElement).closest(".pm summary"))) menu.open = false;
-    };
-    document.addEventListener("click", closeMenu);
-    document.addEventListener("keydown", closeMenu);
-    cleanups.push(() => {
-      document.removeEventListener("click", closeMenu);
-      document.removeEventListener("keydown", closeMenu);
-    });
     // Pointer: glow, card parallax, panel tilt
     const cards = Array.from(hero.querySelectorAll<HTMLElement>(".hx-card"));
     const panel = document.getElementById("hx-panel");
