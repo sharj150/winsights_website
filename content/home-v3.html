@@ -33,45 +33,103 @@
 .hv-navy .hv-tick{stroke:#F2A93B}
 .hv-ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px 28px;font-size:16px;line-height:1.45}
 .hv-ticks li{display:flex;gap:12px;align-items:flex-start}
-.hv-said dl{margin:14px 0 0;border-bottom:1px solid #C4C2B8}
-.hv-said dl>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-top:1px solid #C4C2B8;align-items:baseline}
-.hv-said dt{font-weight:700;font-size:22px;color:#001470}
-.hv-said dd{margin:0;font-size:17px;line-height:1.5;color:#464C66}
-.hv-said strong{color:#0B1033}
 .hv-story{display:flex;flex-wrap:wrap;gap:14px 64px;justify-content:space-between;align-items:flex-end;margin-top:clamp(20px,4vw,48px)}
 .hv .hv-story h3{font-size:clamp(28px,3vw,42px);line-height:1.06;letter-spacing:-.015em}
 .hv-story p{flex:0 1 440px}
-.cd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:start}
 .cd-menu{display:flex;flex-direction:column}
-.cd-menu button{font:inherit;color:#FFFFFF;background:none;border:0;border-top:1px solid rgba(255,255,255,.18);padding:19px 20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:background .15s}
+.cd-menu button{font:inherit;color:#FFFFFF;background:none;border:0;border-top:1px solid rgba(255,255,255,.18);padding:17px 18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:background .15s}
 .cd-menu button:hover{background:rgba(255,255,255,.06)}
 .cd-menu button:focus-visible{outline:2px solid #F2A93B;outline-offset:-2px}
 .cd-menu strong{font-size:24px;line-height:1.15}
-.cd-menu button span{font-size:16px;line-height:1.45;color:#D9DCEB}
+.cd-menu button span{font-size:15.5px;line-height:1.45;color:#D9DCEB}
 .cd-menu button[aria-selected="true"]{background:#F2A93B;border-top-color:#F2A93B;color:#000A45}
 .cd-menu button[aria-selected="true"] span{color:#000A45}
-.cd-more{margin:0;border-top:1px solid rgba(255,255,255,.18);padding:19px 20px 0;font-size:16px;line-height:1.45;color:#D9DCEB}
-.cd-panel{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px;align-items:end}
+.cd-more{margin:0;border-top:1px solid rgba(255,255,255,.18);padding:17px 18px 0;font-size:15.5px;line-height:1.45;color:#D9DCEB}
+.cd-panel{position:relative;display:grid;grid-template-columns:minmax(0,404px) minmax(0,1fr);grid-template-areas:"phone jump" "phone side" "phone foot";grid-template-rows:auto minmax(0,1fr) auto;gap:20px clamp(48px,5.4vw,72px)}
 .cd-panel[hidden]{display:none}
-.cd-phone{background:#FFFFFF;color:#111B21;border:8px solid #000A45;border-radius:38px;overflow:hidden;box-shadow:0 24px 60px rgba(0,5,40,.45);min-width:0}
+.cd-phone{grid-area:phone;background:#FFFFFF;color:#111B21;border:8px solid #000A45;border-radius:38px;overflow:hidden;box-shadow:0 24px 60px rgba(0,5,40,.45);min-width:0}
 .cd-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #E4E2DA}
 .cd-head div{display:flex;flex-direction:column;gap:1px}
 .cd-head b{font-size:17px;line-height:1.2}
 .cd-head div span{font-size:13px;color:#54606A}
 .cd-av{flex:0 0 auto;width:42px;height:42px;border-radius:999px;background:#001470;display:flex;align-items:center;justify-content:center}
 .cd-av img{display:block;width:24px;height:auto}
-.cd-msgs{height:470px;overflow-y:auto;overscroll-behavior:auto;background:#EFE9DF;padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
-.cd-msgs:focus-visible{outline:2px solid #F2A93B;outline-offset:-2px}
+.cd-msgs{position:relative;height:500px;overflow-y:auto;overscroll-behavior:auto;background:#EFE9DF;padding:12px 12px 20px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.cd-msgs>*{flex:0 0 auto}
+.cd-sep{display:flex;align-items:center;gap:10px;margin:14px 2px 0;font-size:14px;font-weight:700;color:#001470}
+.cd-sep::before,.cd-sep::after{content:"";flex:1;height:1px;background:#C9C1B1}
+.cd-sep:first-child{margin-top:2px}
 .cd-day{align-self:center;background:#FFFFFF;border-radius:8px;padding:5px 11px;font-size:12.5px;color:#54606A;margin:4px 0}
-.cd-msg{align-self:flex-start;max-width:90%;background:#FFFFFF;border-radius:4px 14px 14px 14px;padding:9px 12px 7px;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:cdIn .3s ease-out}
-.cd-msg p{margin:0;font-size:15.5px;line-height:1.42}
-.cd-msg p+p{margin-top:8px}
+.cd-msg{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;align-self:flex-start;max-width:88%;background:#FFFFFF;border-radius:4px 14px 14px 14px;padding:9px 12px 7px;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:cdIn .3s ease-out;transition:box-shadow .15s}
+.cd-msg:hover{box-shadow:0 0 0 2px #C9CEE6}
+.cd-msg[aria-pressed="true"]{box-shadow:0 0 0 3px #F2A93B}
+.cd-msg:focus-visible{outline:2px solid #001470;outline-offset:3px}
+.cd-msg>span{display:block;font-size:15.5px;line-height:1.42}
+.cd-msg>span+span{margin-top:7px}
 .cd-msg time{display:block;text-align:right;font-size:11.5px;color:#54606A;margin-top:3px}
 .cd-msgs .wait{display:none}
 @keyframes cdIn{from{opacity:0;transform:translateY(8px)}}
-.cd-note{padding-bottom:18px}
-.cd-note p{margin:0 0 12px;font-size:17px;line-height:1.5;color:#FFFFFF}
-.cd-note a{color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:#F2A93B;text-decoration-thickness:2px;text-underline-offset:5px}
+.cd-jump{grid-area:jump;display:flex;flex-wrap:wrap;gap:8px}
+.cd-jump button,.cd-play{font:inherit;font-size:15px;font-weight:600;line-height:1.2;color:#FFFFFF;background:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.cd-jump button:hover,.cd-play:hover{background:rgba(255,255,255,.1)}
+.cd-jump button:focus-visible,.cd-play:focus-visible{outline:2px solid #F2A93B;outline-offset:2px}
+.cd-jump button[aria-pressed="true"]{background:#FFFFFF;border-color:#FFFFFF;color:#001470}
+.cd-side{grid-area:side;min-width:0}
+.cd-why{transition:transform .35s ease-out}
+.cd-k{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#F2A93B}
+.cd-t{display:block;margin-top:8px;font-size:clamp(24px,2.1vw,29px);line-height:1.12}
+.cd-p{margin:10px 0 0;font-size:18px;line-height:1.5;color:#D9DCEB}
+.cd-foot{grid-area:foot;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.cd-play{min-width:88px}
+.cd-foot a{color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:#F2A93B;text-decoration-thickness:2px;text-underline-offset:5px}
+.cd-arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .15s}
+.cd-arrow path{fill:none;stroke:#F2A93B;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.hv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hv-sub{font-size:clamp(26px,2.7vw,36px)!important;line-height:1.08!important;letter-spacing:-.01em}
+.hv-seat{border-top:1px solid #C4C2B8;padding-top:clamp(28px,3.6vw,44px);margin-top:8px;display:flex;flex-direction:column;gap:26px;scroll-margin-top:16px}
+.hv-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px}
+.hv-flow figure{position:relative;margin:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+.hv-flow figure+figure::before{content:"";position:absolute;left:-36px;top:32%;width:28px;height:22px;background:#F2A93B;clip-path:polygon(0 38%,55% 38%,55% 0,100% 50%,55% 100%,55% 62%,0 62%)}
+.hv-flow img,.hv-flow .hv-chat{display:block;width:100%;height:auto;aspect-ratio:780/1180;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}
+.hv-flow figcaption{font-size:16px;line-height:1.5;color:#464C66}
+.hv-flow figcaption strong{display:block;margin-bottom:4px;font-size:20px;line-height:1.2;color:#0B1033}
+.hv-chat{background:#EFE9DF;overflow:hidden;color:#111B21;border:1px solid #CFCDC4}
+.hv-chat .cd-head>svg{margin-left:auto;width:24px;height:24px;flex:0 0 auto}
+.hv-chat .cd-head{background:#FFFFFF;padding:12px 14px}
+.hv-chat .cd-head b{font-size:15.5px}
+.hv-chat .cd-av{width:34px;height:34px}
+.hv-chat .cd-av img{width:20px;height:auto;aspect-ratio:auto;border-radius:0;-webkit-mask-image:none;mask-image:none}
+.hv-chat>p{margin:10px 34px 0 10px;background:#FFFFFF;border-radius:4px 12px 12px 12px;padding:9px 11px 7px;font-size:14.5px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.hv-chat>p time{display:block;text-align:right;font-size:11.5px;color:#54606A;margin-top:2px}
+.hv-both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(36px,6vw,84px)}
+.hv-both>div{border-top:2px solid #001470;padding-top:18px;min-width:0}
+.hv-both .hv-ticks{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hv-axe{border-bottom:1px solid rgba(255,255,255,.22)}
+.hv-axe>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:10px clamp(24px,3.6vw,52px);padding:26px 0;border-top:1px solid rgba(255,255,255,.22);align-items:start}
+.hv-axe>.hv-axe-top{padding:0 0 12px;border-top:0}
+.hv-axe h3{font-size:clamp(23px,2vw,27px);line-height:1.12}
+.hv-axe h3 span{display:block;margin-bottom:6px;font-size:15px;font-weight:400;letter-spacing:0;color:#C9CEE6}
+.hv-axe p{margin:0;font-size:17px;line-height:1.5;color:#D9DCEB}
+.hv-axe p.out{color:#FFFFFF;font-weight:600}
+.hv-axe a{display:inline-block;margin-top:10px;color:#FFFFFF;font-weight:600;font-size:15.5px;text-decoration:underline;text-decoration-color:#F2A93B;text-decoration-thickness:2px;text-underline-offset:5px}
+.hv-sides{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hv-side{font-size:15px;font-weight:700;line-height:1.2;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.hv-side.long{background:#F2A93B;color:#000A45}
+.hv-side.short{box-shadow:inset 0 0 0 1.5px #FFFFFF;color:#FFFFFF}
+.hv-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hv-case{position:relative;border:1px solid #CFCDC4;padding:22px 22px 20px;display:flex;flex-direction:column;min-width:0}
+.hv-case .when{font-size:14.5px;line-height:1.4;color:#464C66}
+.hv-case h3{margin-top:2px;font-size:24px}
+.hv-case .move{margin:10px 0 0;font-size:clamp(23px,2.2vw,29px);font-weight:700;line-height:1.1;letter-spacing:-.01em;color:#001470;font-variant-numeric:tabular-nums}
+.hv-case .move i{font-style:normal;color:#B26F00;padding:0 .32em}
+.hv-case svg{display:block;width:100%;height:auto;margin:16px 0 14px}
+.hv-case p.why{margin:0;font-size:16px;line-height:1.5;color:#464C66}
+.hv-case a{margin-top:auto;padding-top:12px;color:#001470;font-weight:600;font-size:15.5px;text-underline-offset:4px;align-self:flex-start}
+.hv-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14.5px;color:#464C66}
+.hv-key span{display:inline-flex;align-items:center;gap:8px}
+.hv-key span::before{content:"";width:12px;height:12px;border-radius:999px;border:2px solid #001470;background:#F2A93B}
+.hv-key span+span::before{background:#FFFFFF}
 .hv-trade{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:24px;align-items:stretch}
 .hv-chart{margin:0;background:#001470;color:#FFFFFF;border-radius:24px;padding:22px 20px 18px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .hv-chart figcaption{font-size:15px;font-weight:600;color:#D9DCEB}
@@ -102,11 +160,6 @@
 .hv-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
 .hv-founder{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 .hv-faq{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.hv-shot{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
-.hv-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.hv-shot img{display:block;width:100%;height:auto;border-radius:20px 20px 0 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
-.hv-shot figcaption{font-size:16px;line-height:1.5;color:#464C66}
-.hv-shot strong{color:#0B1033}
 .hv-steps{counter-reset:s;list-style:none;margin:0;padding:0}
 .hv-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
 .hv-steps li::before{content:counter(s);flex:0 0 auto;min-width:26px;color:#001470;font-weight:700;font-size:40px;line-height:.9;letter-spacing:-.03em}
@@ -155,19 +208,29 @@
 .hv-social{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
 .hv-social img{width:20px;height:20px;display:block}
 .hv footer a{color:#C9CEE6}
-@media (max-width:1140px){.cd-panel{grid-template-columns:minmax(0,1fr);gap:20px}.cd-phone{max-width:420px}.cd-note{padding-bottom:0}}
-@media (max-width:1000px){.hv-trade,.hv-proof{grid-template-columns:minmax(0,1fr)}.hv-proof figure{max-width:520px}.hv-who{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.hv-who>div:nth-child(odd){padding-left:0;border-left:0}.hv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.w2-slide{flex-basis:calc((100% - 20px)/2)}}
+@media (max-width:1000px){.cd{grid-template-columns:minmax(0,1fr);gap:28px}.cd-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.3)}.cd-menu button{border-top:0;padding:15px 4px;text-align:center;align-items:center}.cd-menu button+button{border-left:1px solid rgba(255,255,255,.3)}.cd-menu button span,.cd-more{display:none}.hv-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}.hv-flow figure:nth-child(3)::before{display:none}.hv-cases{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-axe>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hv-axe>div h3{grid-column:1/-1}.hv-axe>.hv-axe-top{display:none}.hv-trade,.hv-proof{grid-template-columns:minmax(0,1fr)}.hv-proof figure{max-width:520px}.hv-who{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.hv-who>div:nth-child(odd){padding-left:0;border-left:0}.hv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.w2-slide{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:860px){.hv-g3,.hv-split{grid-template-columns:minmax(0,1fr)}.hv-founder img{max-width:200px}.hv-report,.hv-plans{grid-template-columns:minmax(0,1fr)}.hv-plans>div+div{border-left:0;border-top:1px solid #CFCDC4}.hv-cover{width:min(280px,82%)}}
 @media (max-width:760px){
 .hv-cols,.hv-who{grid-template-columns:minmax(0,1fr)}
-.cd{grid-template-columns:minmax(0,1fr);gap:24px}
-.cd-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.3)}
-.cd-menu button{border-top:0;padding:15px 4px;text-align:center;align-items:center}
-.cd-menu button+button{border-left:1px solid rgba(255,255,255,.3)}
+.cd{gap:20px}
 .cd-menu strong{font-size:17px}
-.cd-menu button span,.cd-more{display:none}
-.cd-phone{max-width:none}
-.hv-said dl>div{grid-template-columns:minmax(0,1fr)}
+.cd-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"jump" "phone" "side" "foot";grid-template-rows:none;gap:18px}
+.cd-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:2px 24px}
+.cd-jump::-webkit-scrollbar{display:none}
+.cd-msgs{height:400px}
+.cd-side{position:relative;min-height:212px;border-top:3px solid #F2A93B;padding-top:16px;margin:2px 6px 0}
+.cd-side::before{content:"";position:absolute;left:34px;top:-15px;width:22px;height:13px;background:#F2A93B;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.cd-p{font-size:17px}
+.cd-arrow{display:none}
+.hv-flow{display:flex;gap:44px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px 8px}
+.hv-flow::-webkit-scrollbar{display:none}
+.hv-flow figure{flex:0 0 74%;scroll-snap-align:center}
+.hv-flow figure:nth-child(3)::before{display:block}
+.hv-both,.hv-axe>div{grid-template-columns:minmax(0,1fr)}
+.hv-cases{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+.hv-cases::-webkit-scrollbar{display:none}
+.hv-case{flex:0 0 84%;scroll-snap-align:center}
+.hv-axe>div{gap:14px}
 .hv-story h3 br{display:none}
 .hv-chart{padding:18px 12px 14px;border-radius:20px}
 .hv-chart figcaption{padding:0 6px}
@@ -184,9 +247,6 @@
 .hv-wa{right:16px;bottom:16px;padding:13px}
 .hv-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hv-price{font-size:44px}
-.hv-shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px 24px}
-.hv-shots::-webkit-scrollbar{display:none}
-.hv-shot{flex:0 0 78%;scroll-snap-align:center}
 }
 @media (prefers-reduced-motion:reduce){.hv *{transition:none!important;animation:none!important}.w2-track{scroll-behavior:auto}}
 </style>
@@ -194,7 +254,7 @@
 <div style="background:#000A45;color:#D9DCEB;font-size:13px;line-height:1.4;padding:10px 24px;text-align:center;letter-spacing:.01em">Education and research only, not financial advice. Cryptoassets and leveraged products are high risk and you could lose all the money you invest.</div>
 <!--HERO-->
 
-<!-- 2. What you get -->
+<!-- 2. The desk: what you get, and who it’s for -->
 <section id="inside">
 <div class="hv-wrap">
 <div class="hv-head">
@@ -209,22 +269,66 @@
 <div><h3>Winsights AI</h3><p class="hv-text">Ask about any term, chart or headline, at any hour, and get a plain-English answer.</p></div>
 <div><h3>1:1 support</h3><p class="hv-text">An onboarding call to start, then a real person to message whenever you want to go deeper on a concept or a chart.</p></div>
 </div>
+<div class="hv-seat" id="day-traders">
+<h3 class="hv-sub">A seat at the desk, wherever you’re starting from.</h3>
+<div class="hv-who">
+<div><h3>Complete beginners</h3><p class="hv-text">We start with the basics and build up, step by step, to managing your own portfolio.</p></div>
+<div><h3>Long-term investors</h3><p class="hv-text">Macro briefings and our own portfolio, to help you use ISAs, SIPPs and stocks with more context.</p></div>
+<div><h3>Day traders</h3><p class="hv-text">Daily FX and gold ideas, the calendar and live headlines: the context behind the price action.</p></div>
+<div><h3>Experienced investors</h3><p class="hv-text">In-depth macro research, and a room of people who think about markets the way you do.</p></div>
+</div>
+</div>
 </div>
 </section>
 
-<!-- 2b. Inside the chats -->
+<!-- 2b. Inside the chats. The messages are in lib/chat-demo.ts -->
 <section id="desks" class="hv-navy">
 <div class="hv-wrap">
 <div class="hv-head">
 <h2>See inside the chats.</h2>
-<p class="hv-lead">Everything arrives on WhatsApp. Pick a chat and watch how it works.</p>
+<p class="hv-lead">Pick a chat and watch it play. Tap any message and we’ll tell you what it means.</p>
 </div>
 <!--CHAT_DEMO-->
 </div>
 </section>
 
+<!-- 2c. WhatsApp and the portal together. Real portal pages with made-up data; the WhatsApp chat uses the same made-up trade. No member information. -->
+<section id="portal" class="hv-white">
+<div class="hv-wrap">
+<div class="hv-head">
+<h2>WhatsApp and your portal, working as one.</h2>
+<p class="hv-lead">Everything works seamlessly. We post on WhatsApp, and it appears in your portal by itself, sorted and easy to find. On your phone or your laptop.</p>
+</div>
+<div class="hv-flow">
+<figure><div class="hv-chat" role="img" aria-label="A sample trade in the Winsights Markets chat on WhatsApp: GBPUSD buy, entry 1.27, stop loss 1.266, target 1.278"><div class="cd-head"><span class="cd-av"><img src="/images/v2/logo-mark.png" alt="" width="26" height="21"></span><div><b>Winsights Markets</b><span>WhatsApp</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1DA851" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div><p><b>GBPUSD BUY</b><br>ENTRY 1.27<br>SL 1.266<br>TP 1.278<time>15:32</time></p><p>US CPI is due at 13:30. A hotter number than forecast usually lifts the dollar and weighs on gold; a cooler one usually does the opposite.<time>16:11</time></p></div><figcaption><strong>It lands on WhatsApp</strong>Trades, news and updates, on the app you already check.</figcaption></figure>
+<figure><img src="/images/v2/portal-live-comms.webp" alt="The Live Comms page of the member portal, showing the same message sorted as news" width="780" height="1280" loading="lazy"><figcaption><strong>It’s sorted for you</strong>Live Comms splits it into trades, news and general chat, by market.</figcaption></figure>
+<figure><img src="/images/v2/portal-trade-journal.webp" alt="The Trade Journal page of the member portal, showing the same trade with its entry, stop and target filled in" width="780" height="1280" loading="lazy"><figcaption><strong>The trade is logged</strong>Your Trade Journal fills in the entry, stop and target. Mark it as taken or skipped.</figcaption></figure>
+<figure><img src="/images/v2/portal-winsights-portfolio.webp" alt="The Winsights Portfolio page of the member portal, showing made-up holdings" width="780" height="1280" loading="lazy"><figcaption><strong>You see what we hold</strong>The Winsights Portfolio, with our entry price and timeframe for each holding.</figcaption></figure>
+</div>
+<p class="hv-small">Real portal pages, shown with sample data.</p>
+<div class="hv-both">
+<div><h3 class="hv-sub">On WhatsApp</h3><ul class="hv-ticks">
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Headlines as they break</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>The 8am briefing</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Trade ideas and updates</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Stock and crypto research</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>A chat to ask anything</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Type !portfolio to see what we hold</li>
+</ul></div>
+<div><h3 class="hv-sub">In your portal</h3><ul class="hv-ticks">
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Newsfeed and economic calendar</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Trade Journal for our trades and yours</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>The Winsights Portfolio</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Education library, PDF and video</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Winsights AI, at any hour</li>
+<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Your own portfolio tracker (coming soon)</li>
+</ul></div>
+</div>
+</div>
+</section>
+
 <!-- 3. Education -->
-<section id="education" class="hv-white">
+<section id="education">
 <div class="hv-wrap">
 <div class="hv-split" style="align-items:start;gap:clamp(28px,6vw,84px)">
 <div style="display:flex;flex-direction:column;gap:20px">
@@ -249,45 +353,44 @@
 </div>
 </section>
 
-<!-- 4a. The morning briefing -->
-<section id="a-day">
+<!-- 4a. Positioning. The S&P 500, gold, SanDisk and CoreWeave rows are from our own posts, checked against prices. The $77 oil long is from Sharj, 30 Dec 2026. -->
+<section id="positioning" class="hv-navy">
 <div class="hv-wrap">
 <div class="hv-head">
-<h2>Your day starts at the desk.</h2>
-<p class="hv-lead">The morning briefing lands on your phone at 8am, every weekday.</p>
+<h2>Helping you position for any market.</h2>
+<p class="hv-lead">On a trading desk, your “axe” is the side you want to be on. 2026 brought a war, an AI sell-off, a rate rise and a shock at Nvidia. Here’s how we were axed for each.</p>
 </div>
-<div class="hv-who">
-<div><h3>Overnight</h3><p class="hv-text">What moved in Asia and the US, and why it matters for the open.</p></div>
-<div><h3>Today’s calendar</h3><p class="hv-text">The data due today, and how markets usually react to it.</p></div>
-<div><h3>Today’s trade ideas</h3><p class="hv-text">FX, gold and equities setups for the session.</p></div>
-<div><h3>Stock picks and earnings</h3><p class="hv-text">Today’s analysis on our stock picks, and any earnings due.</p></div>
+<div class="hv-axe">
+<div class="hv-axe-top" aria-hidden="true"><span class="hv-label">What happened</span><span class="hv-label">How we were axed</span><span class="hv-label">What came next</span></div>
+<div><h3><span>March</span>The Iran war</h3><div><div class="hv-sides"><span class="hv-side long">Long oil</span><span class="hv-side short">Short S&amp;P 500</span></div><p>We told members to expect escalation before the week began. We were long oil from $77, and short the S&amp;P 500 overnight.</p></div><div><p class="out">Crude went on to trade above $100. The S&amp;P 500 hit our target by the next morning.</p><a href="#desks" data-chat="markets:0">See the messages</a></div></div>
+<div><h3><span>June to August</span>The AI sell-off</h3><div><div class="hv-sides"><span class="hv-side short">Sold memory stocks</span><span class="hv-side long">Bought SanDisk back</span></div><p>We took profit on Micron and SanDisk in June. When the sector crashed in July, we bought SanDisk again.</p></div><div><p class="out">It was more than a third cheaper the second time, and rose over 40% in under three weeks.</p></div></div>
+<div><h3><span>August</span>Inflation (CPI)</h3><div><div class="hv-sides"><span class="hv-side long">Long gold</span></div><p>We expected US inflation to cool, and bought gold two minutes before the number.</p></div><div><p class="out">It eased to 3.4%. We closed in profit 20 minutes later.</p></div></div>
+<div><h3><span>September</span>The Fed’s rate rise (FOMC)</h3><div><div class="hv-sides"><span class="hv-side long">Long gold</span><span class="hv-side short">Then short gold</span></div><p>We published a plan for every outcome before the decision. For a quarter-point rise: buy the announcement, sell the speech.</p></div><div><p class="out">Rates rose by a quarter point. Gold fell by more than $100 within the hour.</p><a href="#desks" data-chat="markets:1">See the messages</a></div></div>
+<div><h3><span>October</span>US jobs (NFP)</h3><div><div class="hv-sides"><span class="hv-side long">Long gold</span></div><p>An hour before the report, we told members to expect a weak number.</p></div><div><p class="out">29,000 jobs, against a forecast of 90,000. Gold jumped and we took full profit within minutes.</p><a href="#desks" data-chat="markets:2">See the messages</a></div></div>
+<div><h3><span>November to December</span>The Nvidia shock</h3><div><div class="hv-sides"><span class="hv-side short">Short S&amp;P 500</span><span class="hv-side short">Short neoclouds</span></div><p>When Nvidia’s chief executive resigned, we shorted the whole index. Then we shorted the neoclouds, the firms that rent out AI computing power.</p></div><div><p class="out">The S&amp;P 500 hit our 7,400 target in five days. CoreWeave fell 12% in a week.</p><a href="#desks" data-chat="stocks:4">See the messages</a></div></div>
 </div>
 </div>
 </section>
 
-<!-- 4b. Our research works. Prices to the 28 December 2026 close. -->
+<!-- 4b. Our research works. Prices to the 29 December 2026 close (Anthropic to 28 December). Charts: content/research-charts.json -->
 <section id="research" class="hv-white">
 <div class="hv-wrap">
 <div class="hv-head">
 <h2>Our research works.</h2>
-<p class="hv-lead">We read the filings, the data and the charts, then tell you what matters in plain English. You get a clear view without the hours of homework.</p>
+<p class="hv-lead">We read the filings, the data and the charts, then put a price, a reason and a date on our view. It’s the work of a professional desk, written so that anyone can follow it.</p>
 </div>
-<div class="hv-cols">
-<div><h3>We do the reading</h3><p class="hv-text">Company filings, central bank decisions and economic data. We go to the source, so you don’t have to.</p></div>
-<div><h3>We take a view</h3><p class="hv-text">What we think happens next, at what price, and why. Posted before the move, with the date on it.</p></div>
-<div><h3>We make it simple</h3><p class="hv-text">Hundreds of pages become one WhatsApp message. Ask about any part of it and we’ll explain.</p></div>
+<div class="hv-cases">
+<article class="hv-case"><div class="when">Robotics and chips, June 2025 to June 2026</div><h3>Teradyne</h3><p class="move">$86<i aria-hidden="true">→</i><span class="hv-sr"> to </span>$405</p><!--SPARK:ter--><p class="why">We backed the company that tests computer chips and builds robots, then held it for a year. Three-quarters sold above $300, the last of it at around $405.</p><a href="#desks" data-chat="stocks:0">See the messages</a></article>
+<article class="hv-case"><div class="when">Cyber security, since November 2026</div><h3>Cloudflare</h3><p class="move">$271<i aria-hidden="true">→</i><span class="hv-sr"> to </span>$397</p><!--SPARK:net--><p class="why">AI makes attacks cheaper, so security is a bill companies can’t cut. We’ve sold part on the way up, and still hold the rest.</p><a href="#desks" data-chat="stocks:2">See the messages</a></article>
+<article class="hv-case"><div class="when">Space and satellites, November 2026</div><h3>SpaceX</h3><p class="move">$114<i aria-hidden="true">→</i><span class="hv-sr"> to </span>$138</p><!--SPARK:spcx--><p class="why">We said we’d buy more below $120. Three weeks later it got there, and five days after that it was up 21%.</p><a href="#desks" data-chat="stocks:3">See the messages</a></article>
+<article class="hv-case"><div class="when">AI chips, November 2026</div><h3>AMD</h3><p class="move">$423<i aria-hidden="true">→</i><span class="hv-sr"> to </span>$560</p><!--SPARK:amd--><p class="why">We named $420 as our price the day before it traded there. Six days later it was at $560.</p><a href="#desks" data-chat="stocks:1">See the messages</a></article>
+<article class="hv-case"><div class="when">AI chips, October to November 2026</div><h3>Broadcom</h3><p class="move">$280 to $300<i aria-hidden="true">→</i><span class="hv-sr"> to </span>$365</p><!--SPARK:avgo--><p class="why">We set our buying range ten days before the price fell into it. Half sold at $365 a week later, the rest five days after that.</p></article>
+<article class="hv-case"><div class="when">Crypto, December 2026</div><h3>Bitcoin</h3><p class="move">$42,300<i aria-hidden="true">→</i><span class="hv-sr"> to </span>$50,600</p><!--SPARK:btc--><p class="why">While it was still above $50,000, we said the bad news would be priced in at around $40,000. The next day we were buying. Five days later we took some profit.</p><a href="#desks" data-chat="crypto:3">See the messages</a></article>
 </div>
-<div class="hv-said">
-<div class="hv-label">Said before it happened</div>
-<dl>
-<div><dt>Bitcoin</dt><dd><strong>13 November, near $68,000.</strong> We told members to expect a new low, below $60,000.</dd><dd><strong>Eight days later:</strong> $55,138.</dd></div>
-<div><dt>AMD</dt><dd><strong>4 November, near $490.</strong> We set our main buy order at $420.</dd><dd><strong>The next day</strong> it was filled. Six days after that, AMD traded at $560.</dd></div>
-<div><dt>Anthropic</dt><dd><strong>19 November, at $97.</strong> We said we could see it falling to “the high 70s/low 80s”.</dd><dd><strong>Five days later</strong> we bought at $76. Here’s the full story.</dd></div>
-</dl>
-</div>
+<div class="hv-key"><span>Where we bought</span><span>Where we sold</span></div>
 <div id="trade" class="hv-story">
 <h3>We bought Anthropic at $76. <br>It doubled in under a month.</h3>
-<p class="hv-lead">Five days after the biggest IPO in history, the shares fell below their listing price. We’d already done the research, so we were ready.</p>
+<p class="hv-lead">Our idea of the year. Five days after the biggest IPO in history, the shares fell below their listing price. We’d already done the research, so we were ready.</p>
 </div>
 <div class="hv-trade">
 <figure class="hv-chart"><figcaption>Anthropic (ANT), daily share price in US dollars</figcaption>
@@ -385,47 +488,6 @@
 </div>
 </div>
 <p class="hv-small" style="max-width:900px">*Based on third-party estimates of Bloomberg Terminal single-seat pricing in 2026. Winsights is not affiliated with Bloomberg and is not a terminal: we don’t offer analytics, messaging or trade execution. We focus on the news that moves markets.</p>
-</div>
-</section>
-
-<!-- 8. The portal -->
-<section id="portal" class="hv-white">
-<div class="hv-wrap">
-<div class="hv-head">
-<h2>Everything else, in one place.</h2>
-<p class="hv-lead">WhatsApp is for the day-to-day. Your portal is where everything that needs a proper home lives, on your phone or your laptop.</p>
-</div>
-<!-- Real portal pages with made-up data. No member information. -->
-<div class="hv-shots">
-<figure class="hv-shot"><img src="/images/v2/portal-live-comms.webp" alt="The Live Comms page of the member portal, showing sample headlines" width="780" height="1280" loading="lazy"><figcaption><strong>Live Comms.</strong> Headlines, trades and updates, sorted so you can find them later.</figcaption></figure>
-<figure class="hv-shot"><img src="/images/v2/portal-trade-journal.webp" alt="The Trade Journal page of the member portal, showing a sample trade" width="780" height="1280" loading="lazy"><figcaption><strong>Trade Journal.</strong> Every trade we share, with a breakdown of what happened, plus your own.</figcaption></figure>
-<figure class="hv-shot"><img src="/images/v2/portal-winsights-portfolio.webp" alt="The Winsights Portfolio page of the member portal, showing made-up holdings" width="780" height="1280" loading="lazy"><figcaption><strong>The Winsights Portfolio.</strong> What we hold, why, and every buy and sell.</figcaption></figure>
-</div>
-<p class="hv-small">Real portal pages, shown with sample data.</p>
-<ul class="hv-ticks hv-g3 hv-grid" style="gap:12px 28px">
-<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Newsfeed and economic calendar</li>
-<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Trade journal for your own trades</li>
-<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Your own portfolio tracker (coming soon)</li>
-<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Education library, PDF and video</li>
-<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Winsights AI</li>
-<li><svg class="hv-tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Your plan and billing</li>
-</ul>
-</div>
-</section>
-
-<!-- 9. Who it's for -->
-<section id="day-traders">
-<div class="hv-wrap">
-<div class="hv-head">
-<h2>A seat at the desk, wherever you’re starting from.</h2>
-<p class="hv-lead">The same research, at the level you need it.</p>
-</div>
-<div class="hv-who">
-<div><h3>Complete beginners</h3><p class="hv-text">We start with the basics and build up, step by step, to managing your own portfolio.</p></div>
-<div><h3>Long-term investors</h3><p class="hv-text">Macro briefings and our own portfolio, to help you use ISAs, SIPPs and stocks with more context.</p></div>
-<div><h3>Day traders</h3><p class="hv-text">Daily FX and gold ideas, the calendar and live headlines: the context behind the price action.</p></div>
-<div><h3>Experienced investors</h3><p class="hv-text">In-depth macro research, and a room of people who think about markets the way you do.</p></div>
-</div>
 </div>
 </section>
 

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { chatDemo } from "./chat-demo";
 import { previewLinks } from "./preview";
 
 // Set to false to hide the 30-day free trial (trial card, hero/nav/CTA buttons fall back to membership).
@@ -17,9 +18,11 @@ const read = (file: string) => fs.readFileSync(path.join(process.cwd(), "content
 
 // The homepage is content/home-v3.html, with its opening screen, trial card, newsletter card and footer in files of their own.
 export function renderHome(): string {
+  const charts: Record<string, string> = JSON.parse(read("research-charts.json"));
   let html = read("home-v3.html")
     .replace("<!--HERO-->", read("hero-v3.html").replace("<!--PHONE_MENU-->", read("phone-menu.html")))
-    .replace("<!--CHAT_DEMO-->", () => read("chat-demo.html"))
+    .replace("<!--CHAT_DEMO-->", chatDemo)
+    .replace(/<!--SPARK:(\w+)-->/g, (_, id: string) => charts[id])
     .replace("<!--TRADE_CHART-->", () => read("trade-chart.html"))
     .replace("<!--TRIAL_SECTION-->", TRIAL_ENABLED ? read("trial-section.html") : "")
     .replace("<!--NEWSLETTER_SECTION-->", NEWSLETTER_URL ? read("newsletter-section.html").split("__NEWSLETTER_URL__").join(NEWSLETTER_URL) : "")
