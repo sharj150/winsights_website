@@ -2,9 +2,8 @@
 
 import { useEffect } from "react";
 
-// Interactions for the full-screen hero (content/hero-v3.html): live TradingView widgets,
-// background price-action line, cursor glow, 3D panel tilt, card parallax, cycling headline
-// word and a live London clock with London / New York session status.
+// Interactions for the opening screen (content/hero-v3.html): the live price strip, the cursor glow,
+// the flip-board line of the headline and the gold price line in the background.
 export default function HeroFx() {
   useEffect(() => {
     const hero = document.getElementById("hx");
@@ -12,26 +11,17 @@ export default function HeroFx() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: Array<() => void> = [];
 
-    // TradingView widgets (real market data)
+    // Live price strip (TradingView)
     hero.querySelectorAll<HTMLElement>("[data-tv-src]").forEach((slot) => {
-      // The chart is hidden on phones, so don't download it there.
-      if (slot.dataset.tvLoaded || !slot.getClientRects().length) return;
+      if (slot.dataset.tvLoaded) return;
       slot.dataset.tvLoaded = "1";
       const wrap = document.createElement("div");
       wrap.className = "tradingview-widget-container";
-      const isChart = slot.id === "hx-tv-chart";
-      // The chart fills its panel; the ticker tape sizes itself, so its rows are never clipped.
-      wrap.style.cssText = isChart ? "height:100%;width:100%" : "width:100%";
+      wrap.style.width = "100%";
       const inner = document.createElement("div");
       inner.className = "tradingview-widget-container__widget";
-      inner.style.cssText = isChart ? "height:calc(100% - 22px);width:100%" : "width:100%";
+      inner.style.width = "100%";
       wrap.appendChild(inner);
-      if (slot.id === "hx-tv-chart") {
-        const credit = document.createElement("div");
-        credit.className = "tradingview-widget-copyright";
-        credit.innerHTML = '<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Live data by TradingView</a>';
-        wrap.appendChild(credit);
-      }
       const s = document.createElement("script");
       s.type = "text/javascript";
       s.async = true;
@@ -41,58 +31,14 @@ export default function HeroFx() {
       slot.appendChild(wrap);
     });
 
-    // London clock + session status
-    const fmt = (tz: string) =>
-      new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(new Date());
-    const status = () => {
-      const part = (p: Intl.DateTimeFormatPart[], t: string) => p.find((x) => x.type === t)?.value || "";
-      const lon = fmt("Europe/London");
-      const ny = fmt("America/New_York");
-      const mins = (p: Intl.DateTimeFormatPart[]) => parseInt(part(p, "hour"), 10) * 60 + parseInt(part(p, "minute"), 10);
-      const weekday = (p: Intl.DateTimeFormatPart[]) => !["Sat", "Sun"].includes(part(p, "weekday"));
-      const clock = document.getElementById("hx-clock");
-      if (clock) clock.textContent = `London ${part(lon, "hour")}:${part(lon, "minute")}`;
-      const set = (id: string, open: boolean, label: string) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.toggle("open", open);
-        el.innerHTML = `<i></i>${label} ${open ? "open" : "closed"}`;
-      };
-      set("hx-lon", weekday(lon) && mins(lon) >= 480 && mins(lon) < 990, "London");
-      set("hx-ny", weekday(ny) && mins(ny) >= 570 && mins(ny) < 960, "New York");
-    };
-    status();
-    const clockTimer = window.setInterval(status, 15000);
-    cleanups.push(() => window.clearInterval(clockTimer));
-
-    // Pointer: glow, card parallax, panel tilt
-    const cards = Array.from(hero.querySelectorAll<HTMLElement>(".hx-card"));
-    const panel = document.getElementById("hx-panel");
+    // Cursor glow
     const onMove = (e: PointerEvent) => {
       const r = hero.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      hero.style.setProperty("--mx", `${x}px`);
-      hero.style.setProperty("--my", `${y}px`);
-      if (reduce) return;
-      const dx = (x / r.width - 0.5) * 2;
-      const dy = (y / r.height - 0.5) * 2;
-      cards.forEach((c) => {
-        const d = parseFloat(c.dataset.depth || "1");
-        c.style.transform = `translate3d(${dx * d * -12}px, ${dy * d * -12}px, 0)`;
-      });
-      if (panel) panel.style.transform = `rotateY(${dx * 6}deg) rotateX(${dy * -5}deg)`;
-    };
-    const onLeave = () => {
-      cards.forEach((c) => (c.style.transform = ""));
-      if (panel) panel.style.transform = "";
+      hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      hero.style.setProperty("--my", `${e.clientY - r.top}px`);
     };
     hero.addEventListener("pointermove", onMove);
-    hero.addEventListener("pointerleave", onLeave);
-    cleanups.push(() => {
-      hero.removeEventListener("pointermove", onMove);
-      hero.removeEventListener("pointerleave", onLeave);
-    });
+    cleanups.push(() => hero.removeEventListener("pointermove", onMove));
 
     // Split-flap departure board for the headline ending
     const board = document.getElementById("hx-flap");
@@ -144,18 +90,21 @@ export default function HeroFx() {
       });
     }
 
-    // Background price action: a faint, slowly scrolling market line behind the hero
+    // Background price action: a faint, slowly scrolling market line behind the hero.
+    // It moves at random but always climbs: RISE is how far up it goes from left to right, and the
+    // random part can never move far enough from the middle to cancel that out.
     const canvas = document.getElementById("hx-bgchart") as HTMLCanvasElement | null;
     const ctx = canvas?.getContext("2d");
     if (canvas && ctx) {
       const step = 9;
+      const RISE = 0.55;
       let w = 0, h = 0, raf = 0, offset = 0, visible = true;
       let price = 0.5, trend = 0, pts: number[] = [];
       const next = () => {
         if (Math.random() < 0.04) trend = (Math.random() - 0.5) * 0.012;
         const shock = Math.random() < 0.03 ? (Math.random() - 0.5) * 0.09 : 0;
-        price += trend + (Math.random() - 0.5) * 0.022 + shock + (0.5 - price) * 0.012;
-        price = Math.min(0.92, Math.max(0.08, price));
+        price += trend + (Math.random() - 0.5) * 0.022 + shock + (0.5 - price) * 0.03;
+        price = Math.min(0.74, Math.max(0.26, price));
         return price;
       };
       const resize = () => {
@@ -165,14 +114,17 @@ export default function HeroFx() {
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        while (pts.length < Math.ceil(w / step) + 3) pts.push(next());
+        const count = Math.ceil(w / step) + 3;
+        while (pts.length < count) pts.push(next());
+        pts = pts.slice(-count);
+        draw();
       };
       const top = () => h * 0.28;
       const span = () => h * 0.55;
-      const yAt = (i: number) => top() + (1 - pts[i]) * span();
+      const x = (i: number) => i * step - offset;
+      const yAt = (i: number) => top() + (1 - pts[i] - RISE * (x(i) / w - 0.5)) * span();
       const draw = () => {
         ctx.clearRect(0, 0, w, h);
-        const x = (i: number) => i * step - offset;
         const path = () => {
           ctx.beginPath();
           ctx.moveTo(x(0), yAt(0));
@@ -216,7 +168,6 @@ export default function HeroFx() {
         raf = requestAnimationFrame(frame);
       };
       resize();
-      draw();
       if (!reduce) raf = requestAnimationFrame(frame);
       const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting));
       io.observe(hero);

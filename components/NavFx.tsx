@@ -12,6 +12,11 @@ export default function NavFx() {
     const root = document.documentElement;
     const links = Array.from(bar.querySelectorAll<HTMLAnchorElement>('.nb-links a[href^="/#"]'));
     const sections = Array.from(document.querySelectorAll<HTMLElement>(".hv section[id]"));
+    // The free trial bar (content/trial-bar.html). It takes you to the trial card, or to the checkout if the card is already on screen.
+    const hero = document.getElementById("hx");
+    const card = document.getElementById("trial");
+    const checkout = card?.querySelector("a.hv-btn")?.getAttribute("href");
+    const barButton = document.querySelector(".tb a");
     let queued = false;
     let last = window.scrollY;
     const update = () => {
@@ -23,6 +28,11 @@ export default function NavFx() {
       if (Math.abs(y - last) > 6) {
         root.toggleAttribute("data-down", y > last && y + window.innerHeight < root.scrollHeight - 40);
         last = y;
+      }
+      root.toggleAttribute("data-past-hero", !!hero && hero.getBoundingClientRect().bottom <= bar.offsetHeight);
+      if (card && checkout && barButton) {
+        const { top, bottom } = card.getBoundingClientRect();
+        barButton.setAttribute("href", top < window.innerHeight * 0.6 && bottom > window.innerHeight * 0.3 ? checkout : "#trial");
       }
       const line = window.innerHeight * 0.4;
       const here = sections.filter((s) => s.getBoundingClientRect().top < line).pop();
