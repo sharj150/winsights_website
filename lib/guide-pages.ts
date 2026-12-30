@@ -68,7 +68,7 @@ export function guideLd(g: Guide): object[] {
       "@type": "Article",
       headline: g.title,
       description: SEARCH[g.slug].desc,
-      datePublished: "2026-12-29",
+      datePublished: "2026-12-30",
       dateModified: UPDATED,
       author: { "@type": "Organization", name: "Winsights", url: `${SITE}/about` },
       publisher: { "@type": "Organization", name: "Winsights", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } },

@@ -38,7 +38,7 @@ body {
   }
 }
 
-/* Phone menu, shared by every page (content/phone-menu.html) */
+/* Phone menu (content/phone-menu.html), on every page that includes it */
 .pm {
   display: none;
 }
@@ -87,8 +87,8 @@ body {
     background: #eef0f8;
     color: #001470 !important;
   }
-  /* Keeps the logo, trial button and menu on one line on every page */
-  .w2 > header > div:first-child {
+  /* Keeps the logo, trial button and menu on one line */
+  .w2 > header:has(.pm) > div:first-child {
     padding: 14px 16px !important;
     gap: 8px !important;
   }
