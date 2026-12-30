@@ -14,7 +14,7 @@ const PAGES: [path: string, updated: string][] = [
   ["/learn/choosing-a-trading-community", "2026-11-08"],
   ["/refer", "2026-12-29"],
   ["/terms", "2026-12-30"],
-  ["/privacy", "2026-11-14"],
+  ["/privacy", "2026-12-30"],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

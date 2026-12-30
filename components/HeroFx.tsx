@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Interactions for the full-screen hero (content/hero-v3.html): live TradingView widgets,
-// background price-action line, cursor glow, 3D panel tilt, card parallax, magnetic CTA, cycling headline
+// background price-action line, cursor glow, 3D panel tilt, card parallax, cycling headline
 // word and a live London clock with London / New York session status.
 export default function HeroFx() {
   useEffect(() => {
@@ -14,7 +14,8 @@ export default function HeroFx() {
 
     // TradingView widgets (real market data)
     hero.querySelectorAll<HTMLElement>("[data-tv-src]").forEach((slot) => {
-      if (slot.dataset.tvLoaded) return;
+      // The chart is hidden on phones, so don't download it there.
+      if (slot.dataset.tvLoaded || !slot.getClientRects().length) return;
       slot.dataset.tvLoaded = "1";
       const wrap = document.createElement("div");
       wrap.className = "tradingview-widget-container";
@@ -64,10 +65,9 @@ export default function HeroFx() {
     const clockTimer = window.setInterval(status, 15000);
     cleanups.push(() => window.clearInterval(clockTimer));
 
-    // Pointer: glow, card parallax, panel tilt, magnetic button
+    // Pointer: glow, card parallax, panel tilt
     const cards = Array.from(hero.querySelectorAll<HTMLElement>(".hx-card"));
     const panel = document.getElementById("hx-panel");
-    const magnet = document.getElementById("hx-magnet");
     const onMove = (e: PointerEvent) => {
       const r = hero.getBoundingClientRect();
       const x = e.clientX - r.left;
@@ -82,17 +82,10 @@ export default function HeroFx() {
         c.style.transform = `translate3d(${dx * d * -12}px, ${dy * d * -12}px, 0)`;
       });
       if (panel) panel.style.transform = `rotateY(${dx * 6}deg) rotateX(${dy * -5}deg)`;
-      if (magnet) {
-        const b = magnet.getBoundingClientRect();
-        const mx = e.clientX - (b.left + b.width / 2);
-        const my = e.clientY - (b.top + b.height / 2);
-        magnet.style.transform = Math.hypot(mx, my) < 150 ? `translate(${mx * 0.18}px, ${my * 0.25}px)` : "";
-      }
     };
     const onLeave = () => {
       cards.forEach((c) => (c.style.transform = ""));
       if (panel) panel.style.transform = "";
-      if (magnet) magnet.style.transform = "";
     };
     hero.addEventListener("pointermove", onMove);
     hero.addEventListener("pointerleave", onLeave);
@@ -113,7 +106,7 @@ export default function HeroFx() {
         const c = tile.firstElementChild as HTMLElement | null;
         if (!c) return;
         tile.classList.toggle("blank", ch === " ");
-        c.textContent = ch === " " ? "\u00a0" : ch;
+        c.dataset.c = ch === " " ? "\u00a0" : ch;
         c.classList.remove("flip");
         void c.offsetWidth;
         c.classList.add("flip");
@@ -125,18 +118,18 @@ export default function HeroFx() {
           const from = current[i];
           const to = target[i];
           if (from === to) return;
-          const steps = 5 + Math.floor(Math.random() * 5);
+          const steps = 2 + Math.floor(Math.random() * 3);
           let k = 0;
           const run = () => {
             if (k < steps) {
               setTile(tile, charset[Math.floor(Math.random() * charset.length)]);
               k++;
-              timers.push(window.setTimeout(run, 55));
+              timers.push(window.setTimeout(run, 50));
             } else {
               setTile(tile, to);
             }
           };
-          timers.push(window.setTimeout(run, i * 30));
+          timers.push(window.setTimeout(run, i * 20));
         });
         current = target;
       };
@@ -144,7 +137,7 @@ export default function HeroFx() {
         if (document.hidden) return;
         wi = (wi + 1) % words.length;
         flipTo(words[wi]);
-      }, 2600);
+      }, 6500);
       cleanups.push(() => {
         window.clearInterval(t);
         timers.forEach((x) => window.clearTimeout(x));

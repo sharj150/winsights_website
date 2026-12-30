@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { leagueSpartan } from "./brand-fonts";
 import "./globals.css";
+import { IS_PREVIEW } from "@/lib/preview";
+import NavFx from "@/components/NavFx";
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#001470" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.winsightsmarkets.com"),
   title: {
-    default: "Markets made easy: UK investing and trading education",
+    default: "Winsights: UK trading community and research desk",
     template: "%s | Winsights",
   },
-  description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
+  description: "A UK research desk open to everyone. Market news in plain English, daily trade and investment ideas, and education, all on WhatsApp. Try it free for 30 days.",
   applicationName: "Winsights",
   authors: [{ name: "Winsights" }],
   creator: "Winsights",
@@ -33,8 +37,8 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "/",
     siteName: "Winsights",
-    title: "Markets made easy: UK investing and trading education",
-    description: "Jargon-free market research and education for UK investors and traders. Daily briefings, trade ideas, live news and 1:1 support on WhatsApp. Try 30 days free.",
+    title: "Winsights: UK trading community and research desk",
+    description: "A UK research desk open to everyone. Market news in plain English, daily trade and investment ideas, and education, all on WhatsApp. Try it free for 30 days.",
     images: [
       {
         url: "/og-image.png",
@@ -46,7 +50,7 @@ export const metadata: Metadata = {
   },
   // Title, description and picture come from each page's openGraph
   twitter: { card: "summary_large_image", site: "@joinwinsights" },
-  robots: {
+  robots: IS_PREVIEW ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {
@@ -70,8 +74,6 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <meta name="theme-color" content="#001470" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -118,7 +120,18 @@ export default function RootLayout({
         />
       </head>
       <body className={`${leagueSpartan.variable} font-sans antialiased`}>
+        {IS_PREVIEW && <div className="preview-bar">PREVIEW · not the live site · checkout is switched off</div>}
         {children}
+        <NavFx />
+        {IS_PREVIEW && (
+          <div id="checkout-preview" className="preview-checkout" role="dialog" aria-label="Checkout preview">
+            <div>
+              <strong>This is where the secure Stripe checkout opens.</strong>
+              <p>You’ve reached the end of the test. Nothing has been paid and no details were taken.</p>
+              <a href="#membership">Back to the page</a>
+            </div>
+          </div>
+        )}
       </body>
     </html>
   );

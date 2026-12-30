@@ -5,11 +5,11 @@
 ## What members get
 - The Winsights newsfeed: market-moving economic, central bank and geopolitical headlines on WhatsApp as they break
 - An 8am morning briefing and daily FX, gold (XAU/USD) and equities trade ideas with key levels and the reasoning behind them
-- The Winsights Portfolio: every position logged with its thesis and outcome, wins and losses
+- The Winsights Portfolio: every position logged with its thesis and outcome
 - Five WhatsApp desks: News, Markets, Stocks, Crypto and Chat
 - A curriculum and guide library in PDF and video, beginner to advanced
 - Winsights AI research assistant, an onboarding call and 1:1 learning support
-- Pricing: £50 a month, £120 a quarter or £400 a year; 30-day free trial on the monthly plan
+- Pricing: £50 a month, £120 a quarter or £400 a year; 30-day free trial on the monthly plan; the price is locked for as long as you stay a member
 
 ## Approach
 - Not a copy-and-paste signals service; ideas are based on fundamentals, economic data and events such as geopolitics and supply shocks
@@ -18,12 +18,12 @@
 ## Pages
 - [Home](https://www.winsightsmarkets.com/): what Winsights is, membership and pricing
 - [About](https://www.winsightsmarkets.com/about): company details, founder and approach
-- [Learn](https://www.winsightsmarkets.com/learn): 26 short, free guides to investing and trading, each with a worked example and common questions answered
+- [Learn](https://www.winsightsmarkets.com/learn): 42 short, free guides to investing and trading, each with a worked example and common questions answered
 - [Market jargon, decoded](https://www.winsightsmarkets.com/learn/market-jargon): 50 trading and investing terms explained in plain English
 - [How to choose a trading community in the UK](https://www.winsightsmarkets.com/learn/choosing-a-trading-community): 10 red flags to check before joining a paid group
 
 ## Free newsletter
-- [The Winsights Open Desk](https://winsights.beehiiv.com/subscribe): the week's markets in plain English, every Sunday at 6pm
+- [The Winsights Open Desk](https://winsights.beehiiv.com/subscribe): the week's markets in plain English, every Sunday at 6pm, hosted on WhatsApp
 
 ## Contact
 - Email: winsights@winsightsmarkets.com

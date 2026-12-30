@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function ChoosingCommunityPage() {
-  return <StaticPage html="guide-choosing-community.html" ld="guide-choosing-community-ld.json" />;
+  return <StaticPage html="guide-choosing-community.html" current="/learn" ld="guide-choosing-community-ld.json" />;
 }
