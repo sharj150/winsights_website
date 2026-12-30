@@ -90,18 +90,21 @@ export default function HeroFx() {
       });
     }
 
-    // Background price action: a faint, slowly scrolling market line behind the hero
+    // Background price action: a faint, slowly scrolling market line behind the hero.
+    // It moves at random but always climbs: RISE is how far up it goes from left to right, and the
+    // random part can never move far enough from the middle to cancel that out.
     const canvas = document.getElementById("hx-bgchart") as HTMLCanvasElement | null;
     const ctx = canvas?.getContext("2d");
     if (canvas && ctx) {
       const step = 9;
+      const RISE = 0.55;
       let w = 0, h = 0, raf = 0, offset = 0, visible = true;
       let price = 0.5, trend = 0, pts: number[] = [];
       const next = () => {
         if (Math.random() < 0.04) trend = (Math.random() - 0.5) * 0.012;
         const shock = Math.random() < 0.03 ? (Math.random() - 0.5) * 0.09 : 0;
-        price += trend + (Math.random() - 0.5) * 0.022 + shock + (0.5 - price) * 0.012;
-        price = Math.min(0.92, Math.max(0.08, price));
+        price += trend + (Math.random() - 0.5) * 0.022 + shock + (0.5 - price) * 0.03;
+        price = Math.min(0.74, Math.max(0.26, price));
         return price;
       };
       const resize = () => {
@@ -111,14 +114,17 @@ export default function HeroFx() {
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        while (pts.length < Math.ceil(w / step) + 3) pts.push(next());
+        const count = Math.ceil(w / step) + 3;
+        while (pts.length < count) pts.push(next());
+        pts = pts.slice(-count);
+        draw();
       };
       const top = () => h * 0.28;
       const span = () => h * 0.55;
-      const yAt = (i: number) => top() + (1 - pts[i]) * span();
+      const x = (i: number) => i * step - offset;
+      const yAt = (i: number) => top() + (1 - pts[i] - RISE * (x(i) / w - 0.5)) * span();
       const draw = () => {
         ctx.clearRect(0, 0, w, h);
-        const x = (i: number) => i * step - offset;
         const path = () => {
           ctx.beginPath();
           ctx.moveTo(x(0), yAt(0));
@@ -162,7 +168,6 @@ export default function HeroFx() {
         raf = requestAnimationFrame(frame);
       };
       resize();
-      draw();
       if (!reduce) raf = requestAnimationFrame(frame);
       const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting));
       io.observe(hero);
