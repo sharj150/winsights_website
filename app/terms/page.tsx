@@ -27,7 +27,7 @@ const blocks: LegalBlock[] = [
       "**Education, not advice:** We publish market education and general commentary. We're not authorised by the FCA and nothing here is a personal recommendation. Your trading decisions, and their results, are yours.",
       "**Free trial:** If you start with our 30-day free trial, you pay nothing for the first 30 days. You need to add a card, and unless you cancel before the trial ends, your membership continues at £50 a month. One trial per person.",
       "**Cancel whenever you like:** Cancel in a couple of clicks from your account or by emailing us. You keep access until the end of the period you've paid for, or the end of your free trial.",
-      "**No surprise renewals:** Annual members get an email before every renewal with the price and how to cancel. Price changes come with at least 30 days' notice.",
+      "**No surprise renewals:** Annual members get an email before every renewal with the price and how to cancel. Your price is locked for as long as you stay a member.",
       "**14 days to change your mind:** Cancel within 14 days of joining and we refund what you paid, less a fair amount for the days you've used. If you started with a free trial, you get another 14 days once your paid membership begins.",
       "**Your login is for you:** Membership is for one person. Sharing logins or forwarding paid content outside the group ends your membership.",
       "**We're upfront about money:** Some broker links earn us commission. We tell you which, and we never sell your data.",
@@ -262,7 +262,7 @@ const blocks: LegalBlock[] = [
   { type: "h3", text: "B6. Price changes" },
   {
     type: "p",
-    text: "We may change our prices. We'll tell you at least 30 days before a new price applies to your membership, and it will only apply from your next renewal after that notice. We won't change the price of a plan part-way through a billing period you've already paid for. If you don't want to continue at the new price, cancel before it takes effect.",
+    text: "The price you join at is locked for as long as you stay a member. If we change our prices, the new price only applies to new members, and to anyone who cancels and later joins again.",
   },
 
   { type: "h3", text: "B7. Failed payments" },
