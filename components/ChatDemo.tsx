@@ -20,6 +20,20 @@ export default function ChatDemo() {
     let timer = 0;
     let started = false;
     let queue: HTMLElement[] = []; // still to arrive in the open chat
+    let frame = 0;
+
+    // A quick scroll. The browser's own smooth scroll is too slow for the arrow to keep up.
+    const glide = (box: HTMLElement, top: number) => {
+      cancelAnimationFrame(frame);
+      const from = box.scrollTop;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / 140));
+        box.scrollTop = from + (top - from) * t * (2 - t);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
 
     // The Pause / Play / Replay button
     const label = (panel: HTMLElement) => {
@@ -81,6 +95,7 @@ export default function ChatDemo() {
     const stop = () => {
       window.clearTimeout(timer);
       timer = 0;
+      cancelAnimationFrame(frame);
     };
 
     const next = (panel: HTMLElement) => {
@@ -92,11 +107,11 @@ export default function ChatDemo() {
       const isMsg = el.classList.contains("cd-msg");
       if (isMsg) {
         // Keep the newest message in view, from its first line
-        box.scrollTo({ top: Math.min(box.scrollHeight - box.clientHeight, el.offsetTop - 44), behavior: "smooth" });
+        glide(box, Math.min(box.scrollHeight - box.clientHeight, el.offsetTop - 44));
         explain(panel, el as HTMLButtonElement, false);
       }
       const words = (el.textContent || "").length + (el.dataset.means || "").length;
-      timer = window.setTimeout(() => next(panel), isMsg ? 1200 + Math.min(2600, words * 8) : 260);
+      timer = window.setTimeout(() => next(panel), isMsg ? 650 + Math.min(850, words * 3) : 90);
       label(panel);
     };
 
@@ -124,8 +139,6 @@ export default function ChatDemo() {
       started = true;
       queue.forEach((el) => el.classList.remove("wait"));
       queue = [];
-      const box = find(panel, ".cd-msgs");
-      box.scrollTo({ top: box.scrollTop });
       explain(panel, msg, true);
       label(panel);
     };

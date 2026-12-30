@@ -5,6 +5,7 @@ import LegalContent, { type LegalBlock } from "@/components/LegalContent";
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
+  openGraph: { type: "website", url: "/privacy", title: "Privacy Policy | Winsights", images: [{ url: "/og-image.png", width: 1200, height: 630 }] },
   description:
     "Privacy Policy for WINSIGHTS Markets, a trading name of Winsights Group Limited.",
 };
@@ -66,7 +67,7 @@ const blocks: LegalBlock[] = [
     type: "ul",
     items: [
       "Stripe, for payments and subscription management;",
-      "Vercel, for website and portal hosting;",
+      "Vercel and GitHub, for portal and website hosting;",
       "Bunny.net, for secure video delivery;",
       "a trusted provider, for member logins;",
       "a trusted provider, for sending emails;",
@@ -99,7 +100,7 @@ const blocks: LegalBlock[] = [
       "**Payment and financial records:** 6 years, as required for tax purposes.",
       "**Portal usage logs:** 12 months.",
       "**Marketing preferences:** until you unsubscribe, after which we keep only a record that you opted out.",
-      "**Group messages:** messages in WhatsApp groups are stored on WhatsApp and on other members' devices. We can delete messages you ask us to remove where WhatsApp allows it, but we can't delete copies held by others.",
+      "**Group messages:** messages in WhatsApp groups are stored on WhatsApp and on other members' devices. Messages in our Markets, Stocks and Crypto groups also show in the member portal for 24 hours. We can delete messages you ask us to remove where WhatsApp allows it, but we can't delete copies held by others.",
     ],
   },
 
@@ -143,7 +144,7 @@ const blocks: LegalBlock[] = [
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="14 November 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="30 December 2026">
       <LegalContent blocks={blocks} />
     </LegalLayout>
   );

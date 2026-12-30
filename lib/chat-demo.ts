@@ -1,6 +1,7 @@
 // The chats shown on the homepage. components/ChatDemo.tsx plays them.
 // Markets, Stocks and Crypto are our own posts, shortened. No member messages. News is an example built from real events.
 // To change a chat, edit the lists below: each message has a time, its lines, and what it means in plain English.
+// Days are kept as a record and aren't shown: each thread goes by its title. Times show only when a thread is one day long.
 
 type Msg = [time: string, lines: string[], title: string, means: string];
 type Story = { name: string; days: [day: string, messages: Msg[]][] };
@@ -16,7 +17,7 @@ const CHATS: Chat[] = [
     stories: [
       {
         name: "Jobs data",
-        days: [["Friday 2 October", [["13:30", ["<b>US jobs report, September</b>", "Jobs added: 29,000<br>Forecast 90,000, previous 162,000"], "A surprise number", "This is non-farm payrolls, the monthly count of US jobs. It came in far below the forecast, which made another rate rise less likely, and gold jumped within minutes."]]]],
+        days: [["Friday 2 October", [["13:30", ["<b>US jobs report</b>", "Jobs added: 29,000<br>Forecast 90,000, previous 162,000"], "A surprise number", "This is non-farm payrolls, the monthly count of US jobs. It came in far below the forecast, which made another rate rise less likely, and gold jumped within minutes."]]]],
       },
       {
         name: "Earnings",
@@ -26,7 +27,7 @@ const CHATS: Chat[] = [
         name: "Central banks",
         days: [
           ["Wednesday 28 October", [["18:00", ["<b>The Federal Reserve holds US interest rates.</b>"], "A rate decision", "The Fed sets interest rates in the US. Higher rates tend to lift the dollar and slow spending, so shares, gold and currencies all watch this one."]]],
-          ["Tuesday 10 November", [["13:30", ["<b>US inflation (CPI), October</b>", "Monthly rise: 0.4%<br>Forecast 0.3%, previous 0.6%"], "Inflation", "CPI tracks the price of everyday things. A number above the forecast usually means interest rates stay higher for longer."]]],
+          ["Tuesday 10 November", [["13:30", ["<b>US inflation (CPI)</b>", "Monthly rise: 0.4%<br>Forecast 0.3%, previous 0.6%"], "Inflation", "CPI tracks the price of everyday things. A number above the forecast usually means interest rates stay higher for longer."]]],
         ],
       },
       {
@@ -82,7 +83,7 @@ const CHATS: Chat[] = [
         name: "The Nvidia shock",
         days: [
           ["Thursday 12 November", [["14:14", ["<b>US500 SELL</b>", "ENTRY CMP - 7610<br>SL 7660<br>TP 7400 and below"], "Trading the whole market", "Nvidia’s chief executive had just resigned. Nvidia is such a big part of the S&amp;P 500 that we shorted the index itself. CMP means the current market price."]]],
-          ["Friday 20 November", [["11:18", ["Market has been bearish since we said"], "A week later", "Bearish means falling. The S&amp;P 500 had reached our 7,400 target on 17 November and carried on down."]]],
+          ["Friday 20 November", [["11:18", ["Market has been bearish since we said"], "A week later", "Bearish means falling. The S&amp;P 500 had reached our 7,400 target in five days and carried on down."]]],
         ],
       },
       {
@@ -145,7 +146,7 @@ const CHATS: Chat[] = [
           ],
           ["Wednesday 11 November", [["15:00", ["$NET up almost 20%🔥", "Closing out 25% of the position here just to lock in profits"], "Locking some in", "Up almost 20% in three trading days, so we sold a quarter and kept the rest."]]],
           ["Thursday 3 December", [["14:54", ["Filled @ 369 for sell."], "Selling into strength", "Cloudflare was now 36% above our price. We sold another slice on the way up."]]],
-          ["Friday 4 December", [["20:50", ["$NET $385"], "Still holding", "We’d kept part of it, so we were still in for the next leg up. On 29 December it closed at $397."]]],
+          ["Friday 4 December", [["20:50", ["$NET $385"], "Still holding", "We’d kept part of it, so we were still in for the next leg up. It has since closed at $397."]]],
         ],
       },
       {
@@ -226,19 +227,19 @@ function panel(chat: Chat, open: boolean): string {
   let first: Msg | undefined;
   const items = chat.stories
     .map((story, s) => {
+      const timed = chat.id === "news" || story.days.length === 1;
       const head = `<div class="cd-sep" data-story="${s}"><span>${story.name}</span></div>`;
       return (
         head +
         story.days
           .map(
-            ([day, messages]) =>
-              `<div class="cd-day">${day}</div>` +
+            ([, messages]) =>
               messages
                 .map((m) => {
                   const on = !first;
                   first = first || m;
                   const [time, lines, title, means] = m;
-                  return `<button type="button" class="cd-msg" aria-pressed="${on}" tabindex="${on ? 0 : -1}" data-story="${s}" data-title="${attr(title)}" data-means="${attr(means)}" aria-label="${attr(text(lines.join(" ")))}. ${time}. Show what this means">${lines.map((l) => `<span>${l}</span>`).join("")}<time>${time}</time></button>`;
+                  return `<button type="button" class="cd-msg" aria-pressed="${on}" tabindex="${on ? 0 : -1}" data-story="${s}" data-title="${attr(title)}" data-means="${attr(means)}" aria-label="${attr(text(lines.join(" ")))}. ${timed ? `${time}. ` : ""}Show what this means">${lines.map((l) => `<span>${l}</span>`).join("")}${timed ? `<time>${time}</time>` : ""}</button>`;
                 })
                 .join("\n")
           )

@@ -5,6 +5,7 @@ import LegalContent, { type LegalBlock } from "@/components/LegalContent";
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
   title: "Terms of Service",
+  openGraph: { type: "website", url: "/terms", title: "Terms of Service | Winsights", images: [{ url: "/og-image.png", width: 1200, height: 630 }] },
   description:
     "Terms of Service and Subscription Terms for WINSIGHTS Markets, a trading name of Winsights Group Limited.",
 };
@@ -231,7 +232,7 @@ const blocks: LegalBlock[] = [
   {
     type: "ul",
     items: [
-      'select "Manage subscription" in your member portal at https://winsightsmarkets.com, or',
+      'select "Manage subscription" in your member portal at https://portal.winsightsmarkets.com, or',
       "email winsights@winsightsmarkets.com saying you want to cancel.",
     ],
   },
@@ -316,7 +317,7 @@ const blocks: LegalBlock[] = [
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service & Subscription Terms" lastUpdated="25 December 2026">
+    <LegalLayout title="Terms of Service & Subscription Terms" lastUpdated="30 December 2026">
       <LegalContent blocks={blocks} />
     </LegalLayout>
   );

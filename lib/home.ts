@@ -34,7 +34,7 @@ export function renderHome(): string {
       .split("Start your 30-day free trial").join("Become a member")
       .split("Start free trial").join("Join now");
   }
-  return previewLinks(html) + faqSchema(html);
+  return previewLinks(html) + faqSchema(html) + membershipSchema();
 }
 
 function reelsSection(): string {
@@ -60,6 +60,29 @@ function reelsSection(): string {
   );
   const controls = '<div style="display: flex; gap: 10px">' + btn("prev", "Previous reels", "M15 5l-7 7 7 7") + btn("next", "Next reels", "M9 5l7 7-7 7") + "</div>";
   return open + head(controls) + '<div id="reels-track" class="w2-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Winsights reels">' + slides.join("") + "</div>" + follow + "</div></section>";
+}
+
+// The three plans, so search engines can show the price. Keep in step with the price table.
+function membershipSchema(): string {
+  const offer = (name: string, price: string, unit: string) => ({
+    "@type": "Offer",
+    name,
+    price,
+    priceCurrency: "GBP",
+    availability: "https://schema.org/InStock",
+    url: "https://www.winsightsmarkets.com/#membership",
+    priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "GBP", unitText: unit },
+  });
+  const json = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "Winsights membership",
+    description: "Market research, daily trade and investment ideas, and financial education on WhatsApp and in a member portal.",
+    image: "https://www.winsightsmarkets.com/og-image.png",
+    brand: { "@type": "Brand", name: "Winsights" },
+    offers: [offer("Monthly", "50.00", "month"), offer("Quarterly", "120.00", "quarter"), offer("Annual", "400.00", "year")],
+  });
+  return `<script type="application/ld+json">${json}</script>`;
 }
 
 // FAQPage structured data built from the FAQ answers on the page, so it always matches what visitors see.

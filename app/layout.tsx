@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { leagueSpartan } from "./brand-fonts";
 import "./globals.css";
 import { IS_PREVIEW } from "@/lib/preview";
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#001470" };
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.winsightsmarkets.com"),
   title: {
-    default: "Markets made easy: UK investing and trading education",
+    default: "UK trading community and research desk | Winsights",
     template: "%s | Winsights",
   },
-  description: "A UK research desk open to everyone. Plain-English market research, daily trade ideas and financial education on WhatsApp. Try 30 days free.",
+  description: "A UK research desk open to everyone. Market news in plain English, daily trade and investment ideas, and education, all on WhatsApp. Try it free for 30 days.",
   applicationName: "Winsights",
   authors: [{ name: "Winsights" }],
   creator: "Winsights",
@@ -34,8 +36,8 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "/",
     siteName: "Winsights",
-    title: "Markets made easy: UK investing and trading education",
-    description: "A UK research desk open to everyone. Plain-English market research, daily trade ideas and financial education on WhatsApp. Try 30 days free.",
+    title: "UK trading community and research desk | Winsights",
+    description: "A UK research desk open to everyone. Market news in plain English, daily trade and investment ideas, and education, all on WhatsApp. Try it free for 30 days.",
     images: [
       {
         url: "/og-image.png",
@@ -45,13 +47,8 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    site: "@joinwinsights",
-    title: "Markets made easy: UK investing and trading education",
-    description: "A UK research desk open to everyone. Plain-English market research, daily trade ideas and financial education on WhatsApp. Try 30 days free.",
-    images: ["/og-image.png"],
-  },
+  // Title, description and picture come from each page's openGraph
+  twitter: { card: "summary_large_image", site: "@joinwinsights" },
   robots: IS_PREVIEW ? { index: false, follow: false } : {
     index: true,
     follow: true,
@@ -76,8 +73,6 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <meta name="theme-color" content="#001470" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

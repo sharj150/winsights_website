@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { GUIDES, TOPICS, type Guide } from "./guides";
+import { GLOSSARY_GUIDES, SEARCH, UPDATED } from "./guide-search";
 
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), "content", file), "utf8");
 const SITE = "https://www.winsightsmarkets.com";
@@ -18,13 +19,14 @@ export function guideIndex(): string {
 }
 
 const minutes = (g: Guide) => {
-  const text = [g.line, ...g.parts.flat(), ...g.example.rows.flat(), g.example.note, ...g.remember].join(" ");
+  const text = [g.line, ...g.parts.flat(), ...g.example.rows.flat(), g.example.note, ...g.remember, ...SEARCH[g.slug].asks.flat()].join(" ");
   return Math.max(1, Math.round(text.split(/\s+/).length / 200));
 };
 
 // One guide, using the Learn page's header and footer.
 export function guidePage(g: Guide): string {
   const parts = g.parts.map(([h, ...ps]) => `<h2>${h}</h2>${ps.map((p) => `<p>${p}</p>`).join("")}`).join("\n");
+  const asks = `<h2>Common questions</h2>${SEARCH[g.slug].asks.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("\n")}`;
   const rows = g.example.rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("");
   const next = g.next
     .map((slug) => findGuide(slug))
@@ -37,7 +39,7 @@ export function guidePage(g: Guide): string {
     `<p style="margin: 0; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; color: #D9DCEB; max-width: 760px">${g.line}</p>` +
     `<p style="margin: 0; font-size: 14px; color: #C9CEE6">${minutes(g)} minute read</p>`;
   const body =
-    `<div class="gd-page"><article class="gd-text">${parts}</article>` +
+    `<div class="gd-page"><article class="gd-text">${parts}\n${asks}</article>` +
     `<aside class="gd-side"><div class="gd-example"><div class="gd-label">Example</div><h2>${g.example.title}</h2><table><tbody>${rows}</tbody></table><p>${g.example.note}</p></div>` +
     `<div class="gd-remember"><h2>Remember</h2><ul>${g.remember.map((r) => `<li>${r}</li>`).join("")}</ul></div></aside></div>` +
     `<section class="gd-topic gd-next"><div><h2>Read next</h2><p><a href="/learn">See all guides</a></p></div><ul>${next}</ul></section>`;
@@ -48,6 +50,16 @@ export function guidePage(g: Guide): string {
     .replace("<!--PHONE_MENU-->", () => read("phone-menu.html"));
 }
 
+// The glossary, with a link to the full guide under each term that has one.
+export function glossaryPage(): string {
+  return Object.entries(GLOSSARY_GUIDES).reduce((html, [id, slug]) => {
+    const start = html.indexOf(`<div id="${id}"`);
+    const end = html.indexOf("</div>", start);
+    if (start < 0) throw new Error(`No glossary entry called ${id}`);
+    return `${html.slice(0, end)}<a href="${guideUrl(slug)}" style="font-size: 16px; font-weight: 600; color: #001470; text-underline-offset: 4px; align-self: flex-start">Read the guide: ${findGuide(slug)!.title}</a>\n${html.slice(end)}`;
+  }, read("glossary.html").replace("<!--PHONE_MENU-->", () => read("phone-menu.html")));
+}
+
 export function guideLd(g: Guide): object[] {
   const url = SITE + guideUrl(g.slug);
   return [
@@ -55,9 +67,9 @@ export function guideLd(g: Guide): object[] {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: g.title,
-      description: g.line,
+      description: SEARCH[g.slug].desc,
       datePublished: "2026-12-29",
-      dateModified: "2026-12-29",
+      dateModified: UPDATED,
       author: { "@type": "Organization", name: "Winsights", url: `${SITE}/about` },
       publisher: { "@type": "Organization", name: "Winsights", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } },
       mainEntityOfPage: url,

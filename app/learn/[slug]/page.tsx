@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GUIDES } from "@/lib/guides";
+import { SEARCH } from "@/lib/guide-search";
 import { findGuide, guideLd, guidePage, guideUrl } from "@/lib/guide-pages";
 
 type Props = { params: { slug: string } };
@@ -10,11 +11,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const g = findGuide(params.slug)!;
+  const s = SEARCH[g.slug];
   return {
-    title: { absolute: `${g.title} | Winsights` },
-    description: g.line,
+    title: { absolute: `${s.title} | Winsights` },
+    description: s.desc,
     alternates: { canonical: guideUrl(g.slug) },
-    openGraph: { type: "article", url: guideUrl(g.slug), title: g.title, description: g.line, images: [{ url: "/og-image.png", width: 1200, height: 630 }] },
+    openGraph: { type: "article", url: guideUrl(g.slug), title: s.title, description: s.desc, images: [{ url: "/og-image.png", width: 1200, height: 630 }] },
   };
 }
 

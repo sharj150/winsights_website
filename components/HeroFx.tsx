@@ -65,6 +65,12 @@ export default function HeroFx() {
     const clockTimer = window.setInterval(status, 15000);
     cleanups.push(() => window.clearInterval(clockTimer));
 
+    // Phones: the WhatsApp button appears once you start scrolling (styles in content/home-v3.html)
+    const onScroll = () => document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 200);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    cleanups.push(() => window.removeEventListener("scroll", onScroll));
+
     // Phones: close the menu once a link is tapped
     const menu = hero.querySelector<HTMLDetailsElement>(".pm");
     const closeMenu = (e: Event) => {
@@ -117,7 +123,7 @@ export default function HeroFx() {
         const c = tile.firstElementChild as HTMLElement | null;
         if (!c) return;
         tile.classList.toggle("blank", ch === " ");
-        c.textContent = ch === " " ? "\u00a0" : ch;
+        c.dataset.c = ch === " " ? "\u00a0" : ch;
         c.classList.remove("flip");
         void c.offsetWidth;
         c.classList.add("flip");
